@@ -1,17 +1,37 @@
-## 2026 个人歌单复核 · beta 10587eb5
+# RICO ARCHIVE · V1.1 Open Archive 跨 PC 交接
 
-三场演出使用原曲编号 202（1 月昼夜、9 月 20 日），保留 58、64。曲目 151 已规范并兼容旧标题。7 月 25 日归属、8 月 1 日另外两曲及香港清唱时长待核。API 歌单白名单保持为空。上次构建记录见下。
+## 本轮发布基线
 
-# V1.1.0-beta.1 · 开发交接
+应用提交 a1e8fa2，构建 10587eb5，版本 1.1.0-beta.1。后续仅改说明时构建编号不变。main 对应 [正式站](https://riconotorico.live/)，beta 对应[受保护预览](https://rico-archive-git-beta-xiami4.vercel.app/)。接手时先核实远端和 [线上版本](https://riconotorico.live/api/v1/meta)，不要仅凭本文判断部署状态。
 
-beta 构建 47657ec4，基线 137cae0。仅更新 beta，未动 main、正式站、防火墙、DNS 或离线包。其他电脑在干净 beta 上 git pull --ff-only origin beta。回档在新分支从基线复核，按需 revert 本次提交，不重置共享历史。
+## 另一台 Windows PC
 
-本地静态构建、四语、HTTP、模拟查询、内存 Redis 通过。补测 node tests/query-http.mjs、node tests/quota-model.mjs、node tests/shared-limit.mjs（需 fakeredis[lua]）。[发布前检查](docs/open-archive.md)包括真实缓存、额度及经过验证的搜索引擎豁免。未授权歌单不得加入 API 白名单。
+先读 AGENTS.md。旧仓库曾重建公开历史，优先在新目录克隆，保留旧目录和未提交工作。不要合并旧历史、推送旧标签或上传旧资料。使用 Node.js 22.16 或兼容版本，在空闲父目录执行：
 
-# 项目维护
+```powershell
+git clone --branch beta https://github.com/toricoxiami/rico-archive.git rico-archive-v11
+Set-Location rico-archive-v11
+git status -sb
+git branch -avv
+git ls-remote origin refs/heads/main refs/heads/beta
+npm.cmd ci --include=dev
+npm.cmd test
+node tests/lang.mjs
+node tests/beta.mjs
+node tests/quota-model.mjs
+npm.cmd run build
+node tests/http.mjs
+node tests/query-http.mjs
+```
 
-正式站使用 main，开发预览使用 beta。先验收 beta，经明确授权后再同步 main。开发与测试见 [README](README.md)。
+已确认同一历史的干净 beta 可用 git fetch origin 后 git pull --ff-only origin beta。有分叉先停下核对。可选共享限流测试 node tests/shared-limit.mjs 需要 fakeredis[lua]。不要压测上游。后续先在 beta 验收，每次发布 main 需另行确认。
 
-公开历史已重新建立。旧副本请先单独保存未提交工作，再重新克隆。不要合并旧历史、推送旧标签或上传内部交接、证据台账和原始快照。个人到场记录另行备份迁移。
+代码不含本机到场记录。转移前按[迁移说明](docs/transfer.md)分别从原域名、预览和离线文件导出，在目标端预览再合并。不要把备份、凭据或资料原件加入 Git。离线文件不随线上发布更新，按需本地生成。
 
-待核验事项包括实体设备跨端迁移、定时巡检的实际执行及第三方资料的再分发范围。
+## 数据状态和后续事项
+
+- 592 场活动、234 条曲目、164 场有歌单。2026 年 80 场中 61 场有歌单，其中 17 场部分收录。新增 1 月 24 日两场、5 月 3 日及 8 月 1 日，另校对七场。原曲 202 与 58、64 分开。151 保留旧名搜索。
+- 继续核实 7 月 25 日 M7/M8 独唱归属、8 月 1 日另两曲是否生唱、香港两场清唱长度。证据私下保管。未确认不补，勿将原帖、账号、图片或整份贡献清单提交入库。
+- [API、许可和限流预案](docs/open-archive.md)。歌单和演出关联白名单为空，个人查询不开放。静态缓存仍消耗请求及传输额度。防火墙仅本机模拟，未启用。先看实际用量，勿改套餐、DNS 或保护权限。
+- 继续核实实体设备迁移、反馈巡检及搜索引擎实际收录。生产仅正式域名开放公开页，预览保持登录保护。回归检查 /stats 禁止索引、个人 API 不缓存、/maintenance 关闭。
+- 必要时从 137cae0 建独立分支复核上一版，遵循发布授权，不强推、不重置共享分支。该版本关闭目录 API 和索引，回退时注意差异。

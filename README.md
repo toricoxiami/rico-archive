@@ -8,7 +8,7 @@
 
 ## V1.1 Open Archive · beta
 
-当前开发分支已加入静态详情与只读目录。运行本地服务后访问 [/api](http://localhost:3000/api) 查看四语说明。正式站仍为 V1.0。
+当前开发分支已加入静态详情与只读目录。运行本地服务后访问 [/api](http://localhost:3000/api) 查看四语说明。正式站发布后可访问[在线 API 说明](https://riconotorico.live/api)。
 
 ## 开始使用
 
