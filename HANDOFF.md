@@ -1,6 +1,20 @@
-# RICO ARCHIVE · V1.1 Open Archive 跨 PC 交接
+# RICO ARCHIVE · V1.2 内测交接 · 2026-12-30
 
-## 本轮发布基线
+当前在 beta，应用提交 ce857e5，构建 5a988404，沿用 1.1.0-beta.1 包版本。正式站 main 保持 7f03206，线上 meta 仍为 10587eb5。以下提交均已核对 GitHub Vercel 成功。预览未登录返回 302，未做登录后线上或真机测试。使用 [月历](https://rico-archive-git-beta-xiami4.vercel.app/appearances?view=month) 和 [年度统计](https://rico-archive-git-beta-xiami4.vercel.app/appearances?view=year) 复查。只做文档更新不会改变构建号。
+
+| 应用提交 | 构建号 | 变更 |
+| --- | --- | --- |
+| 8dd9f62 | cdc11746 | 列表、月历、年度、到场标记 |
+| 3fe1739 | a283a9eb | 11 个明确场馆 |
+| a5c967f | 16ebde67 | 年度热力图和本机筛选 |
+| 5712812 | 6c7d7ee7 | 年份与类型联动 |
+| ce857e5 | 5a988404 | 键盘导航与对比度 |
+
+本机数据、语言、布局、构建、HTTP、模拟查询及月历测试通过。切换时核对 235 首、592 场、164 场有歌单，未补 10 个场馆。详见文末各次验收及回退基线。未接入合作日历，不改变生产配置。跨 PC 先读 AGENTS.md，使用下方安装步骤，加跑 node tests/calendar.mjs 和构建后的 python tests/calendar-ui.py（需 Playwright Python 及 Chrome，仅用模拟数据）。
+
+## V1.1 Open Archive · 正式版历史基线
+
+### 正式发布基线
 
 应用提交 a1e8fa2，构建 10587eb5，版本 1.1.0-beta.1。后续仅改说明时构建编号不变。main 对应 [正式站](https://riconotorico.live/)，beta 对应[受保护预览](https://rico-archive-git-beta-xiami4.vercel.app/)。接手时先核实远端和 [线上版本](https://riconotorico.live/api/v1/meta)，不要仅凭本文判断部署状态。
 
