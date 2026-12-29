@@ -19,3 +19,9 @@ const sample=calendarIndex([{event_date:'2025-03-01',source_id:'1'},{event_date:
 assert.equal(sample.years.get('2025').visits,1)
 assert.equal(sample.years.get('2025').future,1)
 console.log('Calendar dates, coverage, sessions and attendance OK')
+
+// Recover only explicit venue names; leave ambiguous street performances untouched.
+assert.equal(events.filter(e=>!e.venue).length,10)
+assert.ok(events.filter(e=>e.title.includes('AKIHABARAゲーマーズ本店')).every(e=>e.venue))
+assert.ok(!events.find(e=>e.source_id==='250735').venue)
+assert.equal(new Set(events.map(e=>e.source_id)).size,events.length)

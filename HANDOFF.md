@@ -53,3 +53,9 @@ node tests/query-http.mjs
 /appearances?view=month 支持切月、筛选、同日分场、歌单状态与本机到场星标。年度统计可点月份。日历按档案日期汇总，592 场、443 天、136 个多场日。Chrome 四语四主题共 16 组，模拟本机记录，未接外部日历。
 通过 npm test、node tests/calendar.mjs、node tests/lang.mjs、node tests/beta.mjs、npm run build、node tests/http.mjs、python tests/calendar-ui.py。未验真机和登录态预览。回退基线 dc9a8b1，需要回退时用 git revert，不重置共享分支。
 下一台电脑在干净 beta 执行 git fetch origin、git pull --ff-only origin beta、git log -1 --oneline、npm.cmd ci --include=dev，再运行上述测试。当前提交以本节所在提交为准，部署见 GitHub 该提交的 Vercel 状态。main 保持 7f03206。
+
+## 2026-12-30 · beta · 出演场馆复核 · a283a9eb
+
+依据活动标题补齐 11 场 AKIHABARAゲーマーズ本店，场馆待查 10 场，无合并。按日期和规范化标题比对未见完全相同的活动。8dd9f62 已确认 Vercel 成功，匿名访问预览返回 302。
+通过 npm test、node tests/calendar.mjs、node tests/lang.mjs、node tests/beta.mjs、npm run build、node tests/http.mjs、python tests/calendar-ui.py。未验真机和登录态预览。回退基线 8dd9f62，需要回退时用 git revert，不重置共享分支。
+下一台电脑在干净 beta 执行 git fetch origin、git pull --ff-only origin beta、git log -1 --oneline、npm.cmd ci --include=dev，再运行上述测试。当前提交以本节所在提交为准，部署见 GitHub 该提交的 Vercel 状态。main 保持 7f03206。
