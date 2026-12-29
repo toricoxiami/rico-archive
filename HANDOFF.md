@@ -1,4 +1,12 @@
-# V1.2 发布候选 · 2026-12-30 · beta
+# 发布门槛复核 · 2026-12-30 · 暂留 beta
+
+正式站未发布本轮改动。main 7f03206，当前生产 AaksoJ7yZzZojPryCnc61TLP9sXj / 10587eb5，前一生产 FwgWAgPbu7wQAP5uLGm11ZQZX1KZ 为 Ready、回退菜单可用，未实际操作。已验收 beta 2c208a7（应用 8b2abb6，构建 12031d5b），本次仅补文档。包版本 1.1.0-beta.1。发布前须明确本次 main 授权与回退范围，重新核对实际分支、生产目标和免费额度。不要把本文视作发布授权。
+
+本地正式模式用回环地址和正式 Host 验证了索引、robots、站点地图、公开 API 缓存与 304、个人接口 no-store、统计页 noindex、维护入口 404、非正式 Host 403、署名与场馆筛选。已恢复常规预览构建并复跑 HTTP。生产配置及访问控制未动，未进行新版上线后验证。未生成或分发离线文件。按需生成时使用 npm run sync:offline 和 node tests/beta.mjs --offline。
+
+跨 PC 请先核对 git status -sb，干净的 beta 执行 git fetch origin 和 git pull --ff-only origin beta，再用 git log -1 --oneline 查看当前文档提交及 npm.cmd ci --include=dev 安装依赖。部署状态以该提交 Vercel 状态为准。
+
+## V1.2 发布候选 · 2026-12-30 · beta
 
 应用提交 8b2abb6，构建 12031d5b。候选应用部署 AbQus2DaAGizVz4UdFHccdwwb1hr 已成功。本节之后只更新文档不改变构建号。发布判断另行进行，未改 main。上一轮场馆筛选 c7c0d75 构建 a96d9ab5，Vercel 成功。
 
