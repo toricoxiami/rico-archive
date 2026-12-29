@@ -1,7 +1,7 @@
 'use client'
 import {displayText,venueName,venueOptions} from '../lib/venues.mjs'
 import Calendar from './calendar'
-import {validMonth} from '../lib/calendar.mjs'
+import {validMonth,validDate} from '../lib/calendar.mjs'
 import InkCat,{HomeCat} from './ink-cat'
 import {useState,useEffect} from 'react'
 import Bird from './bird'
@@ -39,7 +39,7 @@ function Row({item:x,disc}){
  const {t}=useLang()
  const live=!!x.source_id
  if(live)return <a className="row" href={'/appearances/'+x.source_id}>
- <small>{x.event_date.replaceAll('-','.')}</small><strong>{displayText(x.title)}</strong>
+ <small>{validDate(x.event_date)?x.event_date.replaceAll('-','.'):t('日期待核实','日付未確認','Date unconfirmed')}</small><strong>{displayText(x.title)}</strong>
  <span>{x.tracks&&<small>SETLIST · {x.tracks.length}<br/></small>}{displayText(x.venue)||t("场馆待补","会場未確認","Venue unknown")}</span><b>↗</b></a>
  return <a className="row workRow" href={'/works/'+x.id}>
  <strong>{x.title}</strong>
@@ -85,7 +85,7 @@ export function Home({songs,events,highlights,offline=false}){
 const clean=x=>x.normalize('NFKC').replace(/[úÚ]/g,'u').toLowerCase().replace(/\s/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))
 export function Catalog({items,initial='',query='',live=false,initialView='list',initialMonth='',initialYear='',initialVenue=''}){
  const [view,setView]=useState(['month','year'].includes(initialView)?initialView:'list')
- const years=live?[...new Set(items.map(x=>x.event_date.slice(0,4)))]:[]
+ const years=live?[...new Set(items.filter(x=>validDate(x.event_date)).map(x=>x.event_date.slice(0,4)))]:[]
  const [venue,setVenue]=useState(live&&typeof initialVenue==='string'&&initialVenue?initialVenue:'')
  const legacyYear=years.includes(initial)
  const [year,setYear]=useState(legacyYear?initial:years.includes(initialYear)?initialYear:'')
@@ -95,7 +95,7 @@ export function Catalog({items,initial='',query='',live=false,initialView='list'
 
  const [filter,setFilter]=useState(legacyYear?'':!live&&Object.hasOwn(oldFilters,initial)?oldFilters[initial]:initial),[q,setQ]=useState(query)
  const active=live?null:sectionFor(filter)
- const group=x=>x.event_date.slice(0,4)
+ const group=x=>validDate(x.event_date)?x.event_date.slice(0,4):''
  const groups=new Map(live?[]:items.map(x=>[x,memberships(x)]))
  const options=live?['sets','aveLive','soloLive']:sections.map(([key])=>key)
  const disc=!live&&discography.find(r=>r.key===filter)

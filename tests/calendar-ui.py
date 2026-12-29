@@ -1,7 +1,7 @@
 """Run after npm run build. All attendance data is synthetic and browser-local."""
 import subprocess
 import time
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 base='http://127.0.0.1:38798'
 server=subprocess.Popen(['node','node_modules/next/dist/bin/next','start','-H','127.0.0.1','-p','38798'])
@@ -12,7 +12,7 @@ try:
         for i,lang in enumerate(['zh','ja','ko','en']):
             for j,theme in enumerate(['wine','blue','gold','reversi']):
                 width=[320,360,430,1100][(i+j)%4]
-                page=browser.new_page(viewport={'width':width,'height':850},timezone_id='America/Los_Angeles')
+                page=browser.new_page(viewport={'width':width,'height':850},timezone_id='America/Los_Angeles',has_touch=width<600)
                 page.set_default_timeout(5000)
                 errors=[]
                 page.on('pageerror',lambda e:errors.append(str(e)))
@@ -23,7 +23,8 @@ localStorage.setItem('rico.theme','{theme}')""")
                 def fits():
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,lang,theme)
                 day=page.locator('.calGrid button[aria-label^="2024-04-28"]')
-                day.click()
+                if width<600: day.tap()
+                else: day.click()
                 day.press('Home')
                 assert '2024-04-07' in page.locator('.calMonth h3').inner_text()
                 page.keyboard.press('ArrowRight')
@@ -91,6 +92,21 @@ localStorage.setItem('rico.theme','{theme}')""")
                 assert page.locator('a.row').count()==8
                 assert filters.nth(2).input_value()=='三越劇場'
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                if i==j:
+                    page.locator('a.row').first.click()
+                    page.locator('.venueLink').click()
+                    assert page.locator('a.row').count()==8
+                    page.goto(base+'/appearances?view=month&month=2024-02')
+                    expect(page.locator('.calGrid > :is(button,span)')).to_have_count(29)
+                    page.locator('.calNav button').last.click()
+                    assert 'month=2024-03' in page.url
+                    page.goto(base+'/appearances?view=month&month=2026-02')
+                    expect(page.locator('.calGrid > :is(button,span)')).to_have_count(28)
+                    page.goto(base+'/appearances?view=month&month=2026-04')
+                    expect(page.locator('.calGrid > :is(button,span)')).to_have_count(30)
+                    page.goto(base+'/appearances?view=month&month=2023-01&filter=2023')
+                    expect(page.locator('.calGrid > :is(button,span)')).to_have_count(31)
+                    assert page.locator('.calNav button').first.is_disabled()
                 assert not errors,errors
                 print(lang,theme,width,'OK',flush=True)
                 page.close()

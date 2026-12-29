@@ -97,3 +97,9 @@ node tests/query-http.mjs
 出演详情可查看同场馆的全部活动。557 场具名场所、233 个名称，按原名筛选，不合并分厅。未公开、线上、仅城市及模糊地点留在全量列表。三越劇場 8 场刷新与 16 组浏览器测试通过。0c8e2ac 的真实 Beta 已验构建、年度到月历、昼夜场、署名和专辑轨次。内存 Redis 共享限流测试通过。
 通过 npm test、node tests/calendar.mjs、node tests/lang.mjs、node tests/beta.mjs、npm run build、node tests/http.mjs、python tests/calendar-ui.py。未验真机和登录态预览。回退基线 0c8e2ac，需要回退时用 git revert，不重置共享分支。
 下一台电脑在干净 beta 执行 git fetch origin、git pull --ff-only origin beta、git log -1 --oneline、npm.cmd ci --include=dev，再运行上述测试。当前提交以本节所在提交为准，部署见 GitHub 该提交的 Vercel 状态。main 保持 7f03206。
+
+## 2026-12-30 · beta · 日历日期边界 · 12031d5b
+
+日历排除日期缺失与无效日期，按场次编号去重。当前 592 条日期均有效。触控模拟和键盘测试覆盖 28、29、30、31 天月份、旧年份链接及详情到场馆筛选。月历呈现前立即计数的测试改用等待目标天数。c7c0d75 已确认 Vercel 成功。
+通过 npm test、node tests/calendar.mjs、node tests/lang.mjs、node tests/beta.mjs、npm run build、node tests/http.mjs、python tests/calendar-ui.py。未验真机和登录态预览。回退基线 c7c0d75，需要回退时用 git revert，不重置共享分支。
+下一台电脑在干净 beta 执行 git fetch origin、git pull --ff-only origin beta、git log -1 --oneline、npm.cmd ci --include=dev，再运行上述测试。当前提交以本节所在提交为准，部署见 GitHub 该提交的 Vercel 状态。main 保持 7f03206。

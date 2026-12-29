@@ -3,6 +3,7 @@ import {useEffect,useState} from 'react'
 import {useLang} from './lang'
 import {intervals} from '../lib/diary.mjs'
 import {readRecords} from '../lib/backup.mjs'
+import {validDate} from '../lib/calendar.mjs'
 import {today} from '../lib/sets.mjs'
 import {GapList} from './gaps'
 import Feedback from './feedback'
@@ -12,7 +13,7 @@ export function OpenSets({events,matches=events,filter,choose,year:selectedYear,
  const [cut,set]=useState('')
  useEffect(()=>set(today()),[])
  if(!cut)return null
- const past=matches.filter(e=>e.event_date<=cut)
+ const past=matches.filter(e=>validDate(e.event_date)&&e.event_date<=cut)
  const years=new Map()
  for(const e of past){
   const year=e.event_date.slice(0,4)
@@ -28,7 +29,7 @@ export function OpenSets({events,matches=events,filter,choose,year:selectedYear,
  {year}<meter min={0} max={max} value={n}/><b>{n}</b></button>)}
  </details>
  </div>
- <GapList publicList events={events.filter(e=>e.event_date<=cut)}/>
+ <GapList publicList events={events.filter(e=>validDate(e.event_date)&&e.event_date<=cut)}/>
  </>
 }
 

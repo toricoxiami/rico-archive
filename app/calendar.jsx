@@ -2,7 +2,7 @@
 import {useState,useEffect,useMemo,useRef} from 'react'
 import {useLang} from './lang'
 import {readRecords} from '../lib/backup.mjs'
-import {calendarIndex,monthDays,shiftMonth,validMonth} from '../lib/calendar.mjs'
+import {calendarIndex,monthDays,shiftMonth,validMonth,validDate} from '../lib/calendar.mjs'
 import {today} from '../lib/sets.mjs'
 import {setLabels} from './gaps'
 import {status} from '../lib/coverage.mjs'
@@ -34,8 +34,8 @@ export default function Calendar({events,year,criteria,view,month,change,Row}){
   names.forEach(n=>window.addEventListener(n,refresh))
   return ()=>names.forEach(n=>window.removeEventListener(n,refresh))
  },[])
- const visible=useMemo(()=>personal?events.filter(e=>e.event_date<=cut&&visits.has(String(e.source_id))):events,[personal,events,cut,visits])
- const {days,months,years}=useMemo(()=>calendarIndex(visible,cut,visits),[visible,cut,visits])
+ const visible=useMemo(()=>personal?events.filter(e=>validDate(e.event_date)&&e.event_date<=cut&&visits.has(String(e.source_id))):events,[personal,events,cut,visits])
+ const {days,months,years,undated}=useMemo(()=>calendarIndex(visible,cut,visits),[visible,cut,visits])
  const choices=[...months.keys()].sort().reverse()
  const current=cut.slice(0,7)
  const key=(personal?privateMonth:month)||choices.find(m=>m<=current)||choices.at(-1)||current
@@ -69,7 +69,7 @@ export default function Calendar({events,year,criteria,view,month,change,Row}){
  if(!visible.length)return <>{tabs}<p>{t('当前筛选下，本机没有到场记录。','この条件に一致する参加記録はこの端末にありません。','No attendance records on this device match the filters.')}</p></>
  if(view==='list')return <>{tabs}{visible.map(item=><Row item={item} key={item.source_id}/>)}</>
  if(!cut)return tabs
- const note=<p className="calNote">{t('按档案日期统计，含已公布日程。部分歌单计入有歌单场次。★ 仅标记本机到场记录。','掲載日程には今後の予定も含みます。セトリありは一部収録を含みます。★ はこの端末の参加記録です。','Includes announced dates. Partial setlists count as documented. ★ marks attendance on this device.')}</p>
+ const note=<p className="calNote">{undated.length>0&&<strong>{t("日期待核实，未计入日历","日付未確認・集計対象外","Unconfirmed dates excluded")} · {undated.length}　</strong>}{t('按档案日期统计，含已公布日程。部分歌单计入有歌单场次。★ 仅标记本机到场记录。','掲載日程には今後の予定も含みます。セトリありは一部収録を含みます。★ はこの端末の参加記録です。','Includes announced dates. Partial setlists count as documented. ★ marks attendance on this device.')}</p>
  if(view==='year')return <>{tabs}{note}
  <div className="calLegend">{t('每天场次','一日の公演数','Events per day')}
  {[0,1,2,3].map(i=><span key={i}><i data-density={i}/>{i===3?'3+':i}</span>)}</div>

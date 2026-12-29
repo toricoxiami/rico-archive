@@ -32,3 +32,13 @@ assert.equal(places.get('三越劇場'),8)
 assert.equal(displayText('A&amp;B &quot;C&quot;'),'A&B "C"')
 for(const venue of [null,'!_東京都内某所','Valencia','池袋駅西口周辺','YouTube LIVE'])assert.equal(venueName({venue}),'')
 assert.equal([...places.values()].reduce((a,b)=>a+b,0),events.filter(venueName).length)
+
+import {validDate} from '../lib/calendar.mjs'
+assert.ok(events.every(e=>validDate(e.event_date)))
+const bad=[null,undefined,'2026-04-31','2026-02-29','2024-13-01','0000-00-00','2026-1-2']
+const leap={event_date:'2024-02-29',source_id:'9'}
+const indexed=calendarIndex([...bad.map(event_date=>({event_date})),leap,leap,{...leap,source_id:'10'}],'2024-02-28')
+assert.equal(indexed.undated.length,bad.length)
+assert.equal(indexed.days.size,1)
+assert.equal(indexed.months.get('2024-02').future,2)
+assert.equal(indexed.years.get('2024').shows,2)
