@@ -2,6 +2,13 @@ import assert from 'node:assert/strict'
 import {songs,events,findRecord} from '../lib/archive.mjs'
 import {works,assembleStats} from '../lib/data.js'
 assert.equal(songs.length,235)
+assert.equal(events.find(e=>String(e.source_id)==='333643').title,'Ave Mujica 0th LIVE「Primo die in scaena」')
+for(const id of [905,906]){
+ const song=songs.find(s=>s.id===id)
+ assert.equal(song.byline,'三角初華 / ドロリス（佐々木李子）')
+ assert.equal(song.category,'cover')
+ assert.equal(song.shows.find(e=>String(e.id)==='333643').title,'Ave Mujica 0th LIVE「Primo die in scaena」')
+}
 import {sections,memberships} from '../lib/song-groups.mjs'
 assert.equal(new Set(songs.map(x=>x.id)).size,235)
 const grouped=songs.map(memberships)

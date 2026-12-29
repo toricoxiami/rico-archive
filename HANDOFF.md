@@ -43,3 +43,7 @@ node tests/query-http.mjs
 ## Beta · 两层歌曲分类 0e771955
 
 235 首，29 张关联发行作品。个人 95、BanG Dream! 37、角色 52、组合与企划 9、翻唱 32、特殊 4、待确认 9。三首跨分类。新增 203 Welcome to Delicious Party ～Remix for Rico Sasaki～，见 docs/maintenance.md。听歌图鉴已确认曲库为 189 + 37。未修改现场记录。数据、四语、beta、构建、HTTP 及 Chrome 320/360/390/1100 宽度筛选与详情测试通过。未合并 main。
+
+## Beta · 0th LIVE 32a11178
+
+333643 的站内标题去掉音乐祭前缀，保留原始快照。905、906 的演唱名义同 Ave Mujica，仍为翻唱。回归覆盖歌曲出演履历。
