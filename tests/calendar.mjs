@@ -25,3 +25,10 @@ assert.equal(events.filter(e=>!e.venue).length,10)
 assert.ok(events.filter(e=>e.title.includes('AKIHABARAゲーマーズ本店')).every(e=>e.venue))
 assert.ok(!events.find(e=>e.source_id==='250735').venue)
 assert.equal(new Set(events.map(e=>e.source_id)).size,events.length)
+
+import {venueOptions,venueName,displayText} from '../lib/venues.mjs'
+const places=new Map(venueOptions([...events,...events]))
+assert.equal(places.get('三越劇場'),8)
+assert.equal(displayText('A&amp;B &quot;C&quot;'),'A&B "C"')
+for(const venue of [null,'!_東京都内某所','Valencia','池袋駅西口周辺','YouTube LIVE'])assert.equal(venueName({venue}),'')
+assert.equal([...places.values()].reduce((a,b)=>a+b,0),events.filter(venueName).length)

@@ -70,7 +70,7 @@ localStorage.setItem('rico.theme','{theme}')""")
                 page.locator('.liveFilters button').click()
                 filters=page.locator('.liveFilters select')
                 filters.first.select_option('sets')
-                filters.last.select_option('2026')
+                filters.nth(1).select_option('2026')
                 assert 'year=2026' in page.url and 'filter=sets' in page.url
                 tabs.last.click()
                 assert page.locator('.calYear').count()==1
@@ -83,6 +83,14 @@ localStorage.setItem('rico.theme','{theme}')""")
                 assert scope.get_attribute('aria-pressed')=='false'
                 assert 'year=' not in page.url
                 fits()
+                filters.nth(2).select_option('三越劇場')
+                assert 'venue=' in page.url
+                tabs.first.click()
+                assert page.locator('a.row').count()==8
+                page.reload(wait_until='networkidle')
+                assert page.locator('a.row').count()==8
+                assert filters.nth(2).input_value()=='三越劇場'
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                 assert not errors,errors
                 print(lang,theme,width,'OK',flush=True)
                 page.close()

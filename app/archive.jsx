@@ -1,4 +1,5 @@
 'use client'
+import {displayText,venueName,venueOptions} from '../lib/venues.mjs'
 import Calendar from './calendar'
 import {validMonth} from '../lib/calendar.mjs'
 import InkCat,{HomeCat} from './ink-cat'
@@ -38,8 +39,8 @@ function Row({item:x,disc}){
  const {t}=useLang()
  const live=!!x.source_id
  if(live)return <a className="row" href={'/appearances/'+x.source_id}>
- <small>{x.event_date.replaceAll('-','.')}</small><strong>{x.title}</strong>
- <span>{x.tracks&&<small>SETLIST · {x.tracks.length}<br/></small>}{x.venue||t("场馆待补","会場未確認","Venue unknown")}</span><b>↗</b></a>
+ <small>{x.event_date.replaceAll('-','.')}</small><strong>{displayText(x.title)}</strong>
+ <span>{x.tracks&&<small>SETLIST · {x.tracks.length}<br/></small>}{displayText(x.venue)||t("场馆待补","会場未確認","Venue unknown")}</span><b>↗</b></a>
  return <a className="row workRow" href={'/works/'+x.id}>
  <strong>{x.title}</strong>
  <span className="performer">{x.byline}</span>
@@ -82,9 +83,10 @@ export function Home({songs,events,highlights,offline=false}){
  </section></>
 }
 const clean=x=>x.normalize('NFKC').replace(/[úÚ]/g,'u').toLowerCase().replace(/\s/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))
-export function Catalog({items,initial='',query='',live=false,initialView='list',initialMonth='',initialYear=''}){
+export function Catalog({items,initial='',query='',live=false,initialView='list',initialMonth='',initialYear='',initialVenue=''}){
  const [view,setView]=useState(['month','year'].includes(initialView)?initialView:'list')
  const years=live?[...new Set(items.map(x=>x.event_date.slice(0,4)))]:[]
+ const [venue,setVenue]=useState(live&&typeof initialVenue==='string'&&initialVenue?initialVenue:'')
  const legacyYear=years.includes(initial)
  const [year,setYear]=useState(legacyYear?initial:years.includes(initialYear)?initialYear:'')
  const [month,setMonth]=useState(validMonth(initialMonth).startsWith(year)?validMonth(initialMonth):'')
@@ -99,7 +101,8 @@ export function Catalog({items,initial='',query='',live=false,initialView='list'
  const disc=!live&&discography.find(r=>r.key===filter)
  const browsing=!live&&(filter==='releases'||!!disc)
  const term=clean(q)
- const matches=term?items.filter(x=>clean([x.title,x.alias,x.versionTitle,x.venue,x.event_date,live?null:songLabel(x,t),x.byline,x.releases?.map(r=>r.artist+' '+r.title).join(' '),x.credit,x.setInfo?.author,...(x.tracks||[]).map(v=>v.id===151?v.title+" 天球のMusica":v.title)].join(' ')).includes(term)):items
+ const keywordMatches=term?items.filter(x=>clean([x.title,live?displayText(x.title):null,x.alias,x.versionTitle,displayText(x.venue),x.event_date,live?null:songLabel(x,t),x.byline,x.releases?.map(r=>r.artist+' '+r.title).join(' '),x.credit,x.setInfo?.author,...(x.tracks||[]).map(v=>v.id===151?v.title+" 天球のMusica":v.title)].join(' ')).includes(term)):items
+ const matches=live&&venue?keywordMatches.filter(e=>venueName(e)===venue):keywordMatches
  function inGroup(x,key){
    if(!key||(live&&group(x)===key))return true
    if(live)return ((key==='sets'&&x.tracks?.length||key==='aveLive'&&/Ave Mujica [0-9]+(th|st|nd|rd) LIVE/.test(x.title))||(key==='soloLive'&&(/ワンマン|one\s*man|ricorium/i.test(x.title)||x.setInfo?.solo)))
@@ -112,14 +115,18 @@ export function Catalog({items,initial='',query='',live=false,initialView='list'
  const inYear=year?matches.filter(x=>group(x)===year):matches
  const inType=live?matches.filter(x=>inGroup(x,filter)):[]
  const count=key=>inYear.reduce((n,x)=>inGroup(x,key)?n+1:n,0)
+ const venueBase=live?keywordMatches.filter(e=>(!year||group(e)===year)&&inGroup(e,filter)):[]
+ const venues=venueOptions(venueBase)
  const results=inYear.filter(x=>inGroup(x,filter))
  if(disc)results.sort((a,b)=>disc.ids.indexOf(a.id)-disc.ids.indexOf(b.id))
- function change(f,v,mode=view,period='',y=year){
+ function change(f,v,mode=view,period='',y=year,place=venue){
+ setVenue(place)
  setYear(y)
  setView(mode);setMonth(period)
  setFilter(f);setQ(v)
  const params=new URLSearchParams()
  if(live&&mode!=='list')params.set('view',mode)
+ if(live&&place)params.set('venue',place)
  if(live&&y)params.set('year',y)
  if(live&&period)params.set('month',period)
  if(f)params.set('filter',f)
@@ -139,26 +146,32 @@ export function Catalog({items,initial='',query='',live=false,initialView='list'
  <option value="">{t('全部年份','全年','All years')} · {inType.length}</option>
  {years.map(y=><option key={y} value={y}>{y} · {inType.filter(e=>group(e)===y).length}</option>)}
  </select>}
+ {live&&<select aria-label={t("活动场馆","会場","Venue")} value={venue} onChange={e=>change(filter,q,view,'',year,e.target.value)}>
+ <option value="">{t('全部场馆（含未确认）','全会場（未確認含む）','All venues incl. unknown')} · {venueBase.length}</option>
+ {venue&&!venues.some(([name])=>name===venue)&&<option value={venue}>{t('当前场馆无匹配','該当公演なし','No venue matches')} · 0</option>}
+ {venues.map(([name,n])=><option key={name} value={name}>{name} · {n}</option>)}
+ </select>}
  {!!active?.[2].length&&<select aria-label={t('子分类','サブカテゴリー','Subcategory')} value={filter} onChange={e=>change(e.target.value,q)}>
  <option value={active[0]}>{t('全部子分类','すべてのサブカテゴリー','All subcategories')} · {count(active[0])}</option>
  {active[2].map(([key,name])=><option key={key} value={key}>{label(name,t)} · {count(key)}</option>)}
  </select>}
- <button onClick={()=>{reset(k=>k+1);change('','',view,'','')}}>{t("重置","リセット","Reset")}</button></div><p aria-live="polite">{results.length} {t('条记录','件','results')}</p>
+ <button onClick={()=>{reset(k=>k+1);change('','',view,'','','')}}>{t("重置","リセット","Reset")}</button></div><p aria-live="polite">{results.length} {t('条记录','件','results')}</p>
  {disc&&<h2>{disc.artist} · {disc.title}{disc.title==='紡ロジック Music Selection'?' (Type C)':''}</h2>}
- {live?<Calendar key={resetKey} criteria={JSON.stringify([filter,year,q])} year={year} events={results} view={view} month={month} change={(mode,m)=>change(filter,q,mode,m)} Row={Row}/>:results.map(x=><Row disc={disc} item={x} key={x.id}/>)}{!results.length&&<h2>{t("没有匹配的记录，试试更短的关键词。","一致する記録がありません。","No matches. Try a shorter search.")}</h2>}</>
+ {live?<Calendar key={resetKey} criteria={JSON.stringify([filter,year,q,venue])} year={year} events={results} view={view} month={month} change={(mode,m)=>change(filter,q,mode,m)} Row={Row}/>:results.map(x=><Row disc={disc} item={x} key={x.id}/>)}{!results.length&&<h2>{t("没有匹配的记录，试试更短的关键词。","一致する記録がありません。","No matches. Try a shorter search.")}</h2>}</>
 }
 export function Detail({item:x,prev,next}){
  const {t}=useLang()
 
  const live=!!x.source_id,base=live?'/appearances':'/works'
- return <article><a href={base}>← {live?t("全部出演","出演一覧","All events"):t("全部歌曲","楽曲一覧","All songs")}</a><p className="tag">{live?x.event_date:songLabel(x,t)}{live&&'　 /　#'+x.source_id}</p><h1>{x.title}</h1>{!live&&String(x.id)==="85"&&<InkCat/>}
+ return <article><a href={base}>← {live?t("全部出演","出演一覧","All events"):t("全部歌曲","楽曲一覧","All songs")}</a><p className="tag">{live?x.event_date:songLabel(x,t)}{live&&'　 /　#'+x.source_id}</p><h1>{live?displayText(x.title):x.title}</h1>{!live&&String(x.id)==="85"&&<InkCat/>}
  {x.byline&&<p>{x.byline}</p>}
  {x.category==='special'&&<p>{t('暂无发行版本','未リリース','Unreleased')}</p>}
  {x.releases?.map(r=><p key={r.key}><a className="release" href={'/works?filter='+encodeURIComponent(r.key)}>{r.year} · {r.artist} · {r.kind==='album'?'Album':'Single'} · {r.title} · {String(r.track).padStart(2,'0')}{r.bonus?' BONUS':''} ↗</a></p>)}
  {x.versionTitle&&<p>{t('其他版本','別バージョン','Other versions')}　<a href={x.versionSource}>{x.versionTitle} ↗</a></p>}
  {x.credit&&<p>{x.credit!==x.byline?x.credit:""}　<a href={x.reference}>{t("核查来源 ↗","出典 ↗","Source ↗")}</a></p>}
  {x.reason!=null&&<p>{[t('尚缺本人参与该版本的明确署名。','本人の参加を示すクレジットを確認中。','Her participation in this version is unconfirmed.'),t('尚未找到可靠的同名演唱记录。','本人の歌唱記録を確認中。','No reliable matching performance credit yet.'),t('仅有歌迷整理的演出记录。','ファンによる記録のみ。','Only a fan account is available.'),t('仍需确认正式曲名。','正式な曲名を確認中。','The official title is unconfirmed.')][x.reason]}</p>}
- <h2>{live?t("活动场馆","会場","Venue"):t("录音首发日期","録音の初出日","First release of recording")}</h2><p>{live?x.venue||t("暂无场馆资料","会場情報なし","Venue unavailable"):x.release_date||t("待核实","確認中","Unconfirmed")}</p>
+ <h2>{live?t("活动场馆","会場","Venue"):t("录音首发日期","録音の初出日","First release of recording")}</h2><p>{live?displayText(x.venue)||t("暂无场馆资料","会場情報なし","Venue unavailable"):x.release_date||t("待核实","確認中","Unconfirmed")}</p>
+ {live&&venueName(x)&&<p><a className="venueLink" href={'/appearances?venue='+encodeURIComponent(venueName(x))}>{t('查看这个场馆的全部出演','この会場の全公演','All events at this venue')} →</a></p>}
  {live&&!x.source_url?<small>{t('纸本活动记录 · 站内编号','紙面記録・サイト内ID','Print record · local ID')} {x.source_id}</small>:live?<a href={x.source_url}>{x.manual?t("官方公告","公式情報","Official listing"):t("查看 Eventernote 活动页 ↗","Eventernote で見る ↗","View on Eventernote ↗")}</a>:x.mbid?<a href={'https://musicbrainz.org/recording/'+x.mbid}>{t("MusicBrainz 同名录音参考 ↗","MusicBrainz 同名録音 ↗","Same-title recording on MusicBrainz ↗")}</a>:<p>{t("来源：整理曲目清单","出典：楽曲リスト","Source · Curated catalog")}</p>}
  <h2>{live?t("现场歌单","セットリスト","Setlist"):t("现场演唱记录","歌唱履歴","Live history")}</h2>{live&&<><p>{setLabels(t)[status(x)]}</p><Mark key={x.source_id} item={x}/></>}
  {x.tracks?<><p>{x.setInfo?.paper?<strong>{t("歌迷纸本资料 · 人工转录待复核","ファン資料・転記確認中","Fan publication · transcription under review")}　</strong>:x.setInfo?.submittedSetlist?<strong>{t("歌迷提供的歌单","ファン提供のセットリスト","Fan-submitted setlist")}　</strong>:x.setInfo?.anonymousReport&&!x.setInfo.torico&&<strong>{t("匿名现场记录","匿名の参加記録","Anonymous attendee report")}　</strong>}{x.setInfo?.torico&&<strong>{t('来自トリコ的 X 公开内容','トリコによる X の公開投稿より','From public X posts by torico')}{x.setInfo.transcribed&&t(' · 转录待复核',' · 転記・確認中',' · Transcription under review')}　</strong>}{x.setInfo?.author&&<strong>{x.setInfo.official?t('艺人发布','本人投稿','Artist post'):x.setInfo.author==='bandori.live'?t('歌单来源','出典','Setlist source'):t('歌迷记录','ファン記録','Fan report')} · {x.setInfo.author}{x.setInfo.transcribed&&t(" · 转录，原帖待复核"," · 転記・元投稿未照合"," · Transcribed, original post unchecked")}　</strong>}{x.setInfo.partial&&t('部分记录','一部のみ','Partial')} </p>
