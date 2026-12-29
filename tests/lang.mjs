@@ -19,6 +19,8 @@ for(const lang of ['zh','ja','en','ko']){
  const track=sample.tracks.find(x=>!x.excluded&&typeof x.id==='number')
  const one={...sample,event_date:'2025-01-01',tracks:[track]}
  const past=[one,{...one,event_date:'2025-01-02',source_id:'2',tracks:[track,track]},{...one,event_date:'2024-01-01',source_id:'3'}]
+ const catalog=renderToStaticMarkup(<Languages><Catalog live items={past} initial="2025" query="2024"/></Languages>)
+ if(!catalog.includes('2025 · 0</option>')||!catalog.includes('2024 · 1</option>')||!catalog.includes('aria-live="polite">0 '))throw Error('Filtered year counts')
  for(const [year,total] of [['2025',3],['',4]]){
  const html=renderToStaticMarkup(<Languages><Diary songs={songs} past={past} chartView={['share']} mine={[one]} selected={[one]} year={year}/></Languages>)
  if(!html.includes(total===3?'33.3%':'25.0%'))throw Error('Share '+year)

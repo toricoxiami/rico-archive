@@ -7,12 +7,12 @@ import {today} from '../lib/sets.mjs'
 import {GapList} from './gaps'
 import Feedback from './feedback'
 
-export function OpenSets({events,filter,choose}){
+export function OpenSets({events,matches=events,filter,choose}){
  const {t}=useLang()
  const [cut,set]=useState('')
  useEffect(()=>set(today()),[])
  if(!cut)return null
- const past=events.filter(e=>e.event_date<=cut)
+ const past=matches.filter(e=>e.event_date<=cut)
  const years=new Map()
  for(const e of past){
   const year=e.event_date.slice(0,4)
@@ -21,14 +21,14 @@ export function OpenSets({events,filter,choose}){
  const max=Math.max(1,...years.values())
  return <>
  <div className="archiveTotals">
- <button aria-pressed={filter==='sets'} onClick={()=>choose(filter==='sets'?'':'sets')}>{t('有歌单','セットリストあり','With setlists')} · {events.filter(e=>e.tracks?.length).length}</button>
+ <button aria-pressed={filter==='sets'} onClick={()=>choose(filter==='sets'?'':'sets')}>{t('有歌单','セットリストあり','With setlists')} · {matches.filter(e=>e.tracks?.length).length}</button>
  <details><summary>{t('历年出演','年別の出演','Events by year')} · {past.length}</summary>
  <small>{t('截至日本当地今天，点年份查看当年活动。','日本時間の本日まで。年を選ぶとその年の予定も表示します。','Through today in Japan. Select a year to include announced dates.')}</small>
  {[...years].map(([year,n])=><button key={year} aria-pressed={filter===year} onClick={e=>{choose(year);e.currentTarget.closest('details').open=false}}>
  {year}<meter min={0} max={max} value={n}/><b>{n}</b></button>)}
  </details>
  </div>
- <GapList publicList events={past}/>
+ <GapList publicList events={events.filter(e=>e.event_date<=cut)}/>
  </>
 }
 
