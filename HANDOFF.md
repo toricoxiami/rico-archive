@@ -1,10 +1,10 @@
 # 换机入口 · 2026-12-30
 
-**未发布。** 正式站 main 7f03206 / 10587eb5（234 首）。候选 beta 应用 8b2abb6 / 12031d5b（235 首）。本轮只更新文档，验收快照为 90294e1，最新文档提交用 git log -1 --oneline 核对。生产发布授权尚未核实，保留稳定版。当前生产为未来回退首选，详见下节。
+**未发布。** 正式站 main 7f03206 / 10587eb5（234 首）。beta 构建 8c197160（235 首）。只修复离线路由，线上应用源码与数据不变。构建编号包含 scripts/offline.jsx。回退基线 86879a4 / 12031d5b，需复查旧版可用 git worktree add --detach ../rico-check-86879a4 86879a4 在空路径建立隔离副本，勿重置共享分支。最新提交用 git log -1 --oneline 核对。生产发布授权尚未核实，保留稳定版。当前生产为未来回退首选，详见下节。
 
 先看[另一台 Windows PC](#另一台-windows-pc)，不要把旧历史、私有资料或原有离线文件推送到公开仓库。新克隆在 Windows、Git 2.53、Node 24.13.1、npm 11.8.0 下使用本机 npm 缓存安装成功，数据、日历、四语、beta、额度模拟、构建及两组 HTTP 测试通过。未实测另一台实体设备。
 
-[维护清单与离线限制](docs/maintenance.md#2026-12-30-候选复核) · [受保护月历](https://rico-archive-git-beta-xiami4.vercel.app/appearances?view=month)。优先修复离线深链接，再核实缺失歌单与场馆。
+[维护清单与离线测试](docs/maintenance.md#2026-12-30-候选复核) · [受保护月历](https://rico-archive-git-beta-xiami4.vercel.app/appearances?view=month)。已通过隔离离线测试和线上版本地回归（数据、四语、beta、构建、HTTP、16 组日历测试）。后续核实缺失歌单与场馆。
 
 ## 发布门槛复核 · 2026-12-30 · 暂留 beta
 
@@ -16,7 +16,7 @@
 
 ## V1.2 发布候选 · 2026-12-30 · beta
 
-应用提交 8b2abb6，构建 12031d5b。候选应用部署 AbQus2DaAGizVz4UdFHccdwwb1hr 已成功。本节之后只更新文档不改变构建号。发布判断另行进行，未改 main。上一轮场馆筛选 c7c0d75 构建 a96d9ab5，Vercel 成功。
+应用提交 8b2abb6，构建 12031d5b。候选应用部署 AbQus2DaAGizVz4UdFHccdwwb1hr 已成功。此处记录修复离线路由前的验收。发布判断另行进行，未改 main。上一轮场馆筛选 c7c0d75 构建 a96d9ab5，Vercel 成功。
 
 - 已登录的固定 beta 预览核对 meta（235 首、592 场）、三越劇場 8 场、从详情跳转后切换月历及刷新、2026 有歌单 61 场、12 月 8 场。四组窗口和语言主题配对（320 日酒红、360 韩黑金、390 英蓝、430 中黑白）无横向溢出，恢复原设置。匿名预览受保护，登录态 robots 禁止所有爬虫，维护入口仅预览可见。
 - 本地 Chrome 16 组含模拟触控、键盘、个人记录隔离、月末、空结果和跨年。npm test、四语、beta、calendar、build、HTTP、query-http、shared-limit 通过。Redis 仅内存模拟，未实测线上共享存储及外部账号，不保证真机或读屏行为。未提交个人数据。
