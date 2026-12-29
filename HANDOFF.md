@@ -39,3 +39,7 @@ node tests/query-http.mjs
 ## Beta · 档案筛选 7df82112
 
 歌曲分类、发行作品和出演年份显示搜索命中数，切换视图与年份保留关键词。历年出演按日本日期统计至今天，下拉年份包括已公布日程。待补清单维持全站口径。四语、144 布局、数据、构建和 HTTP 验收通过。未合并 main。
+
+## Beta · 两层歌曲分类 0e771955
+
+235 首，29 张关联发行作品。个人 95、BanG Dream! 37、角色 52、组合与企划 9、翻唱 32、特殊 4、待确认 9。三首跨分类。新增 203 Welcome to Delicious Party ～Remix for Rico Sasaki～，见 docs/maintenance.md。听歌图鉴已确认曲库为 189 + 37。未修改现场记录。数据、四语、beta、构建、HTTP 及 Chrome 320/360/390/1100 宽度筛选与详情测试通过。未合并 main。

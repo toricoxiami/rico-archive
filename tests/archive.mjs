@@ -1,7 +1,19 @@
 import assert from 'node:assert/strict'
 import {songs,events,findRecord} from '../lib/archive.mjs'
 import {works,assembleStats} from '../lib/data.js'
-assert.equal(songs.length,234)
+assert.equal(songs.length,235)
+import {sections,memberships} from '../lib/song-groups.mjs'
+assert.equal(new Set(songs.map(x=>x.id)).size,235)
+const grouped=songs.map(memberships)
+assert.ok(grouped.every(g=>g.length))
+assert.deepEqual(sections.map(([k])=>grouped.filter(g=>g.some(x=>x.key===k)).length),[95,37,52,9,32,4,9])
+assert.deepEqual(songs.filter(s=>memberships(s).length>1).map(s=>s.id),[68,905,906])
+assert.deepEqual(grouped.flat().filter(g=>g.sub==='ave').length,34)
+for(const [id,track] of [[79,2],[203,13]]){
+ const song=songs.find(x=>x.id===id)
+ assert.equal(song.album.track,track)
+ assert.equal(memberships(song)[0].sub,'precure')
+}
 assert.match(songs.find(s=>s.id===124).versionTitle,/Piano/)
 assert.equal(songs.find(s=>s.id===932).category,'cover')
 assert.equal(events.length,592)
@@ -47,7 +59,7 @@ assert.equal(findRecord(events,'489616').tracks[0].order,0)
 assert.equal(findRecord(events,'489616').tracks[0].cover,true)
 
 assert.deepEqual(songs.filter(s=>s.category==='special').map(s=>s.id),[3,193,196,924])
-assert.equal(songs.filter(s=>s.album).length,84)
+assert.equal(songs.filter(s=>s.album).length,86)
 assert.equal(songs.filter(s=>s.category==='solo'&&s.album).length,55)
 assert.ok(songs.filter(s=>['solo','character'].includes(s.category)).every(s=>s.byline))
 assert.equal(findRecord(songs,'178').album.bonus,true)
@@ -67,7 +79,7 @@ for(const subset of [known,known.filter(s=>catalog.counts.has(s.id)),known.filte
  assert.equal(sizes[0]+sizes[1],subset.length)
  console.log('Rico / Bandori',sizes)
 }
-assert.equal(known.filter(s=>s.album&&groupKey(s)==='rico').length,58)
+assert.equal(known.filter(s=>s.album&&groupKey(s)==='rico').length,60)
 assert.equal(known.filter(s=>cover(s)&&groupKey(s)==='bandori').length,5)
 assert.equal(known.filter(s=>cover(s)&&groupKey(s)==='rico').length,30)
 assert.equal(events.filter(x=>x.setInfo?.author==='bandori.live').length,36)
@@ -223,8 +235,8 @@ assert.equal(waseda.tracks[0].cover,true)
 assert.equal(assembleStats([waseda]).heardWorks,1)
 
 import {discography} from '../lib/releases.mjs'
-assert.equal(new Set(discography.map(r=>r.key)).size,28)
-assert.equal(songs.filter(s=>s.releases?.length).length,118)
+assert.equal(new Set(discography.map(r=>r.key)).size,29)
+assert.equal(songs.filter(s=>s.releases?.length).length,120)
 for(const {key,ids} of discography){
  const tracks=songs.flatMap(s=>s.releases.filter(r=>r.key===key).map(r=>[r.track,s.id]))
  assert.deepEqual(tracks.sort((a,b)=>a[0]-b[0]).map(t=>t[1]),ids,key)

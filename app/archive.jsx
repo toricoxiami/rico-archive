@@ -9,10 +9,19 @@ import {Lookup,useGate} from './lookup'
 import Feedback from './feedback'
 import {Mark} from './journal'
 import {Switch,useLang} from './lang'
+import {sections,memberships,sectionFor,oldFilters} from '../lib/song-groups.mjs'
 import {groupKey} from '../lib/diary.mjs'
 import {discography} from '../lib/releases.mjs'
- const label=(c,t)=>({rico:t('李子个人＋其他企划','佐々木李子＋その他の企画','Rico & other projects'),bandori:t('BanG Dream! · 三角初華','BanG Dream! · 三角初華','BanG Dream! · Uika Misumi'),'特殊':t('特殊','特殊','Special'),'翻唱':t('翻唱','カバー','Covers'),aveLive:t('Ave Mujica 专场','Ave Mujica 単独','Ave Mujica shows'),soloLive:t('个人专场','ワンマン','Solo shows'),sets:t('已收录歌单','セットリストあり','With setlists'),'个人名义':t('个人名义','ソロ','Solo'),'角色 / 企划':t('角色 / 企划','キャラクター・企画','Characters & projects'),'待确认':t('待确认','確認中','Under review')})[c]||c
-const cats=['个人名义','Ave Mujica','角色 / 企划','特殊','翻唱','待确认']
+ const label=(c,t)=>({
+ '角色歌曲':t('角色歌曲','キャラクターソング','Character songs'),
+ '组合与企划':t('组合与企划','ユニット・企画','Groups & projects'),
+ '合作演唱':t('合作演唱','コラボ楽曲','Collaborations'),
+ '其他参与作品':t('其他参与作品','その他の参加曲','Other contributions'),
+ '个人及其他翻唱':t('个人及其他翻唱','ソロ・その他のカバー','Solo & other covers'),
+ rico:t('李子个人＋其他企划','佐々木李子＋その他の企画','Rico & other projects'),bandori:t('BanG Dream! · 三角初華','BanG Dream! · 三角初華','BanG Dream! · Uika Misumi'),'特殊':t('特殊','特殊','Special'),'翻唱':t('翻唱','カバー','Covers'),aveLive:t('Ave Mujica 专场','Ave Mujica 単独','Ave Mujica shows'),soloLive:t('个人专场','ワンマン','Solo shows'),sets:t('已收录歌单','セットリストあり','With setlists'),'个人名义':t('个人名义','ソロ','Solo'),'角色 / 企划':t('角色 / 企划','キャラクター・企画','Characters & projects'),'待确认':t('待确认','確認中','Under review')})[c]||c
+function songLabel(song,t){
+ return memberships(song).map(({name,title})=>[name,title].filter(Boolean).map(x=>label(x,t)).join(' › ')).join(' / ')
+}
 export function Header({active,offline=false,icon="/icon.svg"}){
  const {t}=useLang()
 
@@ -32,7 +41,7 @@ function Row({item:x,disc}){
  return <a className="row workRow" href={'/works/'+x.id}>
  <strong>{x.title}</strong>
  <span className="performer">{x.byline}</span>
- <span className="workKind">{label(x.categoryLabel,t)}</span>
+ <span className="workKind">{memberships(x).map(g=>label(g.name,t)).join(" / ")}</span>
  <b aria-hidden="true">↗</b>
  {x.releases?.length>0&&<div className="workReleases">
  {x.releases.filter(r=>disc?r.key===disc.key:r===x.releases[0]).map(r=><span className="release" key={r.key}>{!disc&&r.title+' · '}{String(r.track).padStart(2,'0')}{r.bonus?' BONUS':''}</span>)}
@@ -74,17 +83,20 @@ const clean=x=>x.normalize('NFKC').replace(/[úÚ]/g,'u').toLowerCase().replace(
 export function Catalog({items,initial='',query='',live=false}){
  const {t}=useLang()
 
- const [filter,setFilter]=useState(initial),[q,setQ]=useState(query)
- const group=x=>live?x.event_date.slice(0,4):x.categoryLabel
- const options=live?['sets','aveLive','soloLive',...new Set(items.map(group))]:['rico','bandori',...cats]
+ const [filter,setFilter]=useState(!live&&Object.hasOwn(oldFilters,initial)?oldFilters[initial]:initial),[q,setQ]=useState(query)
+ const active=live?null:sectionFor(filter)
+ const group=x=>x.event_date.slice(0,4)
+ const groups=new Map(live?[]:items.map(x=>[x,memberships(x)]))
+ const options=live?['sets','aveLive','soloLive',...new Set(items.map(group))]:sections.map(([key])=>key)
  const disc=!live&&discography.find(r=>r.key===filter)
  const browsing=!live&&(filter==='releases'||!!disc)
  const term=clean(q)
- const matches=term?items.filter(x=>clean([x.title,x.alias,x.versionTitle,x.venue,x.event_date,x.categoryLabel,label(x.categoryLabel,t),x.byline,x.releases?.map(r=>r.artist+' '+r.title).join(' '),x.credit,x.setInfo?.author,...(x.tracks||[]).map(v=>v.id===151?v.title+" 天球のMusica":v.title)].join(' ')).includes(term)):items
+ const matches=term?items.filter(x=>clean([x.title,x.alias,x.versionTitle,x.venue,x.event_date,live?null:songLabel(x,t),x.byline,x.releases?.map(r=>r.artist+' '+r.title).join(' '),x.credit,x.setInfo?.author,...(x.tracks||[]).map(v=>v.id===151?v.title+" 天球のMusica":v.title)].join(' ')).includes(term)):items
  function inGroup(x,key){
-   if(!key||group(x)===key)return true
+   if(!key||(live&&group(x)===key))return true
    if(live)return ((key==='sets'&&x.tracks?.length||key==='aveLive'&&/Ave Mujica [0-9]+(th|st|nd|rd) LIVE/.test(x.title))||(key==='soloLive'&&(/ワンマン|one\s*man|ricorium/i.test(x.title)||x.setInfo?.solo)))
-   return (x.category!=="unknown"&&groupKey(x)===key)||
+   return groups.get(x).some(g=>g.key===key||g.sub===key)||
+     (key==='rico'&&x.category!=='unknown'&&groupKey(x)==='rico')||
      (key==='releases'&&x.releases?.length)||
      (key==='otherSolo'&&x.category==='solo'&&!x.album)||
      x.releases?.some(r=>r.key===key)
@@ -100,13 +112,18 @@ export function Catalog({items,initial='',query='',live=false}){
  history.replaceState(history.state,'',location.href.split('?')[0]+(params.size?'?'+params:''))
  }
  return <><small>{live?'LIVE HISTORY':'MUSIC LIBRARY'}</small><h1>{live?t("出演档案","出演アーカイブ","Event archive"):t("歌曲档案","楽曲アーカイブ","Song archive")}</h1>{live&&<OpenSets events={items} matches={matches} filter={filter} choose={f=>change(f,q)}/>}
- <p>{live?t("包含已公布的未来日程。日期及场馆以活动来源为准。","発表済みの予定を含みます。日時と会場は各公演のページでご確認ください。","Includes announced dates. Check event pages for venue and date changes."):t("可按专辑筛选并按曲序浏览，或搜索曲名、专辑、演唱者和企划。","曲名・歌手・企画名で検索できます。一部は確認中です。","Search by song, artist or project. Some credits are under review.")}</p>
+ <p>{live?t("包含已公布的未来日程。日期及场馆以活动来源为准。","発表済みの予定を含みます。日時と会場は各公演のページでご確認ください。","Includes announced dates. Check event pages for venue and date changes."):t("可按分类、作品或组合筛选，也可按专辑曲序浏览。跨分类歌曲在全部歌曲中只计一次。","作品やユニットで絞り込めます。複数のカテゴリーに属する曲も全曲一覧では1曲として数えます。","Filter by series or group. Songs in multiple categories count once in the full list.")}</p>
  {!live&&<div className="switches"><button aria-pressed={!browsing} onClick={()=>change('',q)}>{t('按歌曲','楽曲別','Songs')}</button><button aria-pressed={browsing} onClick={()=>change('releases',q)}>{t('按专辑 / CD','アルバム・CD別','Albums / CDs')}</button></div>}
- <div className="controls"><input aria-label={t("搜索","検索","Search")} type="search" value={q} onChange={e=>change(filter,e.target.value)} placeholder={live?t("搜索活动、歌曲、日期或场馆","公演名・曲名・日付・会場","Event, song, date or venue"):t("搜索歌曲、发行作品或演唱名义","曲名・作品名・アーティスト","Song, release or artist")}/>
- <select aria-label={t("筛选","絞り込み","Filter")} value={filter} onChange={e=>change(e.target.value,q)}>{browsing?<><option value="releases">{t('全部已收录歌曲','全収録曲','All released tracks')} · {count('releases')}</option>
+ <div className={live?"controls":"controls songFilters"}><input aria-label={t("搜索","検索","Search")} type="search" value={q} onChange={e=>change(filter,e.target.value)} placeholder={live?t("搜索活动、歌曲、日期或场馆","公演名・曲名・日付・会場","Event, song, date or venue"):t("搜索歌曲、发行作品或演唱名义","曲名・作品名・アーティスト","Song, release or artist")}/>
+ <select aria-label={t("筛选","絞り込み","Filter")} value={active?.[0]??filter} onChange={e=>change(e.target.value,q)}>{browsing?<><option value="releases">{t('全部已收录歌曲','全収録曲','All released tracks')} · {count('releases')}</option>
  {Array.from(new Set(discography.map(r=>r.artist))).map(artist=><optgroup key={artist} label={artist}>
  {discography.filter(r=>r.artist===artist).sort((a,b)=>b.year-a.year).map(r=><option key={r.key} value={r.key}>{r.year} · {r.kind==='album'?t('专辑','アルバム','Album'):t('单曲','シングル','Single')} · {r.title} · {count(r.key)}</option>)}
- </optgroup>)}</>:<><option value="">{live?t("全部年份","全年","All years"):t("全部分类","全カテゴリー","All categories")} · {count('')}</option>{options.map(o=><option key={o} value={o}>{label(o,t)} · {count(o)}</option>)}{!live&&<option value="otherSolo">{t("个人名义 · 暂无专辑归属","ソロ・アルバム未登録","Solo · no album listed")} · {count('otherSolo')}</option>}</>}</select>
+ </optgroup>)}</>:<><option value="">{live?t("全部年份","全年","All years"):t("全部分类","全カテゴリー","All categories")} · {count('')}</option>{options.map(o=><option key={o} value={o}>{label(live?o:sectionFor(o)[1],t)} · {count(o)}</option>)}{!live&&filter==='otherSolo'&&<option value="otherSolo">{t("个人名义 · 暂无专辑归属","ソロ・アルバム未登録","Solo · no album listed")}</option>}
+ {!live&&filter==='rico'&&<option value="rico">{label('rico',t)}</option>}</>}</select>
+ {!!active?.[2].length&&<select aria-label={t('子分类','サブカテゴリー','Subcategory')} value={filter} onChange={e=>change(e.target.value,q)}>
+ <option value={active[0]}>{t('全部子分类','すべてのサブカテゴリー','All subcategories')} · {count(active[0])}</option>
+ {active[2].map(([key,name])=><option key={key} value={key}>{label(name,t)} · {count(key)}</option>)}
+ </select>}
  <button onClick={()=>change('','')}>{t("重置","リセット","Reset")}</button></div><p aria-live="polite">{results.length} {t('条记录','件','results')}</p>
  {disc&&<h2>{disc.artist} · {disc.title}{disc.title==='紡ロジック Music Selection'?' (Type C)':''}</h2>}
  {results.map(x=><Row disc={disc} item={x} key={x.id}/>)}{!results.length&&<h2>{t("没有匹配的记录，试试更短的关键词。","一致する記録がありません。","No matches. Try a shorter search.")}</h2>}</>
@@ -115,7 +132,7 @@ export function Detail({item:x,prev,next}){
  const {t}=useLang()
 
  const live=!!x.source_id,base=live?'/appearances':'/works'
- return <article><a href={base}>← {live?t("全部出演","出演一覧","All events"):t("全部歌曲","楽曲一覧","All songs")}</a><p className="tag">{live?x.event_date:label(x.categoryLabel,t)}{live&&'　 /　#'+x.source_id}</p><h1>{x.title}</h1>{!live&&String(x.id)==="85"&&<InkCat/>}
+ return <article><a href={base}>← {live?t("全部出演","出演一覧","All events"):t("全部歌曲","楽曲一覧","All songs")}</a><p className="tag">{live?x.event_date:songLabel(x,t)}{live&&'　 /　#'+x.source_id}</p><h1>{x.title}</h1>{!live&&String(x.id)==="85"&&<InkCat/>}
  {x.byline&&<p>{x.byline}</p>}
  {x.category==='special'&&<p>{t('暂无发行版本','未リリース','Unreleased')}</p>}
  {x.releases?.map(r=><p key={r.key}><a className="release" href={'/works?filter='+encodeURIComponent(r.key)}>{r.year} · {r.artist} · {r.kind==='album'?'Album':'Single'} · {r.title} · {String(r.track).padStart(2,'0')}{r.bonus?' BONUS':''} ↗</a></p>)}

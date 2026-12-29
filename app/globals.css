@@ -351,3 +351,6 @@ body{isolation:isolate}
  .workRow>b{grid-area:1/3}
  .workReleases{grid-area:3/1/4/4}
 }
+
+.controls.songFilters select{flex:1 1 215px;text-overflow:ellipsis}
+@media(max-width:640px){.controls.songFilters select,.controls.songFilters input{flex-basis:100%;min-width:0;max-width:100%}}

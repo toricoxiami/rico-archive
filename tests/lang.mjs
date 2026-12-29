@@ -19,6 +19,11 @@ for(const lang of ['zh','ja','en','ko']){
  const track=sample.tracks.find(x=>!x.excluded&&typeof x.id==='number')
  const one={...sample,event_date:'2025-01-01',tracks:[track]}
  const past=[one,{...one,event_date:'2025-01-02',source_id:'2',tracks:[track,track]},{...one,event_date:'2024-01-01',source_id:'3'}]
+ for(const [filter,ids] of [['precure',[79,104,105,203]],['collab',[12,68]],['ave-covers',[905,906]]]){
+ const page=renderToStaticMarkup(<Languages><Catalog items={songs} initial={filter}/></Languages>)
+ const links=Array.from(page.matchAll(/href="[/]works[/]([0-9]+)"/g),m=>Number(m[1]))
+ if(String(links)!==String(ids))throw Error(filter+' '+links)
+ }
  const catalog=renderToStaticMarkup(<Languages><Catalog live items={past} initial="2025" query="2024"/></Languages>)
  if(!catalog.includes('2025 · 0</option>')||!catalog.includes('2024 · 1</option>')||!catalog.includes('aria-live="polite">0 '))throw Error('Filtered year counts')
  for(const [year,total] of [['2025',3],['',4]]){
