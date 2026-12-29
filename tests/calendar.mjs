@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict'
+import {events} from '../lib/archive.mjs'
+import {calendarIndex,monthDays,shiftMonth,validMonth} from '../lib/calendar.mjs'
+const {days,years,months}=calendarIndex(events,'2026-12-30')
+assert.equal(days.size,443)
+assert.equal([...days.values()].filter(a=>a.length>1).length,136)
+assert.equal(Math.max(...[...days.values()].map(a=>a.length)),3)
+assert.equal([...months.values()].reduce((a,m)=>a+m.shows,0),events.length)
+assert.equal([...months.values()].reduce((a,m)=>a+m.covered,0),164)
+const y=years.get('2026')
+assert.deepEqual([y.shows,y.days,y.covered,y.partial],[80,70,61,17])
+assert.equal(monthDays('2024-02').dates.length,29)
+assert.equal(monthDays('2023-02').dates.length,28)
+assert.equal(monthDays('2026-12').offset,2)
+assert.equal(shiftMonth('2026-12',1),'2027-01')
+assert.equal(shiftMonth('2026-01',-1),'2025-12')
+assert.equal(validMonth('2025-13'),'')
+const sample=calendarIndex([{event_date:'2025-03-01',source_id:'1'},{event_date:'2025-03-02',source_id:'2'}],'2025-03-01',new Set(['1','2']))
+assert.equal(sample.years.get('2025').visits,1)
+assert.equal(sample.years.get('2025').future,1)
+console.log('Calendar dates, coverage, sessions and attendance OK')

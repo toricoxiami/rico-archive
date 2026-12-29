@@ -47,3 +47,9 @@ node tests/query-http.mjs
 ## Beta · 0th LIVE 32a11178
 
 333643 的站内标题去掉音乐祭前缀，保留原始快照。905、906 的演唱名义同 Ave Mujica，仍为翻唱。回归覆盖歌曲出演履历。
+
+## 2026-12-30 · beta · 出演月历与年度统计 · cdc11746
+
+/appearances?view=month 支持切月、筛选、同日分场、歌单状态与本机到场星标。年度统计可点月份。日历按档案日期汇总，592 场、443 天、136 个多场日。Chrome 四语四主题共 16 组，模拟本机记录，未接外部日历。
+通过 npm test、node tests/calendar.mjs、node tests/lang.mjs、node tests/beta.mjs、npm run build、node tests/http.mjs、python tests/calendar-ui.py。未验真机和登录态预览。回退基线 dc9a8b1，需要回退时用 git revert，不重置共享分支。
+下一台电脑在干净 beta 执行 git fetch origin、git pull --ff-only origin beta、git log -1 --oneline、npm.cmd ci --include=dev，再运行上述测试。当前提交以本节所在提交为准，部署见 GitHub 该提交的 Vercel 状态。main 保持 7f03206。

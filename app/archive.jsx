@@ -1,4 +1,6 @@
 'use client'
+import Calendar from './calendar'
+import {validMonth} from '../lib/calendar.mjs'
 import InkCat,{HomeCat} from './ink-cat'
 import {useState,useEffect} from 'react'
 import Bird from './bird'
@@ -80,7 +82,9 @@ export function Home({songs,events,highlights,offline=false}){
  </section></>
 }
 const clean=x=>x.normalize('NFKC').replace(/[úÚ]/g,'u').toLowerCase().replace(/\s/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))
-export function Catalog({items,initial='',query='',live=false}){
+export function Catalog({items,initial='',query='',live=false,initialView='list',initialMonth=''}){
+ const [view,setView]=useState(['month','year'].includes(initialView)?initialView:'list')
+ const [month,setMonth]=useState(validMonth(initialMonth))
  const {t}=useLang()
 
  const [filter,setFilter]=useState(!live&&Object.hasOwn(oldFilters,initial)?oldFilters[initial]:initial),[q,setQ]=useState(query)
@@ -104,9 +108,12 @@ export function Catalog({items,initial='',query='',live=false}){
  const count=key=>matches.reduce((n,x)=>inGroup(x,key)?n+1:n,0)
  const results=matches.filter(x=>inGroup(x,filter))
  if(disc)results.sort((a,b)=>disc.ids.indexOf(a.id)-disc.ids.indexOf(b.id))
- function change(f,v){
+ function change(f,v,mode=view,period=''){
+ setView(mode);setMonth(period)
  setFilter(f);setQ(v)
  const params=new URLSearchParams()
+ if(live&&mode!=='list')params.set('view',mode)
+ if(live&&period)params.set('month',period)
  if(f)params.set('filter',f)
  if(v)params.set('q',v)
  history.replaceState(history.state,'',location.href.split('?')[0]+(params.size?'?'+params:''))
@@ -126,7 +133,7 @@ export function Catalog({items,initial='',query='',live=false}){
  </select>}
  <button onClick={()=>change('','')}>{t("重置","リセット","Reset")}</button></div><p aria-live="polite">{results.length} {t('条记录','件','results')}</p>
  {disc&&<h2>{disc.artist} · {disc.title}{disc.title==='紡ロジック Music Selection'?' (Type C)':''}</h2>}
- {results.map(x=><Row disc={disc} item={x} key={x.id}/>)}{!results.length&&<h2>{t("没有匹配的记录，试试更短的关键词。","一致する記録がありません。","No matches. Try a shorter search.")}</h2>}</>
+ {live?<Calendar events={results} view={view} month={month} change={(mode,m)=>change(filter,q,mode,m)} Row={Row}/>:results.map(x=><Row disc={disc} item={x} key={x.id}/>)}{!results.length&&<h2>{t("没有匹配的记录，试试更短的关键词。","一致する記録がありません。","No matches. Try a shorter search.")}</h2>}</>
 }
 export function Detail({item:x,prev,next}){
  const {t}=useLang()

@@ -1,0 +1,56 @@
+"""Run after npm run build. All attendance data is synthetic and browser-local."""
+import subprocess
+import time
+from playwright.sync_api import sync_playwright
+
+base='http://127.0.0.1:38798'
+server=subprocess.Popen(['node','node_modules/next/dist/bin/next','start','-H','127.0.0.1','-p','38798'])
+try:
+    time.sleep(2)
+    with sync_playwright() as p:
+        browser=p.chromium.launch(channel='chrome')
+        for i,lang in enumerate(['zh','ja','ko','en']):
+            for j,theme in enumerate(['wine','blue','gold','reversi']):
+                width=[320,360,430,1100][(i+j)%4]
+                page=browser.new_page(viewport={'width':width,'height':850},timezone_id='America/Los_Angeles')
+                page.set_default_timeout(5000)
+                errors=[]
+                page.on('pageerror',lambda e:errors.append(str(e)))
+                page.route('https://**/*',lambda route: route.abort())
+                page.add_init_script(f"""localStorage.setItem('rico.attendance','["374626"]')
+localStorage.setItem('rico.theme','{theme}')""")
+                page.goto(base+'/appearances?view=month&month=2024-04&lang='+lang)
+                def fits():
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,lang,theme)
+                day=page.locator('.calGrid button[aria-label^="2024-04-28"]')
+                day.click()
+                assert '★' in day.inner_text()
+                assert page.locator('.calDetail').count()==3
+                assert page.locator('.calDetail a[href="/appearances/374626"]').count()==1
+                assert page.locator('.calDetail>b').all_inner_texts()[0].startswith('★')
+                assert page.locator('html').get_attribute('data-theme')==theme
+                assert page.locator('html').get_attribute('lang').startswith(lang)
+                fits()
+                tabs=page.locator('.calTabs button')
+                tabs.nth(2).click()
+                assert page.locator('.calYear').count()>5
+                fits()
+                page.locator('.calYear').filter(has_text='2026').first.locator('button').last.click()
+                assert 'month=2026-12' in page.url
+                page.locator('.calNav button').last.click()
+                assert 'month=2027-01' in page.url
+                page.locator('input[type=search]').first.fill('PROVE')
+                assert 'q=PROVE' in page.url
+                tabs.first.click()
+                assert page.locator('a.row').count()>0
+                tabs.nth(1).click()
+                page.locator('input[type=search]').first.fill('no_such_event_123')
+                assert page.locator('.calMonth').count()==0
+                assert page.evaluate('localStorage.getItem("rico.attendance")')=='["374626"]'
+                assert not errors,errors
+                print(lang,theme,width,'OK',flush=True)
+                page.close()
+        browser.close()
+finally:
+    server.terminate()
+    server.wait()
