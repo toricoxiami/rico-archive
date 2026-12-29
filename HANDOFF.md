@@ -1,8 +1,16 @@
-# 发布门槛复核 · 2026-12-30 · 暂留 beta
+# 换机入口 · 2026-12-30
+
+**未发布。** 正式站 main 7f03206 / 10587eb5（234 首）。候选 beta 应用 8b2abb6 / 12031d5b（235 首）。本轮只更新文档，验收快照为 90294e1，最新文档提交用 git log -1 --oneline 核对。生产发布授权尚未核实，保留稳定版。当前生产为未来回退首选，详见下节。
+
+先看[另一台 Windows PC](#另一台-windows-pc)，不要把旧历史、私有资料或原有离线文件推送到公开仓库。新克隆在 Windows、Git 2.53、Node 24.13.1、npm 11.8.0 下使用本机 npm 缓存安装成功，数据、日历、四语、beta、额度模拟、构建及两组 HTTP 测试通过。未实测另一台实体设备。
+
+[维护清单与离线限制](docs/maintenance.md#2026-12-30-候选复核) · [受保护月历](https://rico-archive-git-beta-xiami4.vercel.app/appearances?view=month)。优先修复离线深链接，再核实缺失歌单与场馆。
+
+## 发布门槛复核 · 2026-12-30 · 暂留 beta
 
 正式站未发布本轮改动。main 7f03206，当前生产 AaksoJ7yZzZojPryCnc61TLP9sXj / 10587eb5，前一生产 FwgWAgPbu7wQAP5uLGm11ZQZX1KZ 为 Ready、回退菜单可用，未实际操作。已验收 beta 2c208a7（应用 8b2abb6，构建 12031d5b），本次仅补文档。包版本 1.1.0-beta.1。发布前须明确本次 main 授权与回退范围，重新核对实际分支、生产目标和免费额度。不要把本文视作发布授权。
 
-本地正式模式用回环地址和正式 Host 验证了索引、robots、站点地图、公开 API 缓存与 304、个人接口 no-store、统计页 noindex、维护入口 404、非正式 Host 403、署名与场馆筛选。已恢复常规预览构建并复跑 HTTP。生产配置及访问控制未动，未进行新版上线后验证。未生成或分发离线文件。按需生成时使用 npm run sync:offline 和 node tests/beta.mjs --offline。
+本地正式模式用回环地址和正式 Host 验证了索引、robots、站点地图、公开 API 缓存与 304、个人接口 no-store、统计页 noindex、维护入口 404、非正式 Host 403、署名与场馆筛选。已恢复常规预览构建并复跑 HTTP。生产配置及访问控制未动，未进行新版上线后验证。发布演练未分发离线文件。后续已在独立临时目录验证生成，未覆盖旧文件。按需生成时使用 npm run sync:offline 和 node tests/beta.mjs --offline。
 
 跨 PC 请先核对 git status -sb，干净的 beta 执行 git fetch origin 和 git pull --ff-only origin beta，再用 git log -1 --oneline 查看当前文档提交及 npm.cmd ci --include=dev 安装依赖。部署状态以该提交 Vercel 状态为准。
 
@@ -37,16 +45,17 @@
 
 ## 另一台 Windows PC
 
-先读 AGENTS.md。旧仓库曾重建公开历史，优先在新目录克隆，保留旧目录和未提交工作。不要合并旧历史、推送旧标签或上传旧资料。使用 Node.js 22.16 或兼容版本，在空闲父目录执行：
+先读 AGENTS.md。旧仓库曾重建公开历史，优先在新目录克隆，保留旧目录和未提交工作。不要合并旧历史、推送旧标签或上传旧资料。使用 Node.js 22.16 或兼容版本（本轮使用 24.13.1），在空闲父目录执行：
 
 ```powershell
-git clone --branch beta https://github.com/toricoxiami/rico-archive.git rico-archive-v11
-Set-Location rico-archive-v11
+git clone --branch beta https://github.com/toricoxiami/rico-archive.git rico-archive-beta
+Set-Location rico-archive-beta
 git status -sb
 git branch -avv
 git ls-remote origin refs/heads/main refs/heads/beta
 npm.cmd ci --include=dev
 npm.cmd test
+node tests/calendar.mjs
 node tests/lang.mjs
 node tests/beta.mjs
 node tests/quota-model.mjs
@@ -55,7 +64,7 @@ node tests/http.mjs
 node tests/query-http.mjs
 ```
 
-已确认同一历史的干净 beta 可用 git fetch origin 后 git pull --ff-only origin beta。有分叉先停下核对。可选共享限流测试 node tests/shared-limit.mjs 需要 fakeredis[lua]。不要压测上游。后续先在 beta 验收，每次发布 main 需另行确认。
+已确认同一历史的干净 beta 可用 git fetch origin 后 git pull --ff-only origin beta。有分叉先停下核对。在新目录执行 npm.cmd ci 会重建 node_modules。可选浏览器测试 python tests/calendar-ui.py 需先构建并安装 Chrome 和 Playwright Python（已测 Python 3.14.3、Playwright 1.65.3）。可选共享限流测试 node tests/shared-limit.mjs 需要 fakeredis[lua]。不要压测上游。后续先在 beta 验收，每次发布 main 需另行确认。
 
 代码不含本机到场记录。转移前按[迁移说明](docs/transfer.md)分别从原域名、预览和离线文件导出，在目标端预览再合并。不要把备份、凭据或资料原件加入 Git。离线文件不随线上发布更新，按需本地生成。
 
@@ -83,40 +92,33 @@ node tests/query-http.mjs
 
 /appearances?view=month 支持切月、筛选、同日分场、歌单状态与本机到场星标。年度统计可点月份。日历按档案日期汇总，592 场、443 天、136 个多场日。Chrome 四语四主题共 16 组，模拟本机记录，未接外部日历。
 通过 npm test、node tests/calendar.mjs、node tests/lang.mjs、node tests/beta.mjs、npm run build、node tests/http.mjs、python tests/calendar-ui.py。未验真机和登录态预览。回退基线 dc9a8b1，需要回退时用 git revert，不重置共享分支。
-下一台电脑在干净 beta 执行 git fetch origin、git pull --ff-only origin beta、git log -1 --oneline、npm.cmd ci --include=dev，再运行上述测试。当前提交以本节所在提交为准，部署见 GitHub 该提交的 Vercel 状态。main 保持 7f03206。
 
 ## 2026-12-30 · beta · 出演场馆复核 · a283a9eb
 
 依据活动标题补齐 11 场 AKIHABARAゲーマーズ本店，场馆待查 10 场，无合并。按日期和规范化标题比对未见完全相同的活动。8dd9f62 已确认 Vercel 成功，匿名访问预览返回 302。
 通过 npm test、node tests/calendar.mjs、node tests/lang.mjs、node tests/beta.mjs、npm run build、node tests/http.mjs、python tests/calendar-ui.py。未验真机和登录态预览。回退基线 8dd9f62，需要回退时用 git revert，不重置共享分支。
-下一台电脑在干净 beta 执行 git fetch origin、git pull --ff-only origin beta、git log -1 --oneline、npm.cmd ci --include=dev，再运行上述测试。当前提交以本节所在提交为准，部署见 GitHub 该提交的 Vercel 状态。main 保持 7f03206。
 
 ## 2026-12-30 · beta · 年度热力图与个人日历 · 16ebde67
 
 年度卡片按天显示场次数，点月份进入月历。只看我去过的模式在当前页面内存筛选，个人月份及记录不写入查询参数。Chrome 模拟闰年单场记录，核对 366 天与三场日，16 组均通过。3fe1739 已确认 Vercel 成功。
 通过 npm test、node tests/calendar.mjs、node tests/lang.mjs、node tests/beta.mjs、npm run build、node tests/http.mjs、python tests/calendar-ui.py。未验真机和登录态预览。回退基线 3fe1739，需要回退时用 git revert，不重置共享分支。
-下一台电脑在干净 beta 执行 git fetch origin、git pull --ff-only origin beta、git log -1 --oneline、npm.cmd ci --include=dev，再运行上述测试。当前提交以本节所在提交为准，部署见 GitHub 该提交的 Vercel 状态。main 保持 7f03206。
 
 ## 2026-12-30 · beta · 年份和类型组合筛选 · 6c7d7ee7
 
 年份筛选独立于歌单和专场，可与搜索叠加。旧年份链接仍可用。重置清除本机筛选，月历以 × 标识场次数。已核实 2026 年有歌单 61 场，限定年份不跨年。a5c967f 已确认 Vercel 成功。
 通过 npm test、node tests/calendar.mjs、node tests/lang.mjs、node tests/beta.mjs、npm run build、node tests/http.mjs、python tests/calendar-ui.py。未验真机和登录态预览。回退基线 a5c967f，需要回退时用 git revert，不重置共享分支。
-下一台电脑在干净 beta 执行 git fetch origin、git pull --ff-only origin beta、git log -1 --oneline、npm.cmd ci --include=dev，再运行上述测试。当前提交以本节所在提交为准，部署见 GitHub 该提交的 Vercel 状态。main 保持 7f03206。
 
 ## 2026-12-30 · beta · 月历键盘浏览 · 5a988404
 
 左右方向键跳至相邻出演日，Home / End 跳至当月首末出演日。年度卡片切换后聚焦月标题，悬停保留热力色差。16 组浏览器验证通过，未在真实读屏软件中验证。5712812 已确认 Vercel 成功。
 通过 npm test、node tests/calendar.mjs、node tests/lang.mjs、node tests/beta.mjs、npm run build、node tests/http.mjs、python tests/calendar-ui.py。未验真机和登录态预览。回退基线 5712812，需要回退时用 git revert，不重置共享分支。
-下一台电脑在干净 beta 执行 git fetch origin、git pull --ff-only origin beta、git log -1 --oneline、npm.cmd ci --include=dev，再运行上述测试。当前提交以本节所在提交为准，部署见 GitHub 该提交的 Vercel 状态。main 保持 7f03206。
 
 ## 2026-12-30 · beta · 精确场馆筛选 · a96d9ab5
 
 出演详情可查看同场馆的全部活动。557 场具名场所、233 个名称，按原名筛选，不合并分厅。未公开、线上、仅城市及模糊地点留在全量列表。三越劇場 8 场刷新与 16 组浏览器测试通过。0c8e2ac 的真实 Beta 已验构建、年度到月历、昼夜场、署名和专辑轨次。内存 Redis 共享限流测试通过。
 通过 npm test、node tests/calendar.mjs、node tests/lang.mjs、node tests/beta.mjs、npm run build、node tests/http.mjs、python tests/calendar-ui.py。未验真机和登录态预览。回退基线 0c8e2ac，需要回退时用 git revert，不重置共享分支。
-下一台电脑在干净 beta 执行 git fetch origin、git pull --ff-only origin beta、git log -1 --oneline、npm.cmd ci --include=dev，再运行上述测试。当前提交以本节所在提交为准，部署见 GitHub 该提交的 Vercel 状态。main 保持 7f03206。
 
 ## 2026-12-30 · beta · 日历日期边界 · 12031d5b
 
 日历排除日期缺失与无效日期，按场次编号去重。当前 592 条日期均有效。触控模拟和键盘测试覆盖 28、29、30、31 天月份、旧年份链接及详情到场馆筛选。月历呈现前立即计数的测试改用等待目标天数。c7c0d75 已确认 Vercel 成功。
 通过 npm test、node tests/calendar.mjs、node tests/lang.mjs、node tests/beta.mjs、npm run build、node tests/http.mjs、python tests/calendar-ui.py。未验真机和登录态预览。回退基线 c7c0d75，需要回退时用 git revert，不重置共享分支。
-下一台电脑在干净 beta 执行 git fetch origin、git pull --ff-only origin beta、git log -1 --oneline、npm.cmd ci --include=dev，再运行上述测试。当前提交以本节所在提交为准，部署见 GitHub 该提交的 Vercel 状态。main 保持 7f03206。
