@@ -21,7 +21,7 @@ export function Header({active,offline=false,icon="/icon.svg"}){
 export function Footer({offline=false}){
  const {t}=useLang()
 
- return <footer>RICO ARCHIVE {process.env.NEXT_PUBLIC_RICO_STAGE==='public'&&'1.0.0 · Public Beta'}　·　<a href="/sources">{t("非官方 · 资料协力与来源","非公式 · 資料協力・出典","Unofficial · Credits & sources")}</a>　<Feedback/><br/>Eventernote　·　MusicBrainz　·　Wikidata　{!offline&&process.env.NEXT_PUBLIC_RICO_STAGE!=='public'&&<a href="/api-doc">{t("开放 API ↗","公開 API ↗","Public API ↗")}</a>}</footer>
+ return <footer>RICO ARCHIVE 1.1.0 · Beta　·　<a href="/sources">{t("非官方 · 资料协力与来源","非公式 · 資料協力・出典","Unofficial · Credits & sources")}</a>　<Feedback/><br/>Eventernote　·　MusicBrainz　·　Wikidata　{!offline&&<a href="/api">{t("开放 API ↗","公開 API ↗","Public API ↗")}</a>}</footer>
 }
 function Row({item:x,disc}){
  const {t}=useLang()

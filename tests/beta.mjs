@@ -97,7 +97,7 @@ assert.equal(robots().rules[0].disallow,'/')
 process.env.SITE_URL='https://riconotorico.live/'
 const urls=m.exports.sitemap().map(x=>new URL(x.url).href)
 assert.equal(new Set(urls).size,urls.length)
-assert(urls.every(u=>/^https:\/\/riconotorico\.live\/(?:ranking|wiki|sources|api-doc|(?:works|appearances)(?:\/(?:\d+|valencia-[12]|paper-\d{8}))?)?$/.test(u)))
+assert(urls.every(u=>/^https:\/\/riconotorico\.live\/(?:ranking|wiki|sources|api|(?:works|appearances)(?:\/(?:\d+|valencia-[12]|paper-\d{8}))?)?$/.test(u)))
 assert.equal(robots().sitemap,'https://riconotorico.live/sitemap.xml')
 const req={nextUrl:new URL('https://localhost/api/v1/stats?userId=TEST_ONLY'),method:'GET',headers:new Headers()}
 for(const key of ['RICO_HOSTED','VERCEL_ENV','VERCEL_URL','VERCEL','RICO_LOCAL_COUNTS'])delete process.env[key]
@@ -121,8 +121,14 @@ assert.equal(proxy(publicReq).status,403)
 process.env.RICO_PUBLIC_BETA='1'
 assert.equal(proxy(req).status,403)
 assert.equal(proxy(publicReq).status,200)
+assert.equal(robots().rules[0].allow,'/')
+for(const path of ['/api','/works/97','/appearances/72175','/api/openapi.json','/api/v1/meta','/api/v1/works/97/performances','/stats']){
+ const r=proxy({...publicReq,nextUrl:new URL(path,req.nextUrl)})
+ assert.equal(r.status,200,path)
+ assert.equal(r.headers.has('X-Robots-Tag'),path.startsWith('/api/')||path==='/stats',path)
+}
 assert.equal(proxy(publicReq).headers.get('Referrer-Policy'),'no-referrer')
-for(const path of ['/maintenance','/maintenance/','/maintenance.rsc','/api/v1/works','/api/v1/appearances','/api/v1/artist','/api-doc','/api/openapi.json']){
+for(const path of ['/maintenance','/maintenance/','/maintenance.rsc','/api-doc','/api/v1/private','/api/v1/stats/export']){
  assert.equal(proxy({...publicReq,nextUrl:new URL(path,req.nextUrl)}).status,404)
 }
 delete process.env.RICO_PUBLIC_BETA

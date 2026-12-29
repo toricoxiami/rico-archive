@@ -77,7 +77,7 @@ export default function Journal({events,songs,offline=false,profile=null}){
  flagDuplicates(a.rowsRead>a.totalUserEvents);warn(a.partial);add(a.matchedEvents.map(x=>String(x.source_id)),false,t('读取 ','取得 ','Read ')+a.rowsRead+t(' 条 · 去重后 ',' 件 · 重複除外後 ',' rows · Unique ')+a.totalUserEvents+' · ')
  }catch{m(t('无法导入，请检查用户名或粘贴活动链接。','取得失敗。公演URLを入力してください。','Import failed. Check ID or paste event URLs.'))}finally{b(false)}
  }
- return <><small>MY RICO　 /　 {process.env.NEXT_PUBLIC_RICO_STAGE==='public'?'1.0.0 PUBLIC BETA':'V1.0 BETA 2'}　/　{offline?t('离线版','オフライン','Offline'):t('在线版','オンライン','Online')}　·　{process.env.NEXT_PUBLIC_RICO_BUILD}</small><h1>{profile?'@'+profile.userId:t('我的现场','マイライブ','My shows')}</h1>
+ return <><small>MY RICO　 /　 1.1.0 BETA　/　{offline?t('离线版','オフライン','Offline'):t('在线版','オンライン','Online')}　·　{process.env.NEXT_PUBLIC_RICO_BUILD}</small><h1>{profile?'@'+profile.userId:t('我的现场','マイライブ','My shows')}</h1>
  {profile?<p>{t('公开记录 · 只读','公開記録 · 閲覧のみ','Public events · Read only')}　{t("已读取 ","取得 ","Retrieved ")}{profile.rowsRead} / {profile.total??'—'}　{t('去重后 ','重複除外後 ','Unique ')}{profile.uniqueCount}　{t('匹配 ','一致 ','Matched ')}{mine.length}　<a href="/stats">{t('返回我的记录','自分の記録へ','My records')} ↗</a></p>:<p>{t('记录只保存在当前浏览器，离线文件与不同网址分别保存。按日本日期排除未来活动。歌单推算不代表实际听到。','ブラウザ内で URL・ファイルごとに保存。未来の公演は除外。曲数はセットリストによる推定です。','Stored locally, separately for offline files and sites. Future shows excluded. Songs are inferred from setlists.')}</p>}
  <Privacy/>
  <div className="visitTabs">

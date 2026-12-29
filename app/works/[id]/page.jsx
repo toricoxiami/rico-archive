@@ -7,3 +7,13 @@ export default async function Page({params}){
  const i=list.indexOf(x)
  return <Detail item={x} prev={list[i-1]} next={list[i+1]}/>
 }
+export const dynamicParams=false
+export function generateStaticParams(){
+ return list.map(x=>({id:String(x.id)})).concat({id:'110'})
+}
+export async function generateMetadata({params}){
+ const x=findRecord(list,(await params).id)
+ if(!x)return {}
+ const title=x.title+' ｜ 佐々木李子 ｜ RICO ARCHIVE'
+ return {title,alternates:{canonical:'https://riconotorico.live/works/'+x.id}}
+}

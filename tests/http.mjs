@@ -1,3 +1,4 @@
+import {get} from 'node:http'
 import {createRequire} from 'node:module'
 const require=createRequire(import.meta.url)
 import {spawn} from 'node:child_process'
@@ -11,8 +12,30 @@ try{
  await new Promise(r=>setTimeout(r,250))
  }
  assert.match(await (await fetch(base+'/robots.txt')).text(),/^Disallow: \/$/m)
+ const spec=await (await fetch(base+'/api/openapi.json')).json()
+ assert.equal(Object.keys(spec.paths).length,8)
+ assert(!JSON.stringify(spec).includes('userId'))
+ for(const path of Object.keys(spec.paths)){
+  const url=base+path.replace('{id}',path.includes('works')?'97':'72175')
+  const r=await fetch(url)
+  assert.equal(r.status,200,url)
+  assert.equal(r.headers.get('access-control-allow-origin'),'*')
+  assert(!/userId|author|playlist|setInfo|\/status\//.test(await r.text()))
+  assert(r.headers.get('etag'))
+  const cached=await new Promise((resolve,reject)=>get(url,{headers:{'If-None-Match':r.headers.get('etag')}},res=>{res.resume();resolve({status:res.statusCode})}).on('error',reject))
+  assert.equal(cached.status,304,path)
+  console.log(path,cached.status,r.headers.get('cache-control'))
+ }
+ for(const path of ['/works/97','/appearances/72175']){
+  const r=await fetch(base+path)
+  assert.match(await r.text(),/rel="canonical"/)
+  assert.equal(r.headers.get('x-nextjs-cache'),'HIT')
+  console.log(path,r.headers.get('x-nextjs-cache'),r.headers.get('cache-control'))
+ }
  const invalid=await fetch(base+'/api/v1/stats')
  assert.equal(invalid.status,400)
+ assert(!invalid.headers.has('access-control-allow-origin'))
+ assert.equal((await fetch(base+'/api/v1/works/987654',{headers:{'if-none-match':'*'}})).status,404)
  assert.match(invalid.headers.get('cache-control'),/no-store/)
  assert.match(invalid.headers.get('x-robots-tag'),/noindex/)
  const home=await (await fetch(base)).text()

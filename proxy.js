@@ -1,3 +1,4 @@
+import {indexable,publicApi} from './lib/visibility.mjs'
 import {traffic} from './lib/traffic.mjs'
 import {NextResponse} from 'next/server'
 
@@ -16,7 +17,7 @@ export function proxy(request){
  }
  const path=request?.nextUrl?.pathname
  const restricted=/^\/(?:maintenance|api-doc)(?:[/.]|$)/i.test(path) ||
-  (/^\/api(?:\/|$)/i.test(path) && path!=='/api/v1/stats')
+  (/^\/api(?:\/|$)/i.test(path) && path!=='/api/v1/stats' && path!=='/api' && !publicApi(path))
  if(production && restricted){
   return new NextResponse(null,{status:404,headers:{'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow'}})
  }
@@ -26,8 +27,22 @@ export function proxy(request){
   const total=traffic.count(request.nextUrl.pathname,request.method,h.has('rsc')||h.has('next-router-prefetch')||h.get('purpose')==='prefetch'||h.get('sec-purpose')?.includes('prefetch'))
   if(total&&total%100===0)console.info('RICO local totals',traffic.snapshot())
  }
- const result = NextResponse.next()
- result.headers.set('X-Robots-Tag','noindex, nofollow')
+ // Validate IDs before responding to conditional requests, including unknown paths.
+ let result = NextResponse.next()
+ if(publicApi(path)&&['GET','HEAD'].includes(request.method)){
+  const [, , ,kind,id]=path.split('/')
+  const ids=kind==='works'?process.env.RICO_WORK_IDS:process.env.RICO_EVENT_IDS
+  if(!id||ids?.split(',').includes(id)){
+   const tag='W/"'+process.env.NEXT_PUBLIC_RICO_BUILD+'-'+path+'"'
+   const match=request.headers.get('if-none-match')?.split(',').some(t=>t.trim()==='*'||t.trim().replace(/^W\//,'')===tag.slice(2))
+   if(match)result=new NextResponse(null,{status:304,headers:{
+    'Access-Control-Allow-Origin':'*','Access-Control-Expose-Headers':'ETag, Link',
+    'Link':'</sources>; rel="describedby"','Cache-Control':'public, max-age=300, s-maxage=3600, stale-while-revalidate=600'
+   }})
+   result.headers.set('ETag',tag)
+  }
+ }
+ if(!open || !indexable(path))result.headers.set('X-Robots-Tag','noindex, nofollow')
  result.headers.set('Referrer-Policy','no-referrer')
  return result
 }

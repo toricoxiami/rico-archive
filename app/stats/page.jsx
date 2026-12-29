@@ -1,3 +1,4 @@
+export const metadata={robots:{index:false,follow:false}}
 import {today} from '../../lib/sets.mjs'
 import {queryUser} from '@/lib/eventernote'
 import {validUser} from '../../lib/query.mjs'

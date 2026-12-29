@@ -1,3 +1,4 @@
+import {publicBuild} from '../lib/visibility.mjs'
 import {Languages} from './lang'
 import './globals.css'
 import {Header,Footer} from './archive'
@@ -7,7 +8,7 @@ const cover='https://riconotorico.live/rico-share.png'
 export const metadata={
  openGraph:{title,description,images:[{url:cover,width:1200,height:630,alt:title}]},
  twitter:{card:'summary_large_image',title,description,images:[{url:cover,alt:title}]},
- robots:{index:false,follow:false},title:'RICO ARCHIVE · 佐々木李子',description:'佐佐木李子歌曲与出演档案'}
+ robots:{index:publicBuild(),follow:publicBuild()},title:'RICO ARCHIVE · 佐々木李子',description:'佐佐木李子歌曲与出演档案'}
 function BackgroundBird(){
  // Lift by 1.5 eye diameters before rotating so the offset points up-right.
  return <svg aria-hidden="true" focusable="false" className="backgroundBird" viewBox="-20 -36 160 160">
