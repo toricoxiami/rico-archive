@@ -1344,7 +1344,11 @@
         902
       ]
     ],
-    "torico": true
+    "torico": true,
+    "versions": {
+      "0": "Talk · Cantonese a cappella",
+      "5": "アコギ弾き語り"
+    }
   },
   {
     "event": "489616",
@@ -1375,7 +1379,11 @@
         902
       ]
     ],
-    "torico": true
+    "torico": true,
+    "versions": {
+      "0": "Talk · Cantonese a cappella",
+      "5": "アコギ弾き語り"
+    }
   },
   {
     "event": "495060",
@@ -1574,7 +1582,7 @@
       ],
       [
         4,
-        "フレンドパスワード"
+        202
       ],
       [
         5,
@@ -1597,7 +1605,10 @@
         118
       ]
     ],
-    "torico": true
+    "torico": true,
+    "versions": {
+      "4": "佐々木李子 · Original"
+    }
   },
   {
     "event": "488083",
@@ -1657,7 +1668,10 @@
         167
       ]
     ],
-    "torico": true
+    "torico": true,
+    "versions": {
+      "3": "アコギ弾き語り"
+    }
   },
   {
     "event": "474328",
@@ -1676,7 +1690,13 @@
         177
       ]
     ],
-    "torico": true
+    "torico": true,
+    "rehearsal": [
+      "道（弾き語り）"
+    ],
+    "versions": {
+      "3": "弾き語り"
+    }
   },
   {
     "event": "479357",
@@ -1695,7 +1715,10 @@
         175
       ]
     ],
-    "torico": true
+    "torico": true,
+    "rehearsal": [
+      "魂の麻辣湯"
+    ]
   },
   {
     "event": "474331",
@@ -1752,7 +1775,10 @@
         174
       ]
     ],
-    "torico": true
+    "torico": true,
+    "rehearsal": [
+      "オランジェット"
+    ]
   },
   {
     "event": "474333",
@@ -3505,5 +3531,74 @@
       ]
     ],
     "anonymousReport": true
+  },
+  {
+    "event": "444328",
+    "source": null,
+    "anonymousReport": true,
+    "partial": true,
+    "tracks": [
+      [
+        4,
+        202
+      ]
+    ],
+    "versions": {
+      "4": "だいあ · Original"
+    }
+  },
+  {
+    "event": "444329",
+    "source": null,
+    "anonymousReport": true,
+    "partial": true,
+    "tracks": [
+      [
+        4,
+        202
+      ]
+    ],
+    "versions": {
+      "4": "だいあ · Original"
+    }
+  },
+  {
+    "event": "463468",
+    "source": null,
+    "anonymousReport": true,
+    "partial": true,
+    "tracks": [
+      [
+        1,
+        167
+      ],
+      [
+        2,
+        168
+      ],
+      [
+        3,
+        169
+      ]
+    ],
+    "rehearsal": [
+      "魂の麻辣湯"
+    ]
+  },
+  {
+    "event": "481971",
+    "source": null,
+    "anonymousReport": true,
+    "partial": true,
+    "tracks": [
+      [
+        1,
+        118
+      ]
+    ],
+    "localOrder": true,
+    "short": [
+      1
+    ]
   }
 ]

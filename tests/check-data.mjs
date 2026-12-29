@@ -34,11 +34,11 @@ ok('events file',fs.existsSync(path.join(RAW,'events.json')));
 
 const cls = JSON.parse(fs.readFileSync(path.join(RAW, 'songs.json'), 'utf8'));
 const items = (cls.items || []).filter((i) => i.category !== 'duplicate');
-ok('works == 200', items.length === 200, `count=${items.length}`);
+ok('works == 201', items.length === 201, `count=${items.length}`);
 const by = (c) => items.filter((i) => i.category === c).length;
 ok('ave-mujica == 33', by('ave-mujica') === 33, `count=${by('ave-mujica')}`);
 ok('solo == 86', by('solo') === 86, `count=${by('solo')}`);
-ok('character == 33', by('character') === 33, `count=${by('character')}`);
+ok('character == 34', by('character') === 34, `count=${by('character')}`);
 ok('unknown == 48', by('unknown') === 48, `count=${by('unknown')}`);
 
 console.log(`\nRESULT ${pass} passed, ${fail} failed`);

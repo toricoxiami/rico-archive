@@ -613,7 +613,7 @@
       "category": "ave-mujica"
     },
     {
-      "title": "天球のMusica",
+      "title": "天球(そら)のMúsica",
       "category": "ave-mujica"
     },
     {
@@ -811,6 +811,10 @@
     {
       "title": "舞踏の影法師。",
       "category": "unknown"
+    },
+    {
+      "title": "フレンドパスワード",
+      "category": "character"
     }
   ]
 }

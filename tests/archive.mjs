@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {songs,events,findRecord} from '../lib/archive.mjs'
 import {works,assembleStats} from '../lib/data.js'
-assert.equal(songs.length,233)
+assert.equal(songs.length,234)
 assert.match(songs.find(s=>s.id===124).versionTitle,/Piano/)
 assert.equal(songs.find(s=>s.id===932).category,'cover')
 assert.equal(events.length,592)
@@ -232,3 +232,11 @@ for(const {key,ids} of discography){
 assert.deepEqual(findRecord(songs,'52').releases.map(r=>r.track),[5,1])
 assert.equal(findRecord(songs,'53').single.track,2)
 assert.equal(findRecord(songs,'140').releases.length,3)
+
+for(const id of [444328,444329,463468,481971])assert(show(id).setInfo.partial&&show(id).setInfo.anonymousReport)
+assert.deepEqual(show(463468).tracks.map(t=>t.id),[167,168,169])
+assert.deepEqual(show(481971).tracks.map(t=>t.id),[118])
+assert.deepEqual(show(481971).setInfo.short,[1])
+assert.deepEqual(findRecord(songs,'202').shows.map(x=>x.id).sort(),['444328','444329','453805'])
+assert.equal(findRecord(songs,'151').title,'天球(そら)のMúsica')
+assert.equal(findRecord(songs,'151').shows.length,13)
