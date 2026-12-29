@@ -1,0 +1,7 @@
+.private-history/
+data/raw/
+*.bundle
+RicoArchive.html
+Rico-private-*.json
+Rico-events*.json
+.env*

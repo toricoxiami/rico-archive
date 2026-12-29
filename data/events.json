@@ -1,0 +1,3508 @@
+{
+  "events": [
+    {
+      "source_id": "72175",
+      "title": "とちてれ☆アニメフェスタ2016 2日目 オリオンスクエアステージ",
+      "event_date": "2016-05-05",
+      "venue": "オリオンスクエア"
+    },
+    {
+      "source_id": "81060",
+      "title": "トリプルA面デビューシングル「カサブタ/想いのかけら/ドリームクライマー」リリースインストアイベント アキバ☆ソフマップ一号店 15:30～",
+      "event_date": "2016-06-11",
+      "venue": "ソフマップAKIBA パソコン・デジタル館8F マップ劇場 (旧 アキバ☆ソフマップ1号店)"
+    },
+    {
+      "source_id": "80171",
+      "title": "佐々木李子さんデビューシングル発売記念店頭予約イベント1回目",
+      "event_date": "2016-06-12",
+      "venue": null
+    },
+    {
+      "source_id": "82065",
+      "title": "佐々木李子さんデビューシングル発売記念イベント",
+      "event_date": "2016-07-08",
+      "venue": null
+    },
+    {
+      "source_id": "83945",
+      "title": "佐々木李子デビューシングル「カサブタ / 想いのかけら / ドリームクライマー」発売記念ミニライブ＆特典会",
+      "event_date": "2016-07-18",
+      "venue": "ソフマップAKIBA パソコン・デジタル館8F マップ劇場 (旧 アキバ☆ソフマップ1号店)"
+    },
+    {
+      "source_id": "80642",
+      "title": "テレビアニメ「美少女遊戯ユニット　クレーンゲール」スペシャルイベント　地球防衛隊の夏祭り！（仮）夜の部",
+      "event_date": "2016-08-20",
+      "venue": "日経ホール"
+    },
+    {
+      "source_id": "80641",
+      "title": "テレビアニメ「美少女遊戯ユニット　クレーンゲール」スペシャルイベント　地球防衛隊の夏祭り！（仮）昼の部",
+      "event_date": "2016-08-20",
+      "venue": "日経ホール"
+    },
+    {
+      "source_id": "87771",
+      "title": "shibuya eggman presents「NEW NOISE! Summer Meeting 2016」",
+      "event_date": "2016-08-24",
+      "venue": "shibuya eggman"
+    },
+    {
+      "source_id": "88038",
+      "title": "IBCまつり2016",
+      "event_date": "2016-09-04",
+      "venue": "ツガワ未来館アピオ(岩手産業文化センターアピオ)"
+    },
+    {
+      "source_id": "87773",
+      "title": "shibuya eggman「-Center of City-」",
+      "event_date": "2016-09-14",
+      "venue": "shibuya eggman"
+    },
+    {
+      "source_id": "89010",
+      "title": "美少女遊戯ユニットクレーンゲールギャラクシープレゼンツaki a.k.a出口陽　 「絶対的晴天青空」発売記念イベント",
+      "event_date": "2016-09-18",
+      "venue": null
+    },
+    {
+      "source_id": "86856",
+      "title": "ＵＴＡＫＫＯ　ＢＵＲＵＭＥ（うたっこぶるめ）～ミナサンロック～",
+      "event_date": "2016-09-24",
+      "venue": "南三陸町総合体育館ベイサイドアリーナ"
+    },
+    {
+      "source_id": "91374",
+      "title": "中野文化祭 1日目 中野アニソン文化祭",
+      "event_date": "2016-10-22",
+      "venue": "中野サンプラザ前広場"
+    },
+    {
+      "source_id": "91255",
+      "title": "中野文化祭 2日目 中野アニソン文化祭",
+      "event_date": "2016-10-23",
+      "venue": "中野サンプラザ前広場"
+    },
+    {
+      "source_id": "92743",
+      "title": "とちアニ！スペシャルステージ",
+      "event_date": "2016-11-20",
+      "venue": "オリオンスクエア"
+    },
+    {
+      "source_id": "97351",
+      "title": "shibuya eggman「NEW NOISE! Snow Session 2016」",
+      "event_date": "2016-12-08",
+      "venue": "shibuya eggman"
+    },
+    {
+      "source_id": "97609",
+      "title": "クレーンゲールギャラクシー最終回直前SPライブ",
+      "event_date": "2016-12-17",
+      "venue": null
+    },
+    {
+      "source_id": "93114",
+      "title": "『オンナウタヂカラ』仙台公演",
+      "event_date": "2016-12-18",
+      "venue": "仙台CLUB JUNK BOX(閉店)"
+    },
+    {
+      "source_id": "98228",
+      "title": "White Story",
+      "event_date": "2016-12-19",
+      "venue": "渋谷LOUNGE NEO(閉店)"
+    },
+    {
+      "source_id": "98941",
+      "title": "JA全農いわてPresents ハニカムワールドSEASON.IV「臼澤みさきの歌姫GO!!」",
+      "event_date": "2016-12-23",
+      "venue": "北上市文化交流センター さくらホールfeat.ツガワ 中ホール"
+    },
+    {
+      "source_id": "98754",
+      "title": "あにしゅがクリスマスフェスタ2016 ステージイベント「クレーンゲールギャラクシー」＆「ナゾトキネ」 TV本編最終話放送記念ミニライブ・トークショー",
+      "event_date": "2016-12-24",
+      "venue": "秋葉原UDX4F UDX GALLARY"
+    },
+    {
+      "source_id": "101879",
+      "title": "Live incubeat 9",
+      "event_date": "2017-01-12",
+      "venue": "shibuya eggman"
+    },
+    {
+      "source_id": "104010",
+      "title": "佐々木李子 秋葉原チラシ配り",
+      "event_date": "2017-01-28",
+      "venue": "!_東京都内某所"
+    },
+    {
+      "source_id": "104029",
+      "title": "shibuya eggman「VOM JAM! Vol.3 supported by メガネコンタクト369+」",
+      "event_date": "2017-01-29",
+      "venue": "shibuya eggman"
+    },
+    {
+      "source_id": "100346",
+      "title": "キネマアニソンスマッシュ",
+      "event_date": "2017-02-05",
+      "venue": "東京キネマ倶楽部"
+    },
+    {
+      "source_id": "103502",
+      "title": "JPSガールズボイス@青山RizM",
+      "event_date": "2017-02-08",
+      "venue": "青山RizM"
+    },
+    {
+      "source_id": "109820",
+      "title": "Live incubeat 11",
+      "event_date": "2017-03-10",
+      "venue": "shibuya eggman"
+    },
+    {
+      "source_id": "104322",
+      "title": "ＡＰＴＥＭＩΣ FES-アルテミスフェス- supported by musicるTV",
+      "event_date": "2017-03-14",
+      "venue": "EXシアター六本木(EX THEATER ROPPONGI)"
+    },
+    {
+      "source_id": "111141",
+      "title": "謎解きTVアニメ「ナゾトキネ」”Blu-ray発売記念ライブ＆トークショー” AKIHABARAゲーマーズ本店",
+      "event_date": "2017-03-31",
+      "venue": null
+    },
+    {
+      "source_id": "114828",
+      "title": "佐々木李子 秋葉原 チラシ配り 1日目",
+      "event_date": "2017-04-22",
+      "venue": "!_東京都内某所"
+    },
+    {
+      "source_id": "114831",
+      "title": "佐々木李子 秋葉原 チラシ配り 2日目",
+      "event_date": "2017-04-23",
+      "venue": "!_東京都内某所"
+    },
+    {
+      "source_id": "114760",
+      "title": "プレミアムライブ　オン　プレミアム フライデー",
+      "event_date": "2017-04-28",
+      "venue": "池袋mismatch(ミスマッチ)"
+    },
+    {
+      "source_id": "112912",
+      "title": "【5/6】CLUB GOODMAN 21st Anniversary &lt;Berry Goodman劇場プラチナ-夢のコラボ編-&gt;",
+      "event_date": "2017-05-06",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "117791",
+      "title": "佐々木李子ニューシングル発売記念・店頭予約イベント 2017年6月10日 1回目",
+      "event_date": "2017-06-10",
+      "venue": null
+    },
+    {
+      "source_id": "117792",
+      "title": "佐々木李子ニューシングル発売記念・店頭予約イベント 2017年6月10日 2回目",
+      "event_date": "2017-06-10",
+      "venue": null
+    },
+    {
+      "source_id": "117793",
+      "title": "佐々木李子ニューシングル発売記念・店頭予約イベント 2017年6月17日 1回目",
+      "event_date": "2017-06-17",
+      "venue": null
+    },
+    {
+      "source_id": "117794",
+      "title": "佐々木李子ニューシングル発売記念・店頭予約イベント 2017年6月17日 2回目",
+      "event_date": "2017-06-17",
+      "venue": null
+    },
+    {
+      "source_id": "120435",
+      "title": "FM FUJI「月曜の夜だから...。」公開生放送 2017/06/19",
+      "event_date": "2017-06-19",
+      "venue": "FM FUJI Studio ViViD"
+    },
+    {
+      "source_id": "128569",
+      "title": "AbemaTV『原宿アベニュー』公開生放送 (2017/6/20)",
+      "event_date": "2017-06-20",
+      "venue": "HARAJUKUAbemaStudio(旧AmebaFRESH!Studio)(閉館)"
+    },
+    {
+      "source_id": "128570",
+      "title": "FM NACK5「キラメキミュージックスター「キラスタ」」公開生放送 2017/06/21",
+      "event_date": "2017-06-21",
+      "venue": "FM NACK5 スタジオアルシェ"
+    },
+    {
+      "source_id": "120678",
+      "title": "佐々木李子 ニューシングル発売記念イベント「ミニライブ＆特典会」 　ららぽーと立川立飛",
+      "event_date": "2017-06-25",
+      "venue": "ららぽーと立川立飛 2Fイベント広場"
+    },
+    {
+      "source_id": "120673",
+      "title": "佐々木李子 ニューシングル発売記念イベント「ミニライブ＆特典会」 　イオンモール大日　1部",
+      "event_date": "2017-07-01",
+      "venue": "イオンモール大日"
+    },
+    {
+      "source_id": "120674",
+      "title": "佐々木李子 ニューシングル発売記念イベント「ミニライブ＆特典会」 　イオンモール大日　2部",
+      "event_date": "2017-07-01",
+      "venue": "イオンモール大日"
+    },
+    {
+      "source_id": "104390",
+      "title": "Re:animation 10 -Rave In 潮風公園- DAY2",
+      "event_date": "2017-07-02",
+      "venue": "潮風公園 太陽の広場"
+    },
+    {
+      "source_id": "121659",
+      "title": "Re:animation10 物販･特典会 佐々木李子",
+      "event_date": "2017-07-02",
+      "venue": "潮風公園 太陽の広場"
+    },
+    {
+      "source_id": "128485",
+      "title": "&lt;Berry Goodman劇場〜ゴールド〜 vol.7&gt;",
+      "event_date": "2017-07-05",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "120679",
+      "title": "佐々木李子 ニューシングル発売記念イベント「ミニライブ＆特典会」 　ららぽーとTOKYO-BAY　1部",
+      "event_date": "2017-07-08",
+      "venue": "ららぽーとTOKYO-BAY 南館1F かいだん広場"
+    },
+    {
+      "source_id": "120680",
+      "title": "佐々木李子 ニューシングル発売記念イベント「ミニライブ＆特典会」 　ららぽーとTOKYO-BAY　2部",
+      "event_date": "2017-07-08",
+      "venue": "ららぽーとTOKYO-BAY 南館1F かいだん広場"
+    },
+    {
+      "source_id": "120681",
+      "title": "佐々木李子 ニューシングル発売記念イベント「ミニライブ＆特典会」 　ららぽーと横浜　2部",
+      "event_date": "2017-07-09",
+      "venue": "ららぽーと横浜 1FセントラルガーデンKiLaLa"
+    },
+    {
+      "source_id": "120682",
+      "title": "佐々木李子 ニューシングル発売記念イベント「ミニライブ＆特典会」 　ららぽーと横浜　1部",
+      "event_date": "2017-07-09",
+      "venue": "ららぽーと横浜 1FセントラルガーデンKiLaLa"
+    },
+    {
+      "source_id": "128573",
+      "title": "うちまるジャズフェスティバル in 盛岡",
+      "event_date": "2017-07-22",
+      "venue": "岩手県公会堂"
+    },
+    {
+      "source_id": "128568",
+      "title": "佐々木李子 ニューシングル発売記念イベント「ミニライブ＆特典会」 M'sEXPO盛岡店",
+      "event_date": "2017-07-22",
+      "venue": "M&#39;sEXPO 盛岡店"
+    },
+    {
+      "source_id": "128571",
+      "title": "TBC夏祭り2017 二日目 NORTH STAGE",
+      "event_date": "2017-07-23",
+      "venue": "勾当台公園"
+    },
+    {
+      "source_id": "120683",
+      "title": "佐々木李子 ニューシングル発売記念イベント「ミニライブ＆特典会」 　HMV仙台",
+      "event_date": "2017-07-23",
+      "venue": "HMV仙台E BeanS"
+    },
+    {
+      "source_id": "124546",
+      "title": "第63回 茂原七夕まつり　“ライブステーション 織姫&彦星 ～Girl's Revolution in茂原 (アイドルパーティーon Stage)”",
+      "event_date": "2017-07-28",
+      "venue": "!_千葉県内某所"
+    },
+    {
+      "source_id": "120685",
+      "title": "佐々木李子・akiニューシングル発売記念イベント　アキバ☆ソフマップ1号店",
+      "event_date": "2017-07-29",
+      "venue": "ソフマップAKIBA パソコン・デジタル館8F マップ劇場 (旧 アキバ☆ソフマップ1号店)"
+    },
+    {
+      "source_id": "128486",
+      "title": "&lt;Berry Goodman劇場〜ゴールド〜 vol.8&gt;",
+      "event_date": "2017-08-01",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "124974",
+      "title": "「仙台アニメフェス1st」1日目 「クロコダイルプレゼンツステージ」",
+      "event_date": "2017-08-05",
+      "venue": "仙台国際センター"
+    },
+    {
+      "source_id": "124967",
+      "title": "「仙台アニメフェス1st」2日目 「クロコダイルプレゼンツステージ」",
+      "event_date": "2017-08-06",
+      "venue": "仙台国際センター"
+    },
+    {
+      "source_id": "125423",
+      "title": "佐々木李子「仙台アニメフェス1st」2日目 クロコダイルブース ミニライブ&特典会",
+      "event_date": "2017-08-06",
+      "venue": "仙台国際センター"
+    },
+    {
+      "source_id": "120684",
+      "title": "佐々木李子・akiニューシングル発売記念イベント　AKIHABARAゲーマーズ本店",
+      "event_date": "2017-08-12",
+      "venue": null
+    },
+    {
+      "source_id": "128592",
+      "title": "&lt;Berry Goodman劇場〜ゴールド〜 vol.9&gt;",
+      "event_date": "2017-09-05",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "129585",
+      "title": "&lt;Berry Goodman劇場〜ゴールド〜 vol.10&gt;",
+      "event_date": "2017-10-03",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "129590",
+      "title": "&lt;AUTUMN JAMBOREE 2017&gt;",
+      "event_date": "2017-10-09",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "133206",
+      "title": "佐々木李子＆橘和徳スペシャルミニライブ in タワーレコード盛岡",
+      "event_date": "2017-10-22",
+      "venue": "タワーレコード盛岡店"
+    },
+    {
+      "source_id": "133419",
+      "title": "盛岡グローブ プレミアムステージ",
+      "event_date": "2017-10-22",
+      "venue": "盛岡GLOBE(グローブ)"
+    },
+    {
+      "source_id": "134391",
+      "title": "JAいわて花巻【第19回農業まつり】橘和徳＆佐々木李子 ミニライブ",
+      "event_date": "2017-10-22",
+      "venue": "JAいわて花巻本店 イベント広場"
+    },
+    {
+      "source_id": "129426",
+      "title": "とちアニ！スペシャルステージ in 那須ハイランドパーク",
+      "event_date": "2017-10-28",
+      "venue": "那須ハイランドパーク"
+    },
+    {
+      "source_id": "135514",
+      "title": "&lt;Berry Goodman劇場〜ゴールド〜 vol.11&gt;",
+      "event_date": "2017-11-01",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "130101",
+      "title": "「クリオネの灯り」Blu-ray（上巻）発売記念イベント",
+      "event_date": "2017-11-21",
+      "venue": "エターナルアミューズメントタワー8F Asoboxホール"
+    },
+    {
+      "source_id": "137719",
+      "title": "「Cyber!Cider!Tiger! Vol.1」",
+      "event_date": "2017-11-28",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "130392",
+      "title": "『クリオネの灯り』Blu-ray下巻インストアイベント 第5回",
+      "event_date": "2017-12-03",
+      "venue": "エターナルアミューズメントタワー8F Asoboxホール"
+    },
+    {
+      "source_id": "141547",
+      "title": "第40回 IBCラジオ・チャリティ・ミュージックソン  IBCホール ライブ",
+      "event_date": "2017-12-24",
+      "venue": "IBC岩手放送"
+    },
+    {
+      "source_id": "141550",
+      "title": "第40回 IBCラジオ・チャリティ・ミュージックソン  橘和徳&佐々木李子 ジョイントステージ",
+      "event_date": "2017-12-25",
+      "venue": "IBC岩手放送"
+    },
+    {
+      "source_id": "137074",
+      "title": "Make Happy!!～Year End Party 2017～",
+      "event_date": "2017-12-26",
+      "venue": "代官山LOOP(閉店)"
+    },
+    {
+      "source_id": "142995",
+      "title": "「明日への風」シングルCD発売記念イベント 1回目",
+      "event_date": "2018-01-14",
+      "venue": "イオンモール土浦"
+    },
+    {
+      "source_id": "142996",
+      "title": "「明日への風」シングルCD発売記念イベント 2回目",
+      "event_date": "2018-01-14",
+      "venue": "イオンモール土浦"
+    },
+    {
+      "source_id": "145588",
+      "title": "3rdシングル「明日への風」リリース記念イベント 1回目",
+      "event_date": "2018-02-03",
+      "venue": "イオンタウン仙台泉大沢"
+    },
+    {
+      "source_id": "145589",
+      "title": "3rdシングル「明日への風」リリース記念イベント 2回目",
+      "event_date": "2018-02-03",
+      "venue": "イオンタウン仙台泉大沢"
+    },
+    {
+      "source_id": "138171",
+      "title": "ANIMAX MUSIX 2018 NEXTAGE",
+      "event_date": "2018-02-10",
+      "venue": "秋葉原P.A.R.M.S(パセラリゾーツAKIBAマルチエンターテインメント7F)"
+    },
+    {
+      "source_id": "145818",
+      "title": "AKIHABARAゲーマーズ本店「明日への風」シングル発売記念　店頭予約イベント",
+      "event_date": "2018-02-12",
+      "venue": null
+    },
+    {
+      "source_id": "148742",
+      "title": "FM NACK5「カメレオンパーティー」公開生放送 2018/02/18",
+      "event_date": "2018-02-18",
+      "venue": "FM NACK5 スタジオアルシェ"
+    },
+    {
+      "source_id": "143858",
+      "title": "Make Happy!!",
+      "event_date": "2018-02-22",
+      "venue": "代官山LOOP(閉店)"
+    },
+    {
+      "source_id": "145820",
+      "title": "イトーヨーカドー赤羽店「明日への風」シングルCD発売記念イベント 1回目",
+      "event_date": "2018-02-24",
+      "venue": "イトーヨーカドー赤羽店"
+    },
+    {
+      "source_id": "145819",
+      "title": "イトーヨーカドー赤羽店「明日への風」シングルC発売記念イベント 2回目",
+      "event_date": "2018-02-24",
+      "venue": "イトーヨーカドー赤羽店"
+    },
+    {
+      "source_id": "145854",
+      "title": "ララスクエア宇都宮「明日への風」シングルCD発売記念イベント 2回目",
+      "event_date": "2018-02-25",
+      "venue": "トナリエ宇都宮1F正面入口 ララ・ポケット"
+    },
+    {
+      "source_id": "145823",
+      "title": "ララスクエア宇都宮「明日への風」シングルCD発売記念イベント 1回目",
+      "event_date": "2018-02-25",
+      "venue": "トナリエ宇都宮1F正面入口 ララ・ポケット"
+    },
+    {
+      "source_id": "148971",
+      "title": "FM FUJI「J POP N' ROCKs」公開生放送 (2018/02/28)",
+      "event_date": "2018-02-28",
+      "venue": "FM FUJI Studio ViViD"
+    },
+    {
+      "source_id": "149941",
+      "title": "イオンタウン成田富里「明日への風」シングルCD発売記念イベント 1回目",
+      "event_date": "2018-03-04",
+      "venue": "イオンタウン成田富里"
+    },
+    {
+      "source_id": "149942",
+      "title": "イオンタウン成田富里「明日への風」シングルCD発売記念イベント 2回目",
+      "event_date": "2018-03-04",
+      "venue": "イオンタウン成田富里"
+    },
+    {
+      "source_id": "148231",
+      "title": "イオンタウン上里「明日への風」シングルCD発売記念イベント 1回目",
+      "event_date": "2018-03-11",
+      "venue": "イオンタウン上里"
+    },
+    {
+      "source_id": "148233",
+      "title": "イオンタウン上里「明日への風」シングルCD発売記念イベント 2回目",
+      "event_date": "2018-03-11",
+      "venue": "イオンタウン上里"
+    },
+    {
+      "source_id": "148916",
+      "title": "サンクチュアリ3 with SCK",
+      "event_date": "2018-03-19",
+      "venue": "名古屋ell.FITS ALL"
+    },
+    {
+      "source_id": "145822",
+      "title": "AKIHABARAゲーマーズ本店「明日への風」シングル発売イベント",
+      "event_date": "2018-03-21",
+      "venue": null
+    },
+    {
+      "source_id": "147295",
+      "title": "日永カヨーショッピングセンター「明日への風」シングルCD発売記念イベント 1回目",
+      "event_date": "2018-03-24",
+      "venue": "日永カヨーショッピングセンター"
+    },
+    {
+      "source_id": "147297",
+      "title": "日永カヨーショッピングセンター「明日への風」シングルCD発売記念イベント 2回目",
+      "event_date": "2018-03-24",
+      "venue": "日永カヨーショッピングセンター"
+    },
+    {
+      "source_id": "148235",
+      "title": "イオンモール名古屋みなと「明日への風」シングルCD発売記念イベント 1回目",
+      "event_date": "2018-03-25",
+      "venue": "イオンモール名古屋みなと 1Fワールドコート(閉店)"
+    },
+    {
+      "source_id": "148234",
+      "title": "イオンモール名古屋みなと「明日への風」シングルCD発売記念イベント 2回目",
+      "event_date": "2018-03-25",
+      "venue": "イオンモール名古屋みなと 1Fワールドコート(閉店)"
+    },
+    {
+      "source_id": "148236",
+      "title": "イオンモール明和「明日への風」シングルCD発売記念イベント 1回目",
+      "event_date": "2018-04-01",
+      "venue": "イオンモール明和"
+    },
+    {
+      "source_id": "148237",
+      "title": "イオンモール明和「明日への風」シングルCD発売記念イベント 2回目",
+      "event_date": "2018-04-01",
+      "venue": "イオンモール明和"
+    },
+    {
+      "source_id": "151078",
+      "title": "musicる FES 2018 - Spring Edition -",
+      "event_date": "2018-04-14",
+      "venue": "[2代目]赤坂BLITZ(マイナビBLITZ赤坂)(閉館)"
+    },
+    {
+      "source_id": "155908",
+      "title": "SEEC コラボカフェ カネコノタイム 1st",
+      "event_date": "2018-04-16",
+      "venue": "池袋315カフェ(閉店)"
+    },
+    {
+      "source_id": "155909",
+      "title": "SEEC コラボカフェ カネコノタイム 2nd",
+      "event_date": "2018-04-19",
+      "venue": "池袋315カフェ(閉店)"
+    },
+    {
+      "source_id": "155910",
+      "title": "SEEC コラボカフェ カネコノタイム 3rd",
+      "event_date": "2018-04-25",
+      "venue": "池袋315カフェ(閉店)"
+    },
+    {
+      "source_id": "155911",
+      "title": "SEEC コラボカフェ カネコノタイム 4th",
+      "event_date": "2018-04-28",
+      "venue": "池袋315カフェ(閉店)"
+    },
+    {
+      "source_id": "153084",
+      "title": "Re-connect",
+      "event_date": "2018-04-29",
+      "venue": "Spotify O-Crest(Shibuya O-Crest)"
+    },
+    {
+      "source_id": "155565",
+      "title": "『誰ソ彼ホテル』トークショー",
+      "event_date": "2018-04-30",
+      "venue": "Theater Cafe &amp; Dining &quot;STORIA&quot;(閉店)"
+    },
+    {
+      "source_id": "157430",
+      "title": "SEEC コラボカフェ カネコノタイム 追加開催 5th ①",
+      "event_date": "2018-05-04",
+      "venue": "池袋315カフェ(閉店)"
+    },
+    {
+      "source_id": "157431",
+      "title": "SEEC コラボカフェ カネコノタイム 追加開催 5th ②",
+      "event_date": "2018-05-04",
+      "venue": "池袋315カフェ(閉店)"
+    },
+    {
+      "source_id": "157432",
+      "title": "SEEC コラボカフェ カネコノタイム 追加開催 6th ①",
+      "event_date": "2018-05-05",
+      "venue": "池袋315カフェ(閉店)"
+    },
+    {
+      "source_id": "157433",
+      "title": "SEEC コラボカフェ カネコノタイム 追加開催 6th ②",
+      "event_date": "2018-05-05",
+      "venue": "池袋315カフェ(閉店)"
+    },
+    {
+      "source_id": "157436",
+      "title": "SEEC コラボカフェ カネコノタイム 追加開催 7th ②",
+      "event_date": "2018-05-14",
+      "venue": "池袋315カフェ(閉店)"
+    },
+    {
+      "source_id": "157434",
+      "title": "SEEC コラボカフェ カネコノタイム 追加開催 7th ①",
+      "event_date": "2018-05-14",
+      "venue": "池袋315カフェ(閉店)"
+    },
+    {
+      "source_id": "151943",
+      "title": "「HEART STATION」@TSUTAYA O-Crest",
+      "event_date": "2018-05-15",
+      "venue": "Spotify O-Crest(Shibuya O-Crest)"
+    },
+    {
+      "source_id": "157800",
+      "title": "SEEC コラボカフェ カネコノタイム 追々加開催 8th ①",
+      "event_date": "2018-05-19",
+      "venue": "池袋315カフェ(閉店)"
+    },
+    {
+      "source_id": "157801",
+      "title": "SEEC コラボカフェ カネコノタイム 追々加開催 8th ②",
+      "event_date": "2018-05-19",
+      "venue": "池袋315カフェ(閉店)"
+    },
+    {
+      "source_id": "154062",
+      "title": "女子プロ「スターダム」コラボ！邪神級タイトルマッチ＠後楽園ホール",
+      "event_date": "2018-05-23",
+      "venue": "後楽園ホール"
+    },
+    {
+      "source_id": "159324",
+      "title": "Weekend-Supplement Ⅲ",
+      "event_date": "2018-05-27",
+      "venue": "shibuya eggman"
+    },
+    {
+      "source_id": "157802",
+      "title": "SEEC コラボカフェ カネコノタイム 追々加開催 9th ①",
+      "event_date": "2018-05-27",
+      "venue": "池袋315カフェ(閉店)"
+    },
+    {
+      "source_id": "157803",
+      "title": "SEEC コラボカフェ カネコノタイム 追々加開催 9th ②",
+      "event_date": "2018-05-27",
+      "venue": "池袋315カフェ(閉店)"
+    },
+    {
+      "source_id": "159648",
+      "title": "Make Happy!! 20180529",
+      "event_date": "2018-05-29",
+      "venue": "代官山LOOP(閉店)"
+    },
+    {
+      "source_id": "158918",
+      "title": "Re-connect アンコール公演",
+      "event_date": "2018-05-31",
+      "venue": "Spotify O-Crest(Shibuya O-Crest)"
+    },
+    {
+      "source_id": "157805",
+      "title": "SEEC コラボカフェ カネコノタイム 追々加開催 10th ②",
+      "event_date": "2018-05-31",
+      "venue": "池袋315カフェ(閉店)"
+    },
+    {
+      "source_id": "157804",
+      "title": "SEEC コラボカフェ カネコノタイム 追々加開催 10th ①",
+      "event_date": "2018-05-31",
+      "venue": "池袋315カフェ(閉店)"
+    },
+    {
+      "source_id": "159319",
+      "title": "ハピコレ!!番外編 20180601",
+      "event_date": "2018-06-01",
+      "venue": "六本木morph-tokyo(閉店)"
+    },
+    {
+      "source_id": "161483",
+      "title": "Re-connect 秋葉原チラシ配り 20180602",
+      "event_date": "2018-06-02",
+      "venue": "!_東京都内某所"
+    },
+    {
+      "source_id": "161806",
+      "title": "Re-connect 秋葉原チラシ配り 20180603",
+      "event_date": "2018-06-03",
+      "venue": "!_東京都内某所"
+    },
+    {
+      "source_id": "161549",
+      "title": "新宿系ガールズミーティング Stage.15",
+      "event_date": "2018-06-05",
+      "venue": "新宿LOFT(ロフト)"
+    },
+    {
+      "source_id": "162577",
+      "title": "Re-connect 秋葉原チラシ配り 20180609",
+      "event_date": "2018-06-09",
+      "venue": "!_東京都内某所"
+    },
+    {
+      "source_id": "160454",
+      "title": "Re-connect　「恋花恋慕」リリース記念イベント　握手会　イオンモール名古屋みなと　１回目",
+      "event_date": "2018-06-10",
+      "venue": "イオンモール名古屋みなと 1Fフォールコート(閉店)"
+    },
+    {
+      "source_id": "160455",
+      "title": "Re-connect　「恋花恋慕」リリース記念イベント　握手会　イオンモール名古屋みなと　２回目",
+      "event_date": "2018-06-10",
+      "venue": "イオンモール名古屋みなと 1Fフォールコート(閉店)"
+    },
+    {
+      "source_id": "163533",
+      "title": "Re-connect 秋葉原チラシ配り 20180616",
+      "event_date": "2018-06-16",
+      "venue": "!_東京都内某所"
+    },
+    {
+      "source_id": "163600",
+      "title": "Re-connect 秋葉原チラシ配り 20180617",
+      "event_date": "2018-06-17",
+      "venue": "!_東京都内某所"
+    },
+    {
+      "source_id": "159326",
+      "title": "ハピコレ!! vol.166",
+      "event_date": "2018-06-20",
+      "venue": "六本木morph-tokyo(閉店)"
+    },
+    {
+      "source_id": "161423",
+      "title": "Re-connect「恋花恋慕」リリース記念イベント　握手会 イオンモール土浦 1回目",
+      "event_date": "2018-06-24",
+      "venue": "イオンモール土浦"
+    },
+    {
+      "source_id": "161424",
+      "title": "Re-connect「恋花恋慕」リリース記念イベント　握手会 イオンモール土浦 2回目",
+      "event_date": "2018-06-24",
+      "venue": "イオンモール土浦"
+    },
+    {
+      "source_id": "164643",
+      "title": "FM FUJI「月曜の夜だから...。」公開生放送 2018/06/25",
+      "event_date": "2018-06-25",
+      "venue": "FM FUJI Studio ViViD"
+    },
+    {
+      "source_id": "164279",
+      "title": "MADOKAとSHIBUYA でランデヴー ♥ 20180625",
+      "event_date": "2018-06-25",
+      "venue": "渋谷クロスFM(Shibuya Cross-FM)"
+    },
+    {
+      "source_id": "163848",
+      "title": "アイドルカレッジとエラバレシのRadio Stand-Up!アイドル！20180625",
+      "event_date": "2018-06-25",
+      "venue": "渋谷クロスFM(Shibuya Cross-FM)"
+    },
+    {
+      "source_id": "159654",
+      "title": "Re-connect 1stシングル「恋花恋慕」リリース記念イベント 握手会 HMV&BOOKS SHIBUYA",
+      "event_date": "2018-06-26",
+      "venue": "HMV&amp;BOOKS SHIBUYA 6Fイベントスペース"
+    },
+    {
+      "source_id": "162232",
+      "title": "邪神ちゃんドロップキック 1話先行上映会 黄昏の部",
+      "event_date": "2018-06-29",
+      "venue": "エターナルアミューズメントタワー8F Asoboxホール"
+    },
+    {
+      "source_id": "162233",
+      "title": "邪神ちゃんドロップキック 1話先行上映会 宵闇の部",
+      "event_date": "2018-06-29",
+      "venue": "エターナルアミューズメントタワー8F Asoboxホール"
+    },
+    {
+      "source_id": "159651",
+      "title": "Re-connect 1stシングル「恋花恋慕」リリース記念イベント 握手会 エンタバアキバ",
+      "event_date": "2018-06-30",
+      "venue": "エンタバアキバ by SHINSEIDO(閉店)"
+    },
+    {
+      "source_id": "159573",
+      "title": "Re-connect 1stシングル「恋花恋慕」リリース記念イベント 握手会",
+      "event_date": "2018-07-01",
+      "venue": "アニメイト秋葉原1号館"
+    },
+    {
+      "source_id": "166325",
+      "title": "モラージュ佐賀 1st Album「瞼に裏に映るもの」CD発売記念イベント 1回目",
+      "event_date": "2018-07-14",
+      "venue": "モラージュ佐賀"
+    },
+    {
+      "source_id": "166326",
+      "title": "モラージュ佐賀 1st Album「瞼に裏に映るもの」CD発売記念イベント 2回目",
+      "event_date": "2018-07-14",
+      "venue": "モラージュ佐賀"
+    },
+    {
+      "source_id": "155267",
+      "title": "AGS-New Generation-Vol.2",
+      "event_date": "2018-07-19",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "167824",
+      "title": "BILIBILI WORLD 2018 1日目『邪神ちゃんドロップキック』ステージイベント",
+      "event_date": "2018-07-20",
+      "venue": "上海世博展览馆(上海万博展覧館)"
+    },
+    {
+      "source_id": "168527",
+      "title": "FM NACK5「キラメキミュージックスター「キラスタ」」公開生放送 2018/07/26",
+      "event_date": "2018-07-26",
+      "venue": "池袋サンシャインシティ アルパB1F 噴水広場"
+    },
+    {
+      "source_id": "168954",
+      "title": "FM岡山 「Ario Happy Saturday」公開生放送",
+      "event_date": "2018-07-28",
+      "venue": "アリオ倉敷"
+    },
+    {
+      "source_id": "156808",
+      "title": "MUSIC B.B. 20th Anniversary 「ANISON B.B. FESTIVAL～2018 SUMMER～」",
+      "event_date": "2018-07-31",
+      "venue": "Spotify O-EAST(Shibuya O-EAST)"
+    },
+    {
+      "source_id": "169768",
+      "title": "「神田明神納涼祭」氷姉妹のカキ氷プレゼント！  8月10日",
+      "event_date": "2018-08-10",
+      "venue": "神田明神"
+    },
+    {
+      "source_id": "169733",
+      "title": "AKIHABARAゲーマーズ本店 1stアルバム発売記念・店頭予約イベント",
+      "event_date": "2018-08-10",
+      "venue": null
+    },
+    {
+      "source_id": "169471",
+      "title": "イオンモール名古屋みなと 1st Album「瞼に裏に映るもの」CD発売記念イベント 1回目",
+      "event_date": "2018-08-11",
+      "venue": "イオンモール名古屋みなと 1Fフォールコート(閉店)"
+    },
+    {
+      "source_id": "169472",
+      "title": "イオンモール名古屋みなと 1st Album「瞼に裏に映るもの」CD発売記念イベント 2回目",
+      "event_date": "2018-08-11",
+      "venue": "イオンモール名古屋みなと 1Fフォールコート(閉店)"
+    },
+    {
+      "source_id": "168679",
+      "title": "SynapstoRy～月から降りたかぐや姫～",
+      "event_date": "2018-08-12",
+      "venue": "Spotify O-Crest(Shibuya O-Crest)"
+    },
+    {
+      "source_id": "168605",
+      "title": "『邪神ちゃんドロップキック』オープニングテーマ＆キャラクターソング集「あの娘にドロップキック」発売記念イベント 第2部",
+      "event_date": "2018-08-18",
+      "venue": "エターナルアミューズメントタワー8F Asoboxホール"
+    },
+    {
+      "source_id": "168606",
+      "title": "『邪神ちゃんドロップキック』オープニングテーマ＆キャラクターソング集「あの娘にドロップキック」発売記念イベント 第1部",
+      "event_date": "2018-08-18",
+      "venue": "エターナルアミューズメントタワー8F Asoboxホール"
+    },
+    {
+      "source_id": "168608",
+      "title": "『邪神ちゃんドロップキック』オープニングテーマ＆キャラクターソング集「あの娘にドロップキック」発売記念イベント 第3部",
+      "event_date": "2018-08-18",
+      "venue": "エターナルアミューズメントタワー8F Asoboxホール"
+    },
+    {
+      "source_id": "170499",
+      "title": "AKIHABARAゲーマーズ本店 1stアルバム発売記念イベント ミニライブ&特典会",
+      "event_date": "2018-08-25",
+      "venue": null
+    },
+    {
+      "source_id": "172383",
+      "title": "Re-connect 秋葉原チラシ配り 20180825",
+      "event_date": "2018-08-25",
+      "venue": "!_東京都内某所"
+    },
+    {
+      "source_id": "170595",
+      "title": "イオンタウン仙台泉大沢 1st Album「瞼に裏に映るもの」CD発売記念イベント 1回目",
+      "event_date": "2018-08-26",
+      "venue": "イオンタウン仙台泉大沢"
+    },
+    {
+      "source_id": "170596",
+      "title": "イオンタウン仙台泉大沢 1st Album「瞼に裏に映るもの」CD発売記念イベント 2回目",
+      "event_date": "2018-08-26",
+      "venue": "イオンタウン仙台泉大沢"
+    },
+    {
+      "source_id": "169079",
+      "title": "ハピコレ!!vol.178",
+      "event_date": "2018-08-28",
+      "venue": "六本木morph-tokyo(閉店)"
+    },
+    {
+      "source_id": "170347",
+      "title": "『LOVERe-Connection vol.1』＠渋谷エッグマン",
+      "event_date": "2018-09-02",
+      "venue": "shibuya eggman"
+    },
+    {
+      "source_id": "173789",
+      "title": "FM FUJI「月曜の夜だから...。」公開生放送 2018/09/10",
+      "event_date": "2018-09-10",
+      "venue": "FM FUJI Studio ViViD"
+    },
+    {
+      "source_id": "172413",
+      "title": "イオンモール盛岡１５周年のReconnect Party 1回目",
+      "event_date": "2018-09-16",
+      "venue": "イオンモール盛岡"
+    },
+    {
+      "source_id": "172414",
+      "title": "イオンモール盛岡１５周年のReconnect Party 2回目",
+      "event_date": "2018-09-16",
+      "venue": "イオンモール盛岡"
+    },
+    {
+      "source_id": "173024",
+      "title": "邪神ちゃんプロレスファイナル／スターダム 1部",
+      "event_date": "2018-09-19",
+      "venue": "新木場1stRING(ファーストリング)"
+    },
+    {
+      "source_id": "175291",
+      "title": "Re-connect特番(Stand-Up!アイドル放送枠)",
+      "event_date": "2018-09-24",
+      "venue": "渋谷クロスFM(Shibuya Cross-FM)"
+    },
+    {
+      "source_id": "170906",
+      "title": "ハピコレ!! vol.183 〜佐々木李子1stアルバムレコ発編〜",
+      "event_date": "2018-09-27",
+      "venue": "六本木morph-tokyo(閉店)"
+    },
+    {
+      "source_id": "178331",
+      "title": "chara1 oct.2018 ユメミル＆Nameless スペシャルステージ",
+      "event_date": "2018-10-14",
+      "venue": "東京ビッグサイト(東京国際展示場)"
+    },
+    {
+      "source_id": "170903",
+      "title": "SynapstoRy ～ダリアと二人の赤ずきん～",
+      "event_date": "2018-10-21",
+      "venue": "Spotify O-Crest(Shibuya O-Crest)"
+    },
+    {
+      "source_id": "180778",
+      "title": "角川ゲームスファン大感謝祭2018",
+      "event_date": "2018-11-24",
+      "venue": "CLUB DIANA(クラブ ディアナ)"
+    },
+    {
+      "source_id": "184260",
+      "title": "ドルオダ Fun!!ミーティング",
+      "event_date": "2018-11-25",
+      "venue": "グレースバリ秋葉原店(パセラリゾーツAKIBAマルチエンターテインメント8F)"
+    },
+    {
+      "source_id": "173223",
+      "title": "Cyber LIVE COLLECTION Vol.4",
+      "event_date": "2018-12-09",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "187032",
+      "title": "美少女ゲームソングイベント「E-SPADA vol.4」",
+      "event_date": "2018-12-15",
+      "venue": "大須RAD HALL"
+    },
+    {
+      "source_id": "185772",
+      "title": "SEECカフェ「誰ソ彼ホテル」トークショー ①11:00〜",
+      "event_date": "2018-12-22",
+      "venue": "Theater Cafe &amp; Dining &quot;STORIA&quot;(閉店)"
+    },
+    {
+      "source_id": "185988",
+      "title": "SEECカフェ「誰ソ彼ホテル」トークショー ②13:00〜",
+      "event_date": "2018-12-22",
+      "venue": "Theater Cafe &amp; Dining &quot;STORIA&quot;(閉店)"
+    },
+    {
+      "source_id": "185989",
+      "title": "SEECカフェ「誰ソ彼ホテル」トークショー ③15:00〜",
+      "event_date": "2018-12-22",
+      "venue": "Theater Cafe &amp; Dining &quot;STORIA&quot;(閉店)"
+    },
+    {
+      "source_id": "187708",
+      "title": "「紡ロジックMusic Selection」  発売記念イベント第1部",
+      "event_date": "2019-01-04",
+      "venue": "イオンタウン上里"
+    },
+    {
+      "source_id": "187709",
+      "title": "「紡ロジックMusic Selection」  発売記念イベント第2部",
+      "event_date": "2019-01-04",
+      "venue": "イオンタウン上里"
+    },
+    {
+      "source_id": "189392",
+      "title": "「紡ロジック Music Selection」発売記念イベント「ミニライブ＆特典会」1部",
+      "event_date": "2019-01-12",
+      "venue": "イオンモール名古屋みなと 1Fワールドコート(閉店)"
+    },
+    {
+      "source_id": "187710",
+      "title": "佐々木李子 ROCKオンリー LIVE",
+      "event_date": "2019-01-12",
+      "venue": "イオンモール名古屋みなと 1Fワールドコート(閉店)"
+    },
+    {
+      "source_id": "189393",
+      "title": "「紡ロジック Music Selection」発売記念イベント「ミニライブ＆特典会」2部",
+      "event_date": "2019-01-12",
+      "venue": "イオンモール名古屋みなと 1Fワールドコート(閉店)"
+    },
+    {
+      "source_id": "184599",
+      "title": "SynapstoRy～月から降りたかぐや姫～(再演)",
+      "event_date": "2019-01-14",
+      "venue": "代官山LOOP(閉店)"
+    },
+    {
+      "source_id": "184598",
+      "title": "SynapstoRy～ダリアと二人の赤ずきん(再演)～",
+      "event_date": "2019-01-14",
+      "venue": "代官山LOOP(閉店)"
+    },
+    {
+      "source_id": "178571",
+      "title": "邪神ちゃんドロップキック BD&DVD BOX上下巻発売記念イベント「ザ・ファイナル～すごいサバト2019」 悪魔の部",
+      "event_date": "2019-01-20",
+      "venue": "大手町サンケイプラザ"
+    },
+    {
+      "source_id": "178570",
+      "title": "邪神ちゃんドロップキック BD&DVD BOX上下巻発売記念イベント「ザ・ファイナル～すごいサバト2019」 天使の部",
+      "event_date": "2019-01-20",
+      "venue": "大手町サンケイプラザ"
+    },
+    {
+      "source_id": "194021",
+      "title": "イオンモール盛岡✖︎ハニカムエンタテインメントPresent’s  ～バレンタイン・コンサート～ 「SWEET SWEET SWEET 」 1部",
+      "event_date": "2019-02-11",
+      "venue": "イオンモール盛岡"
+    },
+    {
+      "source_id": "194022",
+      "title": "イオンモール盛岡✖︎ハニカムエンタテインメントPresent’s  ～バレンタイン・コンサート～ 「SWEET SWEET SWEET 」 2部",
+      "event_date": "2019-02-11",
+      "venue": "イオンモール盛岡"
+    },
+    {
+      "source_id": "195968",
+      "title": "FM NACK5「キラメキミュージックスター「キラスタ」」公開生放送 2019/02/14",
+      "event_date": "2019-02-14",
+      "venue": "FM NACK5 スタジオアルシェ"
+    },
+    {
+      "source_id": "187484",
+      "title": "紡ロジック Mystery Night【二部】",
+      "event_date": "2019-02-23",
+      "venue": "LOFT9 Shibuya(ロフトナイン渋谷)"
+    },
+    {
+      "source_id": "187483",
+      "title": "紡ロジック Mystery Night【一部】",
+      "event_date": "2019-02-23",
+      "venue": "LOFT9 Shibuya(ロフトナイン渋谷)"
+    },
+    {
+      "source_id": "197852",
+      "title": "FM FUJI「月曜の夜だから...。」公開生放送 2019/02/25",
+      "event_date": "2019-02-25",
+      "venue": "FM FUJI Studio ViViD"
+    },
+    {
+      "source_id": "195304",
+      "title": "SynapstoRy～魔女と呼ばれたジャンヌダルク～",
+      "event_date": "2019-03-16",
+      "venue": "代官山LOOP(閉店)"
+    },
+    {
+      "source_id": "200130",
+      "title": "「紡ロジックMusic Selection」発売記念イベント第1部",
+      "event_date": "2019-03-17",
+      "venue": "イオンモール与野 1Fリーフコート"
+    },
+    {
+      "source_id": "200131",
+      "title": "「紡ロジックMusic Selection」発売記念イベント第2部",
+      "event_date": "2019-03-17",
+      "venue": "イオンモール与野 1Fリーフコート"
+    },
+    {
+      "source_id": "200067",
+      "title": "AnimeJapan 2019 1日目 BSフジ アニメギルドブース 「邪神ちゃんドロップキック」AnimeJapanトークショー",
+      "event_date": "2019-03-23",
+      "venue": "東京ビッグサイト(東京国際展示場)"
+    },
+    {
+      "source_id": "193312",
+      "title": "AnimeJapan 2019 2日目 【KILLER PINKステージ】「キラッとプリ☆チャン」シーズン2放送直前ステージやってみた!",
+      "event_date": "2019-03-24",
+      "venue": "東京ビッグサイト(東京国際展示場)"
+    },
+    {
+      "source_id": "200649",
+      "title": "イオンタウン成田冨里「紡ロジックMusic Selection」発売記念イベント第1部",
+      "event_date": "2019-03-31",
+      "venue": "イオンタウン成田富里"
+    },
+    {
+      "source_id": "200650",
+      "title": "イオンタウン成田冨里「紡ロジックMusic Selection」発売記念イベント第2部",
+      "event_date": "2019-03-31",
+      "venue": "イオンタウン成田富里"
+    },
+    {
+      "source_id": "203409",
+      "title": "&lt;A Song For You vol.1&gt;",
+      "event_date": "2019-04-24",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "196793",
+      "title": "とちてれ☆アニメフェスタ2019 1日目 オリオンスクエアステージ",
+      "event_date": "2019-05-04",
+      "venue": "オリオンスクエア"
+    },
+    {
+      "source_id": "207147",
+      "title": "ハピコレ!!vol.221",
+      "event_date": "2019-05-08",
+      "venue": "六本木morph-tokyo(閉店)"
+    },
+    {
+      "source_id": "200648",
+      "title": "佐々木李子1stワンマンライブ～Rico Rium～@秋葉原CLUB GOODMAN",
+      "event_date": "2019-05-25",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "211486",
+      "title": "東京おもちゃショー2019 1日目 アトリウムステージ キラッとプリ☆チャン ジュエルオーディションステージ",
+      "event_date": "2019-06-15",
+      "venue": "東京ビッグサイト(東京国際展示場)"
+    },
+    {
+      "source_id": "211487",
+      "title": "東京おもちゃショー2019 1日目 タカラトミーアーツブースステージ「【キラッとプリ☆チャン】キラッとこどもステージ！」",
+      "event_date": "2019-06-15",
+      "venue": "東京ビッグサイト(東京国際展示場)"
+    },
+    {
+      "source_id": "210678",
+      "title": "佐々木李子 SynapstoRy～魔女と呼ばれたジャンヌダルクRE:～",
+      "event_date": "2019-06-22",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "213488",
+      "title": "邪神ちゃん展ミニ来店イベント 6/28 トークショー",
+      "event_date": "2019-06-28",
+      "venue": "渋谷マルイ 8Fイベントスペース(閉店)"
+    },
+    {
+      "source_id": "203759",
+      "title": "さーくるふぁいあー!! vol.4 produce by SUPERBREAK",
+      "event_date": "2019-06-29",
+      "venue": "川崎CLUB CITTA&#39;(クラブチッタ)"
+    },
+    {
+      "source_id": "208642",
+      "title": "フォーリンポップ・クラウドファンディング達成記念CDリリースイベント「ここは天国ですか！！」１部",
+      "event_date": "2019-06-30",
+      "venue": "エターナルアミューズメントタワー8F Asoboxホール"
+    },
+    {
+      "source_id": "208644",
+      "title": "フォーリンポップ・クラウドファンディング達成記念CDリリースイベント「ここは天国ですか！！」２部",
+      "event_date": "2019-06-30",
+      "venue": "エターナルアミューズメントタワー8F Asoboxホール"
+    },
+    {
+      "source_id": "211063",
+      "title": "俺特！THE LIVE vol.2",
+      "event_date": "2019-07-02",
+      "venue": "代官山SPACE ODD(スペースオッド)"
+    },
+    {
+      "source_id": "204931",
+      "title": "OTODAMA SEA STUDIO 2019 supported by POCARI SWEAT ～VOICES IN THE BREEZE 2019～",
+      "event_date": "2019-07-06",
+      "venue": "音霊OTODAMA SEA STUDIO(2017～:三浦海岸)"
+    },
+    {
+      "source_id": "214148",
+      "title": "だいあ役 佐々木李子さん特典お渡し会 2部",
+      "event_date": "2019-07-07",
+      "venue": "プリズムストーン東京駅店"
+    },
+    {
+      "source_id": "214147",
+      "title": "だいあ役 佐々木李子さん特典お渡し会 1部",
+      "event_date": "2019-07-07",
+      "venue": "プリズムストーン東京駅店"
+    },
+    {
+      "source_id": "214494",
+      "title": "SynapstoRy～世界でいちばんの白雪姫～ 昼公演",
+      "event_date": "2019-07-15",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "214497",
+      "title": "SynapstoRy～世界でいちばんの白雪姫～ 夜公演",
+      "event_date": "2019-07-15",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "217888",
+      "title": "邪神ちゃんドロップキック 博多サバト featuring 山田麻莉奈 17:00～",
+      "event_date": "2019-08-04",
+      "venue": "福岡ROOMS"
+    },
+    {
+      "source_id": "217887",
+      "title": "邪神ちゃんドロップキック 博多サバト featuring 山田麻莉奈 14:00～",
+      "event_date": "2019-08-04",
+      "venue": "福岡ROOMS"
+    },
+    {
+      "source_id": "212226",
+      "title": "邪神ちゃん展ミニ 博多マルイ トークショー",
+      "event_date": "2019-08-04",
+      "venue": "博多マルイ"
+    },
+    {
+      "source_id": "218573",
+      "title": "邪神ちゃんドロップキック 夏サバト in テレ朝夏祭り",
+      "event_date": "2019-08-10",
+      "venue": "六本木ヒルズアリーナ"
+    },
+    {
+      "source_id": "220588",
+      "title": "ちゃおサマーフェスティバル2019 キラッとプリ☆チャン ジュエルオーディションステージ",
+      "event_date": "2019-08-17",
+      "venue": "パシフィコ横浜 展示ホール"
+    },
+    {
+      "source_id": "218255",
+      "title": "SynapstoRy～完璧になりたいピノキオ～",
+      "event_date": "2019-08-24",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "224246",
+      "title": "SynapstoRy 〜ピーターパンの夢の中〜",
+      "event_date": "2019-09-14",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "224291",
+      "title": "1st朗読ライブ「DarkestoRy 〜マリスの晩餐〜」",
+      "event_date": "2019-09-14",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "221665",
+      "title": "フォーリンポップチャリティライブ",
+      "event_date": "2019-10-04",
+      "venue": "キリスト品川教会 グローリア・チャペル"
+    },
+    {
+      "source_id": "227820",
+      "title": "「キッズゲームフェスタ」イオンモール幕張新都心 キラッとプリ☆チャンスペシャルステージ 第1部",
+      "event_date": "2019-10-06",
+      "venue": "イオンモール幕張新都心 グランドモール3F イオンホール"
+    },
+    {
+      "source_id": "228540",
+      "title": "「キッズゲームフェスタ」イオンモール幕張新都心 キラッとプリ☆チャンスペシャルステージ 第2部",
+      "event_date": "2019-10-06",
+      "venue": "イオンモール幕張新都心 グランドモール3F イオンホール"
+    },
+    {
+      "source_id": "228086",
+      "title": "「キッズゲームフェスタ」イオンモール幕張新都心「カーテンコールを揺らして」歌唱&CD予約会",
+      "event_date": "2019-10-06",
+      "venue": "イオンモール幕張新都心 グランドモール3F イオンホール"
+    },
+    {
+      "source_id": "226332",
+      "title": "イオンモール名古屋みなと「カーテンコールを揺らして」リリース記念イベント①",
+      "event_date": "2019-10-19",
+      "venue": "イオンモール名古屋みなと 1Fワールドコート(閉店)"
+    },
+    {
+      "source_id": "226334",
+      "title": "イオンモール名古屋みなと「カーテンコールを揺らして」リリース記念イベント②",
+      "event_date": "2019-10-19",
+      "venue": "イオンモール名古屋みなと 1Fワールドコート(閉店)"
+    },
+    {
+      "source_id": "222356",
+      "title": "仙台アニメフェス2019 2日目 レッドステージ",
+      "event_date": "2019-10-20",
+      "venue": "夢メッセみやぎ"
+    },
+    {
+      "source_id": "226546",
+      "title": "邪神ちゃんドロップキック仙台サバト(キョンシー） 〜大森日雅・山下七海・田中美海をキョンシーから救え！〜 2部",
+      "event_date": "2019-10-20",
+      "venue": "仙台LIVE HOUSE 88(閉店)"
+    },
+    {
+      "source_id": "226544",
+      "title": "邪神ちゃんドロップキック仙台サバト(キョンシー） 〜大森日雅・山下七海・田中美海をキョンシーから救え！〜 1部",
+      "event_date": "2019-10-20",
+      "venue": "仙台LIVE HOUSE 88(閉店)"
+    },
+    {
+      "source_id": "230820",
+      "title": "【出演者変更】ラジオ「A応Pの渋谷でも大丈夫！」観覧 (2019/10/23)",
+      "event_date": "2019-10-23",
+      "venue": "渋谷クロスFM(Shibuya Cross-FM)"
+    },
+    {
+      "source_id": "227884",
+      "title": "イオンタウン上里店「カーテンコールを揺らして」リリース記念イベント②",
+      "event_date": "2019-11-04",
+      "venue": "イオンタウン上里"
+    },
+    {
+      "source_id": "227883",
+      "title": "イオンタウン上里店「カーテンコールを揺らして」リリース記念イベント①",
+      "event_date": "2019-11-04",
+      "venue": "イオンタウン上里"
+    },
+    {
+      "source_id": "230022",
+      "title": "「DarkestoRy 〜マリスの晩餐〜」2019年11月9日",
+      "event_date": "2019-11-09",
+      "venue": "shibuya eggman"
+    },
+    {
+      "source_id": "231747",
+      "title": "佐々木李子バースデーライブ「2icoRium ～自分爆誕～」",
+      "event_date": "2019-11-10",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "226335",
+      "title": "アニメイト秋葉原本館「カーテンコールを揺らして」リリース記念イベント",
+      "event_date": "2019-11-23",
+      "venue": "アニメイト秋葉原1号館 7F"
+    },
+    {
+      "source_id": "226336",
+      "title": "とらのあな秋葉原店C「カーテンコールを揺らして」リリース記念イベント",
+      "event_date": "2019-11-30",
+      "venue": "とらのあな秋葉原店C イベントスペース(閉店)"
+    },
+    {
+      "source_id": "226337",
+      "title": "AKIHABARAゲーマーズ本店「カーテンコールを揺らして」リリース記念イベント",
+      "event_date": "2019-12-01",
+      "venue": null
+    },
+    {
+      "source_id": "239618",
+      "title": "佐々木李子 路上ライブ 2019/12/01 池袋",
+      "event_date": "2019-12-01",
+      "venue": "池袋駅東口周辺"
+    },
+    {
+      "source_id": "227885",
+      "title": "イオンモール盛岡「カーテンコールを揺らして」リリース記念イベント①",
+      "event_date": "2019-12-08",
+      "venue": "イオンモール盛岡"
+    },
+    {
+      "source_id": "227886",
+      "title": "イオンモール盛岡「カーテンコールを揺らして」リリース記念イベント②",
+      "event_date": "2019-12-08",
+      "venue": "イオンモール盛岡"
+    },
+    {
+      "source_id": "238194",
+      "title": "公開生放送「佐々木李子の＜サテライトスタジオなのでストリートライブ風ラジオやってみた＞」",
+      "event_date": "2019-12-09",
+      "venue": "渋谷クロスFM(Shibuya Cross-FM)"
+    },
+    {
+      "source_id": "239552",
+      "title": "佐々木李子 路上ライブ 2019/12/13",
+      "event_date": "2019-12-13",
+      "venue": "JR秋葉原駅西側交通広場"
+    },
+    {
+      "source_id": "226360",
+      "title": "プリパラ&キラッとプリ☆チャン Winter Live 2019 昼の部",
+      "event_date": "2019-12-15",
+      "venue": "幕張メッセ イベントホール"
+    },
+    {
+      "source_id": "226361",
+      "title": "プリパラ&キラッとプリ☆チャン Winter Live 2019 夜の部",
+      "event_date": "2019-12-15",
+      "venue": "幕張メッセ イベントホール"
+    },
+    {
+      "source_id": "240516",
+      "title": "佐々木李子 路上ライブ 2019年12月20日 秋葉原",
+      "event_date": "2019-12-20",
+      "venue": "JR秋葉原駅西側交通広場"
+    },
+    {
+      "source_id": "230027",
+      "title": "「DarkestoRy 〜マリスの晩餐〜」 2019年12月21日",
+      "event_date": "2019-12-21",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "241187",
+      "title": "佐々木李子 路上ライブ 2019年12月25日 秋葉原 1回目",
+      "event_date": "2019-12-25",
+      "venue": "JR秋葉原駅西側交通広場"
+    },
+    {
+      "source_id": "241197",
+      "title": "佐々木李子 路上ライブ 2019年12月25日 秋葉原 2回目",
+      "event_date": "2019-12-25",
+      "venue": "JR秋葉原駅西側交通広場"
+    },
+    {
+      "source_id": "241534",
+      "title": "佐々木李子 路上ライブ 2019年12月27日 池袋 1回目",
+      "event_date": "2019-12-27",
+      "venue": "池袋駅東口周辺"
+    },
+    {
+      "source_id": "241535",
+      "title": "佐々木李子 路上ライブ 2019年12月27日 池袋 2回目",
+      "event_date": "2019-12-27",
+      "venue": "池袋駅西口周辺"
+    },
+    {
+      "source_id": "239141",
+      "title": "SynapstoRy～完璧になりたいピノキオ〜(再演) 夜の部",
+      "event_date": "2020-01-04",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "239142",
+      "title": "SynapstoRy～完璧になりたいピノキオ〜(再演) 昼の部",
+      "event_date": "2020-01-04",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "243448",
+      "title": "佐々木李子 路上ライブ 2020年1月6日 池袋",
+      "event_date": "2020-01-06",
+      "venue": "池袋駅東口周辺"
+    },
+    {
+      "source_id": "229142",
+      "title": "佐々木李子 2nd Oneman RicoRium ～ただ、君に歌いたい～」＠渋谷WWW",
+      "event_date": "2020-01-13",
+      "venue": "渋谷WWW"
+    },
+    {
+      "source_id": "245126",
+      "title": "SynapstoRy ～月から降りたかぐや姫～",
+      "event_date": "2020-02-15",
+      "venue": "秋葉原CLUB GOODMAN"
+    },
+    {
+      "source_id": "247816",
+      "title": "北条鉄道アニソントレイン～青春ラジメニア公開録音～ 2往復目",
+      "event_date": "2020-02-16",
+      "venue": "北条鉄道 貸切列車"
+    },
+    {
+      "source_id": "247815",
+      "title": "北条鉄道アニソントレイン～青春ラジメニア公開録音～ 1往復目",
+      "event_date": "2020-02-16",
+      "venue": "北条鉄道 貸切列車"
+    },
+    {
+      "source_id": "248036",
+      "title": "佐々木李子「Play the world」発売記念イベント 越谷レイクタウン 13時",
+      "event_date": "2020-02-22",
+      "venue": "イオンレイクタウンmori 1F木の広場"
+    },
+    {
+      "source_id": "248037",
+      "title": "佐々木李子「Play the world」発売記念イベント 越谷レイクタウン 16時",
+      "event_date": "2020-02-22",
+      "venue": "イオンレイクタウンmori 1F木の広場"
+    },
+    {
+      "source_id": "250735",
+      "title": "佐々木李子 秋葉原ゲリラライブ in「Play the world」発売記念抽選会",
+      "event_date": "2020-02-25",
+      "venue": null
+    },
+    {
+      "source_id": "263198",
+      "title": "プリパラ&キラッとプリ☆チャン Winter Live 2020 夜の部",
+      "event_date": "2020-12-06",
+      "venue": "幕張メッセ イベントホール"
+    },
+    {
+      "source_id": "263197",
+      "title": "プリパラ&キラッとプリ☆チャン Winter Live 2020 昼の部",
+      "event_date": "2020-12-06",
+      "venue": "幕張メッセ イベントホール"
+    },
+    {
+      "source_id": "275745",
+      "title": "Pretty series 10th Anniversary Pretty Festival 5/22 夜の部",
+      "event_date": "2021-05-22",
+      "venue": "幕張メッセ イベントホール"
+    },
+    {
+      "source_id": "275747",
+      "title": "Pretty series 10th Anniversary Pretty Festival 5/23 夜の部",
+      "event_date": "2021-05-23",
+      "venue": "幕張メッセ イベントホール"
+    },
+    {
+      "source_id": "275746",
+      "title": "Pretty series 10th Anniversary Pretty Festival 5/23 昼の部",
+      "event_date": "2021-05-23",
+      "venue": "幕張メッセ イベントホール"
+    },
+    {
+      "source_id": "280076",
+      "title": "佐々木李子　Oneman Live 〜ピアノリウム〜　昼公演",
+      "event_date": "2021-06-27",
+      "venue": "六本木バードランド"
+    },
+    {
+      "source_id": "280077",
+      "title": "佐々木李子　Oneman Live 〜ピアノリウム〜　夜公演",
+      "event_date": "2021-06-27",
+      "venue": "六本木バードランド"
+    },
+    {
+      "source_id": "281188",
+      "title": "Welcome to プリ☆チャンランド! 夜の部",
+      "event_date": "2021-08-22",
+      "venue": "中野サンプラザホール(閉館)"
+    },
+    {
+      "source_id": "278601",
+      "title": "Welcome to プリ☆チャンランド! 昼の部",
+      "event_date": "2021-08-22",
+      "venue": "中野サンプラザホール(閉館)"
+    },
+    {
+      "source_id": "283408",
+      "title": "SynapstoRy～完璧になりたかったピノキオ～ 夜公演",
+      "event_date": "2021-08-29",
+      "venue": "神田明神ホール"
+    },
+    {
+      "source_id": "283407",
+      "title": "SynapstoRy～完璧になりたかったピノキオ～ 昼公演",
+      "event_date": "2021-08-29",
+      "venue": "神田明神ホール"
+    },
+    {
+      "source_id": "287214",
+      "title": "SynapstoRy ～魔女と呼ばれたジャンヌダルク～ 夜公演",
+      "event_date": "2021-10-03",
+      "venue": "THE GRAND HALL"
+    },
+    {
+      "source_id": "287213",
+      "title": "SynapstoRy ～魔女と呼ばれたジャンヌダルク～ 昼公演",
+      "event_date": "2021-10-03",
+      "venue": "THE GRAND HALL"
+    },
+    {
+      "source_id": "289684",
+      "title": "プリパラ&キラッとプリ☆チャン＆ワッチャプリマジ! Winter Live 2021 昼の部",
+      "event_date": "2021-12-05",
+      "venue": "幕張メッセ イベントホール"
+    },
+    {
+      "source_id": "289685",
+      "title": "プリパラ&キラッとプリ☆チャン＆ワッチャプリマジ! Winter Live 2021 夜の部",
+      "event_date": "2021-12-05",
+      "venue": "幕張メッセ イベントホール"
+    },
+    {
+      "source_id": "281481",
+      "title": "「かげきしょうじょ‼︎」スペシャルイベント ～紅華乙女のクリスマス会～ 夜公演",
+      "event_date": "2021-12-12",
+      "venue": "日本教育会館 一ツ橋ホール"
+    },
+    {
+      "source_id": "281480",
+      "title": "「かげきしょうじょ‼︎」スペシャルイベント ～紅華乙女のクリスマス会～ 昼公演",
+      "event_date": "2021-12-12",
+      "venue": "日本教育会館 一ツ橋ホール"
+    },
+    {
+      "source_id": "295294",
+      "title": "佐々木李子 路上ライブ 2021年12月14日 秋葉原",
+      "event_date": "2021-12-14",
+      "venue": "秋葉原駅東側広場"
+    },
+    {
+      "source_id": "295295",
+      "title": "佐々木李子 路上ライブ 2021年12月14日 池袋",
+      "event_date": "2021-12-14",
+      "venue": "池袋駅東口周辺"
+    },
+    {
+      "source_id": "295761",
+      "title": "佐々木李子 路上ライブ 2021年12月19日 秋葉原",
+      "event_date": "2021-12-19",
+      "venue": "秋葉原駅東側広場"
+    },
+    {
+      "source_id": "295762",
+      "title": "佐々木李子 路上ライブ 2021年12月19日 池袋",
+      "event_date": "2021-12-19",
+      "venue": "池袋駅東口周辺"
+    },
+    {
+      "source_id": "290506",
+      "title": "佐々木李子 OnemanLive RicoRium ～君と過ごすX'mas～ 夜公演",
+      "event_date": "2021-12-25",
+      "venue": "渋谷WWW X"
+    },
+    {
+      "source_id": "290505",
+      "title": "佐々木李子 OnemanLive RicoRium ～君と過ごすX'mas～ 昼公演",
+      "event_date": "2021-12-25",
+      "venue": "渋谷WWW X"
+    },
+    {
+      "source_id": "296141",
+      "title": "SynapstoRy 〜荊姫〜 昼公演",
+      "event_date": "2022-02-20",
+      "venue": "神田明神ホール"
+    },
+    {
+      "source_id": "296142",
+      "title": "SynapstoRy 〜荊姫〜 夜公演",
+      "event_date": "2022-02-20",
+      "venue": "神田明神ホール"
+    },
+    {
+      "source_id": "302261",
+      "title": "佐々木李子 Rock！Only Live 〜BREAK!!〜",
+      "event_date": "2022-04-24",
+      "venue": "渋谷WWW"
+    },
+    {
+      "source_id": "305784",
+      "title": "佐々木李子 Rock！Only Live 〜BREAK!!〜  リハーサル見学",
+      "event_date": "2022-04-24",
+      "venue": "渋谷WWW"
+    },
+    {
+      "source_id": "307735",
+      "title": "Pretty Live！ ～One for All !!!～ 夜の部",
+      "event_date": "2022-07-03",
+      "venue": "中野サンプラザホール(閉館)"
+    },
+    {
+      "source_id": "307734",
+      "title": "Pretty Live！ ～One for All !!!～ 昼の部",
+      "event_date": "2022-07-03",
+      "venue": "中野サンプラザホール(閉館)"
+    },
+    {
+      "source_id": "313162",
+      "title": "#集い12 錠剤は全てラムネです（小坂井さんりこさんも来ます）",
+      "event_date": "2022-07-10",
+      "venue": "AKIBAカルチャーズZONE"
+    },
+    {
+      "source_id": "312429",
+      "title": "佐々木李子 Summer Live 〜 Breakthrough !! 〜",
+      "event_date": "2022-08-07",
+      "venue": "渋谷WWW"
+    },
+    {
+      "source_id": "315798",
+      "title": "【振替】タイムトラベル☆歌YOUショー 夜公演",
+      "event_date": "2022-09-11",
+      "venue": "秋葉原エンタス"
+    },
+    {
+      "source_id": "319367",
+      "title": "「蒼き雷霆ガンヴォルト 鎖環」トークショウ＆LUXAIR LIVE in TGS 2022 (9/16)",
+      "event_date": "2022-09-16",
+      "venue": "幕張メッセ 国際展示場ホール"
+    },
+    {
+      "source_id": "319368",
+      "title": "「蒼き雷霆ガンヴォルト 鎖環」トークショウ＆LUXAIR LIVE in TGS 2022 (9/17)",
+      "event_date": "2022-09-17",
+      "venue": "幕張メッセ 国際展示場ホール"
+    },
+    {
+      "source_id": "312334",
+      "title": "横浜音祭り2022「街に広がる音プロジェクト」 『デリシャスパーティ♡プリキュア』スペシャルステージ 1回目",
+      "event_date": "2022-09-18",
+      "venue": "ランドマークプラザ1F サカタのタネ ガーデンスクエア"
+    },
+    {
+      "source_id": "317865",
+      "title": "横浜音祭り2022「街に広がる音プロジェクト」 『デリシャスパーティ♡プリキュア』スペシャルステージ 2回目",
+      "event_date": "2022-09-18",
+      "venue": "ランドマークプラザ1F サカタのタネ ガーデンスクエア"
+    },
+    {
+      "source_id": "312592",
+      "title": "Pretty Live！ ～All for One !!!～ 昼の部",
+      "event_date": "2022-09-24",
+      "venue": "中野サンプラザホール(閉館)"
+    },
+    {
+      "source_id": "312593",
+      "title": "Pretty Live！ ～All for One !!!～ 夜の部",
+      "event_date": "2022-09-24",
+      "venue": "中野サンプラザホール(閉館)"
+    },
+    {
+      "source_id": "315641",
+      "title": "SynapstoRy 〜荊姫〜 再演(振替公演) 夜公演",
+      "event_date": "2022-10-01",
+      "venue": "CBGKシブゲキ!!"
+    },
+    {
+      "source_id": "315640",
+      "title": "SynapstoRy 〜荊姫〜 再演(振替公演) 昼公演",
+      "event_date": "2022-10-01",
+      "venue": "CBGKシブゲキ!!"
+    },
+    {
+      "source_id": "306658",
+      "title": "デリシャスパーティ♡プリキュア LIVE 2022 Cheers！Delicious LIVE Party♡ かんぱいParty♡",
+      "event_date": "2022-10-29",
+      "venue": "Kanadevia Hall(TOKYO DOME CITY HALL)"
+    },
+    {
+      "source_id": "306660",
+      "title": "デリシャスパーティ♡プリキュア LIVE 2022 Cheers！Delicious LIVE Party♡ ごちそうさまでしたParty♡",
+      "event_date": "2022-10-30",
+      "venue": "Kanadevia Hall(TOKYO DOME CITY HALL)"
+    },
+    {
+      "source_id": "306659",
+      "title": "デリシャスパーティ♡プリキュア LIVE 2022 Cheers！Delicious LIVE Party♡ いただきますParty♡",
+      "event_date": "2022-10-30",
+      "venue": "Kanadevia Hall(TOKYO DOME CITY HALL)"
+    },
+    {
+      "source_id": "320351",
+      "title": "プリパラ&キラッとプリ☆チャン＆ワッチャプリマジ! Winter Live 2022 昼の部",
+      "event_date": "2022-12-04",
+      "venue": "幕張メッセ イベントホール"
+    },
+    {
+      "source_id": "320352",
+      "title": "プリパラ&キラッとプリ☆チャン＆ワッチャプリマジ! Winter Live 2022 夜の部",
+      "event_date": "2022-12-04",
+      "venue": "幕張メッセ イベントホール"
+    },
+    {
+      "source_id": "325617",
+      "title": "デリシャスパーティ♡プリキュア クリスマスランチショー 2部",
+      "event_date": "2022-12-18",
+      "venue": "ホテルニューオータニ博多"
+    },
+    {
+      "source_id": "325616",
+      "title": "デリシャスパーティ♡プリキュア クリスマスランチショー 1部",
+      "event_date": "2022-12-18",
+      "venue": "ホテルニューオータニ博多"
+    },
+    {
+      "source_id": "323477",
+      "title": "プリキュア クリスマスコンサート2022 2回目",
+      "event_date": "2022-12-25",
+      "venue": "和歌山マリーナシティ ポルトヨーロッパ内アドベンチャーホール"
+    },
+    {
+      "source_id": "323478",
+      "title": "プリキュア クリスマスコンサート2022 3回目",
+      "event_date": "2022-12-25",
+      "venue": "和歌山マリーナシティ ポルトヨーロッパ内アドベンチャーホール"
+    },
+    {
+      "source_id": "323476",
+      "title": "プリキュア クリスマスコンサート2022 1回目",
+      "event_date": "2022-12-25",
+      "venue": "和歌山マリーナシティ ポルトヨーロッパ内アドベンチャーホール"
+    },
+    {
+      "source_id": "326209",
+      "title": "MORPHO SUPER LIVE 2023: LUXAIR RISING",
+      "event_date": "2023-01-08",
+      "venue": "神田明神ホール"
+    },
+    {
+      "source_id": "332308",
+      "title": "渋谷クロスFM『佐々木李子のストリートライブ風Radio』公開生放送 1/23",
+      "event_date": "2023-01-23",
+      "venue": "渋谷クロスFM(Shibuya Cross-FM)"
+    },
+    {
+      "source_id": "327163",
+      "title": "デリシャスパーティ♡プリキュア 感謝祭 2/18 プレミアム公演",
+      "event_date": "2023-02-18",
+      "venue": "中野サンプラザホール(閉館)"
+    },
+    {
+      "source_id": "327161",
+      "title": "デリシャスパーティ♡プリキュア 感謝祭 2/18 ファミリー公演",
+      "event_date": "2023-02-18",
+      "venue": "中野サンプラザホール(閉館)"
+    },
+    {
+      "source_id": "327164",
+      "title": "デリシャスパーティ♡プリキュア 感謝祭 2/19 プレミアム公演",
+      "event_date": "2023-02-19",
+      "venue": "中野サンプラザホール(閉館)"
+    },
+    {
+      "source_id": "327162",
+      "title": "デリシャスパーティ♡プリキュア 感謝祭 2/19 ファミリー公演",
+      "event_date": "2023-02-19",
+      "venue": "中野サンプラザホール(閉館)"
+    },
+    {
+      "source_id": "329937",
+      "title": "THE ICON Girls Live vol.1",
+      "event_date": "2023-02-23",
+      "venue": "Spotify O-WEST(Shibuya O-WEST)"
+    },
+    {
+      "source_id": "331905",
+      "title": "TVアニメ「ワールドダイスター」第1話・第2話先行上映会",
+      "event_date": "2023-02-26",
+      "venue": "TOHOシネマズ上野"
+    },
+    {
+      "source_id": "336571",
+      "title": "イオンモール土浦 佐々木李子『Concept 2 Mini Album「暁」「宵」同時発売記念イベント』①",
+      "event_date": "2023-03-05",
+      "venue": "イオンモール土浦"
+    },
+    {
+      "source_id": "336572",
+      "title": "イオンモール土浦 佐々木李子『Concept 2 Mini Album「暁」「宵」同時発売記念イベント』②",
+      "event_date": "2023-03-05",
+      "venue": "イオンモール土浦"
+    },
+    {
+      "source_id": "336726",
+      "title": "渋谷クロスFM『佐々木李子のストリートライブ風Radio』公開生放送 3/13",
+      "event_date": "2023-03-13",
+      "venue": "渋谷クロスFM(Shibuya Cross-FM)"
+    },
+    {
+      "source_id": "336395",
+      "title": "ミタスト感謝祭2023 in グランドプラザ 「デリシャスパーティ♡プリキュア」プレミアムショー＆ライブ",
+      "event_date": "2023-03-21",
+      "venue": "グランドプラザ"
+    },
+    {
+      "source_id": "336483",
+      "title": "イオンモール土岐 佐々木李子『Concept 2 Mini Album「暁」「宵」同時発売記念イベント』②",
+      "event_date": "2023-04-02",
+      "venue": "イオンモール土岐"
+    },
+    {
+      "source_id": "336481",
+      "title": "イオンモール土岐 佐々木李子『Concept 2 Mini Album「暁」「宵」同時発売記念イベント』①",
+      "event_date": "2023-04-02",
+      "venue": "イオンモール土岐"
+    },
+    {
+      "source_id": "337558",
+      "title": "フォーリンポップ＋リエール「天使のお茶会」",
+      "event_date": "2023-04-09",
+      "venue": "すみだ産業会館 8Fサンライズホール"
+    },
+    {
+      "source_id": "338724",
+      "title": "タワーレコード新宿店 佐々木李子「暁」「宵」同時発売記念インストアイベント",
+      "event_date": "2023-04-16",
+      "venue": "タワーレコード新宿店"
+    },
+    {
+      "source_id": "340570",
+      "title": "虹ノ咲だいあ役“佐々木李子さん 舞台挨拶＆ミニトーク付き バーチャルライブ応援上映会！",
+      "event_date": "2023-04-30",
+      "venue": "Hall Mixa(閉館)"
+    },
+    {
+      "source_id": "338725",
+      "title": "AKIHABARAゲーマース本店 佐々木李子『Concept 2 Mini Album「暁」「宵」同時発売記念イベント』",
+      "event_date": "2023-05-01",
+      "venue": null
+    },
+    {
+      "source_id": "326121",
+      "title": "邪神ちゃんフェス「ものすごいサバト」",
+      "event_date": "2023-05-04",
+      "venue": "すみだ産業会館 8Fサンライズホール"
+    },
+    {
+      "source_id": "341695",
+      "title": "邪神ちゃんフェス「邪神ちゃん人狼」",
+      "event_date": "2023-05-04",
+      "venue": "すみだ産業会館 8Fサンライズホール"
+    },
+    {
+      "source_id": "341935",
+      "title": "錦糸町マルイ 佐々木李子「暁／宵」特典会",
+      "event_date": "2023-05-04",
+      "venue": "錦糸町マルイ"
+    },
+    {
+      "source_id": "333643",
+      "title": "「さよなら中野サンプラザ音楽祭」Ave Mujica 0th LIVE「Primo die in scaena」",
+      "event_date": "2023-06-04",
+      "venue": "中野サンプラザホール(閉館)"
+    },
+    {
+      "source_id": "340541",
+      "title": "佐々木李子 Oneman Live 「暁の空、宵の空」宵の部",
+      "event_date": "2023-07-01",
+      "venue": "新宿ReNY"
+    },
+    {
+      "source_id": "340540",
+      "title": "佐々木李子 Oneman Live 「暁の空、宵の空」暁の部",
+      "event_date": "2023-07-01",
+      "venue": "新宿ReNY"
+    },
+    {
+      "source_id": "343130",
+      "title": "プリ☆チャン ファンファーレ！2023 昼の部",
+      "event_date": "2023-07-15",
+      "venue": "J:COMホール八王子(八王子市民会館)"
+    },
+    {
+      "source_id": "343131",
+      "title": "プリ☆チャン ファンファーレ！2023 夜の部",
+      "event_date": "2023-07-15",
+      "venue": "J:COMホール八王子(八王子市民会館)"
+    },
+    {
+      "source_id": "333730",
+      "title": "Roselia「Farbe」DAY2",
+      "event_date": "2023-09-17",
+      "venue": "有明アリーナ"
+    },
+    {
+      "source_id": "346235",
+      "title": "舞台「かげきしょうじょ!!」10月18日",
+      "event_date": "2023-10-18",
+      "venue": "こくみん共済 coop ホール／スペース・ゼロ"
+    },
+    {
+      "source_id": "346236",
+      "title": "舞台「かげきしょうじょ!!」10月19日",
+      "event_date": "2023-10-19",
+      "venue": "こくみん共済 coop ホール／スペース・ゼロ"
+    },
+    {
+      "source_id": "346237",
+      "title": "舞台「かげきしょうじょ!!」10月20日 14:00",
+      "event_date": "2023-10-20",
+      "venue": "こくみん共済 coop ホール／スペース・ゼロ"
+    },
+    {
+      "source_id": "346238",
+      "title": "舞台「かげきしょうじょ!!」10月20日 19:00",
+      "event_date": "2023-10-20",
+      "venue": "こくみん共済 coop ホール／スペース・ゼロ"
+    },
+    {
+      "source_id": "346240",
+      "title": "舞台「かげきしょうじょ!!」10月21日 17:00",
+      "event_date": "2023-10-21",
+      "venue": "こくみん共済 coop ホール／スペース・ゼロ"
+    },
+    {
+      "source_id": "346239",
+      "title": "舞台「かげきしょうじょ!!」10月21日 12:00",
+      "event_date": "2023-10-21",
+      "venue": "こくみん共済 coop ホール／スペース・ゼロ"
+    },
+    {
+      "source_id": "346242",
+      "title": "舞台「かげきしょうじょ!!」10月22日 12:00",
+      "event_date": "2023-10-22",
+      "venue": "こくみん共済 coop ホール／スペース・ゼロ"
+    },
+    {
+      "source_id": "346241",
+      "title": "舞台「かげきしょうじょ!!」10月22日 17:00",
+      "event_date": "2023-10-22",
+      "venue": "こくみん共済 coop ホール／スペース・ゼロ"
+    },
+    {
+      "source_id": "342092",
+      "title": "ワールドダイスター 劇団シリウス主催 合同公演in 豊洲PIT ～Wanna Be A Star～ [マチネ]",
+      "event_date": "2023-11-12",
+      "venue": "豊洲PIT"
+    },
+    {
+      "source_id": "342093",
+      "title": "ワールドダイスター 劇団シリウス主催 合同公演in 豊洲PIT ～Wanna Be A Star～ [ソワレ]",
+      "event_date": "2023-11-12",
+      "venue": "豊洲PIT"
+    },
+    {
+      "source_id": "352492",
+      "title": "岡田夢以ファンミーティングVol.1『起立っ！気をつけ〜！めい♡』3部",
+      "event_date": "2023-11-25",
+      "venue": "音楽の友ホール"
+    },
+    {
+      "source_id": "360040",
+      "title": "北九州ポップカルチャーフェスティバル2023『「リンカイ！Realきゃんぷ」 in JAM広場』",
+      "event_date": "2023-11-26",
+      "venue": "小倉駅JAM広場"
+    },
+    {
+      "source_id": "361495",
+      "title": "「リンカイ！Realきゃんぷ」in 競輪祭",
+      "event_date": "2023-11-26",
+      "venue": "北九州メディアドーム(小倉競輪場)"
+    },
+    {
+      "source_id": "355331",
+      "title": "プリパラ&キラッとプリ☆チャン＆ワッチャプリマジ!　Winter Live 2023 夜の部",
+      "event_date": "2023-12-03",
+      "venue": "幕張メッセ イベントホール"
+    },
+    {
+      "source_id": "355332",
+      "title": "プリパラ&キラッとプリ☆チャン＆ワッチャプリマジ!　Winter Live 2023 昼の部",
+      "event_date": "2023-12-03",
+      "venue": "幕張メッセ イベントホール"
+    },
+    {
+      "source_id": "363527",
+      "title": "【邪神ちゃんドロップキック 世紀末編原画展＆POP UP SHOP】アイアンコマンドークリスマス＆リエール生誕祭 17:30",
+      "event_date": "2023-12-24",
+      "venue": "すみだ産業会館 9F貸し会議室"
+    },
+    {
+      "source_id": "363526",
+      "title": "【邪神ちゃんドロップキック 世紀末編原画展＆POP UP SHOP】アイアンコマンドークリスマス＆リエール生誕祭 14:00",
+      "event_date": "2023-12-24",
+      "venue": "すみだ産業会館 9F貸し会議室"
+    },
+    {
+      "source_id": "355818",
+      "title": "GUNVOLT JOHOKYOKU 電子歌謡祭 2024",
+      "event_date": "2024-01-13",
+      "venue": "神田明神ホール"
+    },
+    {
+      "source_id": "343070",
+      "title": "全プリキュア 20th Anniversary LIVE! Premium Night DAY1",
+      "event_date": "2024-01-20",
+      "venue": "横浜アリーナ"
+    },
+    {
+      "source_id": "352429",
+      "title": "全プリキュア 20th Anniversary LIVE! Premium Night DAY2",
+      "event_date": "2024-01-21",
+      "venue": "横浜アリーナ"
+    },
+    {
+      "source_id": "343071",
+      "title": "全プリキュア 20th Anniversary LIVE! 大集合！夢のメモリアルステージショー",
+      "event_date": "2024-01-21",
+      "venue": "横浜アリーナ"
+    },
+    {
+      "source_id": "344737",
+      "title": "Ave Mujica 1st LIVE「Perdere Omnia」",
+      "event_date": "2024-01-27",
+      "venue": "よこすか芸術劇場(横須賀芸術劇場 大劇場)"
+    },
+    {
+      "source_id": "355324",
+      "title": "MEGA VEGAS 2024 DAY1",
+      "event_date": "2024-03-09",
+      "venue": "ワールド記念ホール(神戸ポートアイランドホール)"
+    },
+    {
+      "source_id": "372828",
+      "title": "ＦⅠ「ジャパンカップ×HPCJC×リンカイ！杯」リンカイ！声優トークショー",
+      "event_date": "2024-03-20",
+      "venue": "平塚競輪場(ABEMA湘南バンク)"
+    },
+    {
+      "source_id": "372831",
+      "title": "ＦⅠ「ジャパンカップ×HPCJC×リンカイ！杯」S級決勝出場選手特別紹介",
+      "event_date": "2024-03-20",
+      "venue": "平塚競輪場(ABEMA湘南バンク)"
+    },
+    {
+      "source_id": "372959",
+      "title": "AnimeJapan2024 MIXI_ANIMEブース「『リンカイ！アザレア』＆佐々木李子ライブステージ」",
+      "event_date": "2024-03-24",
+      "venue": "東京ビッグサイト(東京国際展示場)"
+    },
+    {
+      "source_id": "373321",
+      "title": "佐々木李子シングル「Windshifter」リリースイベント イオンモール土浦",
+      "event_date": "2024-04-07",
+      "venue": "イオンモール土浦"
+    },
+    {
+      "source_id": "376116",
+      "title": "「第78回日本選手権競輪・第2回オールガールズクラシック開催記念 福島・いわき市×福岡・久留米市 観光物産展」『リンカイ！』ステージイベント",
+      "event_date": "2024-04-20",
+      "venue": "KITTE丸の内 1Fアトリウム"
+    },
+    {
+      "source_id": "373891",
+      "title": "佐々木李子｜【4月20日】 シングル「Windshifter」リリースイベント@ヴィレッジヴァンガード渋谷本店",
+      "event_date": "2024-04-20",
+      "venue": "ヴィレッジヴァンガード渋谷本店 B2Fイベントスペース"
+    },
+    {
+      "source_id": "374626",
+      "title": "第2回オールガールズクラシック アニメ「リンカイ！」トークショー＆OP主題歌ライブ①",
+      "event_date": "2024-04-28",
+      "venue": "久留米競輪場"
+    },
+    {
+      "source_id": "376205",
+      "title": "第2回オールガールズクラシック アニメ「リンカイ！」トークショー＆OP主題歌ライブ②",
+      "event_date": "2024-04-28",
+      "venue": "久留米競輪場"
+    },
+    {
+      "source_id": "377255",
+      "title": "第2回オールガールズクラシック 佐々木李子特典会",
+      "event_date": "2024-04-28",
+      "venue": "久留米競輪場"
+    },
+    {
+      "source_id": "373892",
+      "title": "佐々木李子│【5月4日】 シングル「Windshifter」リリースイベント@AKIHABARAゲーマーズ本店",
+      "event_date": "2024-05-04",
+      "venue": null
+    },
+    {
+      "source_id": "375564",
+      "title": "「ワールドダイスター」ファンミーティング～ぷちユメフェス in サイエンスホール～ [ソワレ]",
+      "event_date": "2024-05-05",
+      "venue": "科学技術館サイエンスホール"
+    },
+    {
+      "source_id": "375562",
+      "title": "「ワールドダイスター」ファンミーティング～ぷちユメフェス in サイエンスホール～ [マチネ]",
+      "event_date": "2024-05-05",
+      "venue": "科学技術館サイエンスホール"
+    },
+    {
+      "source_id": "375551",
+      "title": "朗読劇『ネコたん！～猫町怪異奇譚～』5月12日 12:30",
+      "event_date": "2024-05-12",
+      "venue": "あうるすぽっと【豊島区立舞台芸術交流センター】"
+    },
+    {
+      "source_id": "380277",
+      "title": "東京トーカー(2024/05/18)",
+      "event_date": "2024-05-18",
+      "venue": "渋谷クロスFM(Shibuya Cross-FM)"
+    },
+    {
+      "source_id": "378829",
+      "title": "バーチャルミュージカル「ハイスクール！キラッとプリ☆チャン」ファンミ―ティング",
+      "event_date": "2024-05-19",
+      "venue": "LOFT/PLUS ONE(ロフトプラスワン)"
+    },
+    {
+      "source_id": "378634",
+      "title": "佐々木李子│【5月21日】 シングル「Windshifter」リリースイベント@AKIHABARAゲーマーズ本店",
+      "event_date": "2024-05-21",
+      "venue": null
+    },
+    {
+      "source_id": "374570",
+      "title": "TVアニメ『リンカイ！』オープニング主題歌＆エンディング主題歌シングル発売記念 合同リリースイベント@サンシャインシティ 噴水広場",
+      "event_date": "2024-05-22",
+      "venue": "池袋サンシャインシティ アルパB1F 噴水広場"
+    },
+    {
+      "source_id": "378637",
+      "title": "佐々木李子｜【5月23日】シングル「Windshifter」リリースイベント@HMV＆BOOKS SHIBUYA",
+      "event_date": "2024-05-23",
+      "venue": "HMV&amp;BOOKS SHIBUYA 6Fイベントスペース"
+    },
+    {
+      "source_id": "378638",
+      "title": "佐々木李子｜【5月25日】シングル「Windshifter」リリースイベント@タワーレコード梅田NU茶屋町店",
+      "event_date": "2024-05-25",
+      "venue": "タワーレコード梅田NU茶屋町店"
+    },
+    {
+      "source_id": "378635",
+      "title": "佐々木李子│【5月25日】 シングル「Windshifter」リリースイベント@ゲーマーズなんば店",
+      "event_date": "2024-05-25",
+      "venue": "ゲーマーズなんば店"
+    },
+    {
+      "source_id": "378640",
+      "title": "佐々木李子｜【5月26日】シングル「Windshifter」リリースイベント@ヴィレッジヴァンガード名古屋パルコ店",
+      "event_date": "2024-05-26",
+      "venue": "ヴィレッジヴァンガード名古屋パルコ店"
+    },
+    {
+      "source_id": "378639",
+      "title": "佐々木李子｜【5月26日】シングル「Windshifter」リリースイベント@タワーレコード名古屋パルコ店",
+      "event_date": "2024-05-26",
+      "venue": "タワーレコード名古屋パルコ店"
+    },
+    {
+      "source_id": "381346",
+      "title": "邪神ちゃんフェス2「中夜祭」",
+      "event_date": "2024-06-01",
+      "venue": "すみだ産業会館 8Fサンライズホール"
+    },
+    {
+      "source_id": "381345",
+      "title": "邪神ちゃんフェス2『錦糸町カラオケ「アイアンコマンドー」』",
+      "event_date": "2024-06-01",
+      "venue": "すみだ産業会館 8Fサンライズホール"
+    },
+    {
+      "source_id": "368025",
+      "title": "Ave Mujica 2nd LIVE「Quaerere Lumina」神奈川公演",
+      "event_date": "2024-06-08",
+      "venue": "神奈川県民ホール 大ホール(休館)"
+    },
+    {
+      "source_id": "381994",
+      "title": "熊田茜音・佐々木李子・堀内まり菜│【6月13日】 Lantis presents 定例イベント『アニメノウタ』@AKIHABARAゲーマーズ本店",
+      "event_date": "2024-06-13",
+      "venue": null
+    },
+    {
+      "source_id": "380705",
+      "title": "マエガタ音楽の日vol.3 佐々木李子│【6月15日】 シングル「Windshifter」リリースイベント@イオンモール盛岡 2部",
+      "event_date": "2024-06-15",
+      "venue": "イオンモール盛岡"
+    },
+    {
+      "source_id": "380704",
+      "title": "マエガタ音楽の日vol.3 佐々木李子│【6月15日】 シングル「Windshifter」リリースイベント@イオンモール盛岡 1部",
+      "event_date": "2024-06-15",
+      "venue": "イオンモール盛岡"
+    },
+    {
+      "source_id": "380706",
+      "title": "佐々木李子｜【6月16日】 シングル「Windshifter」リリースイベント@タワーレコード仙台パルコ店",
+      "event_date": "2024-06-16",
+      "venue": "タワーレコード仙台パルコ店"
+    },
+    {
+      "source_id": "381461",
+      "title": "ARCANA PROJECT x 佐々木李子｜【6月22日】 合同リリースイベント@カメイドクロック カメクロコート",
+      "event_date": "2024-06-22",
+      "venue": "カメイドクロック カメクロコート"
+    },
+    {
+      "source_id": "381462",
+      "title": "佐々木李子｜【6月23日】 シングル「Windshifter」リリースイベント@タワーレコード川崎店",
+      "event_date": "2024-06-23",
+      "venue": "タワーレコード川崎店"
+    },
+    {
+      "source_id": "374367",
+      "title": "プリキュアシンガーズ Premium LIVE HOUSE Circuit！2024 東京公演 7/6昼",
+      "event_date": "2024-07-06",
+      "venue": "harevutai"
+    },
+    {
+      "source_id": "368026",
+      "title": "Ave Mujica 2nd LIVE「Quaerere Lumina」愛知公演",
+      "event_date": "2024-07-07",
+      "venue": "愛知県芸術劇場 大ホール"
+    },
+    {
+      "source_id": "382758",
+      "title": "BILIBILI MACRO LINK 2024 1日目",
+      "event_date": "2024-07-13",
+      "venue": "国家会展中心（上海）虹馆EH（NECC Shanghai 虹館EH）"
+    },
+    {
+      "source_id": "382759",
+      "title": "BILIBILI MACRO LINK 2024 2日目",
+      "event_date": "2024-07-14",
+      "venue": "国家会展中心（上海）虹馆EH（NECC Shanghai 虹館EH）"
+    },
+    {
+      "source_id": "377278",
+      "title": "キラッとプリ☆チャン スペースシップアドベンチャー 昼の部",
+      "event_date": "2024-07-21",
+      "venue": "大宮ソニックシティ 大ホール"
+    },
+    {
+      "source_id": "377279",
+      "title": "キラッとプリ☆チャン スペースシップアドベンチャー 夜の部",
+      "event_date": "2024-07-21",
+      "venue": "大宮ソニックシティ 大ホール"
+    },
+    {
+      "source_id": "384434",
+      "title": "佐佐木李子2024上海粉丝见面会 第2场",
+      "event_date": "2024-07-27",
+      "venue": "星在(シンザイ)文化センター 未来劇場 (旧：バンダイナムコ上海文化センター 未来劇場／浅水湾文化芸術中心 q.house)"
+    },
+    {
+      "source_id": "384433",
+      "title": "佐佐木李子2024上海粉丝见面会 第1场",
+      "event_date": "2024-07-27",
+      "venue": "星在(シンザイ)文化センター 未来劇場 (旧：バンダイナムコ上海文化センター 未来劇場／浅水湾文化芸術中心 q.house)"
+    },
+    {
+      "source_id": "375113",
+      "title": "Tokyo 7th Sisters LIVE DIVE TO YOUR SKY!! DAY1",
+      "event_date": "2024-08-17",
+      "venue": "幕張メッセ イベントホール"
+    },
+    {
+      "source_id": "375114",
+      "title": "Tokyo 7th Sisters LIVE DIVE TO YOUR SKY!! DAY2",
+      "event_date": "2024-08-18",
+      "venue": "幕張メッセ イベントホール"
+    },
+    {
+      "source_id": "362385",
+      "title": "Animelo Summer Live 2024 -Stargazer- DAY1",
+      "event_date": "2024-08-30",
+      "venue": "GMOアリーナさいたま(さいたまスーパーアリーナ)"
+    },
+    {
+      "source_id": "362387",
+      "title": "【出演者変更】Animelo Summer Live 2024 -Stargazer- DAY3",
+      "event_date": "2024-09-01",
+      "venue": "GMOアリーナさいたま(さいたまスーパーアリーナ)"
+    },
+    {
+      "source_id": "388716",
+      "title": "ワールドダイスター 合同音楽公演 in 恵比寿ガーデンホール ～Global Stage～ [ソワレ]",
+      "event_date": "2024-10-06",
+      "venue": "The Garden Hall(恵比寿ザ・ガーデンホール)"
+    },
+    {
+      "source_id": "387235",
+      "title": "ワールドダイスター 合同音楽公演 in 恵比寿ガーデンホール ～Global Stage～ [マチネ]",
+      "event_date": "2024-10-06",
+      "venue": "The Garden Hall(恵比寿ザ・ガーデンホール)"
+    },
+    {
+      "source_id": "382398",
+      "title": "Ave Mujica 3rd LIVE「Veritas」",
+      "event_date": "2024-10-13",
+      "venue": "河口湖ステラシアター 野外大ホール"
+    },
+    {
+      "source_id": "397612",
+      "title": "第九届・Aw 动漫游戏嘉年华 佐々木李子ステージ&サイン会",
+      "event_date": "2024-11-09",
+      "venue": "北京首钢国际会展中心"
+    },
+    {
+      "source_id": "395685",
+      "title": "演劇ユニット【メイホリック】［メイホリックシアター17］ 朗読劇『白きは沈黙の街で』11月16日⑥",
+      "event_date": "2024-11-16",
+      "venue": "CBGKシブゲキ!!"
+    },
+    {
+      "source_id": "395686",
+      "title": "演劇ユニット【メイホリック】［メイホリックシアター17］ 朗読劇『白きは沈黙の街で』11月16日⑦",
+      "event_date": "2024-11-16",
+      "venue": "CBGKシブゲキ!!"
+    },
+    {
+      "source_id": "395688",
+      "title": "演劇ユニット【メイホリック】［メイホリックシアター17］ 朗読劇『白きは沈黙の街で』11月17日⑧",
+      "event_date": "2024-11-17",
+      "venue": "CBGKシブゲキ!!"
+    },
+    {
+      "source_id": "395689",
+      "title": "演劇ユニット【メイホリック】［メイホリックシアター17］ 朗読劇『白きは沈黙の街で』11月17日⑨",
+      "event_date": "2024-11-17",
+      "venue": "CBGKシブゲキ!!"
+    },
+    {
+      "source_id": "375201",
+      "title": "Lemino presents ANIMAX MUSIX 2024 FALL",
+      "event_date": "2024-11-23",
+      "venue": "横浜アリーナ"
+    },
+    {
+      "source_id": "384456",
+      "title": "Roselia「Stille Nacht, Rosen Nacht」",
+      "event_date": "2024-12-14",
+      "venue": "京王アリーナTOKYO(武蔵野の森総合スポーツプラザ)メインアリーナ"
+    },
+    {
+      "source_id": "384458",
+      "title": "Ave Mujica 4th LIVE「Adventus」",
+      "event_date": "2024-12-15",
+      "venue": "京王アリーナTOKYO(武蔵野の森総合スポーツプラザ)メインアリーナ"
+    },
+    {
+      "source_id": "393938",
+      "title": "ブシロード新春大発表会2025",
+      "event_date": "2025-01-13",
+      "venue": "Kanadevia Hall(TOKYO DOME CITY HALL)"
+    },
+    {
+      "source_id": "387710",
+      "title": "リスアニ！LIVE 2025 SATURDAY STAGE",
+      "event_date": "2025-01-25",
+      "venue": "日本武道館"
+    },
+    {
+      "source_id": "397072",
+      "title": "Ave Mujica「KiLLKiSS」購入者限定フリーライブ",
+      "event_date": "2025-02-02",
+      "venue": "KT Zepp Yokohama"
+    },
+    {
+      "source_id": "411484",
+      "title": "2025第十三屆台北國際動漫節【BanG Dream！Ave Mujica】Bushiroad EXPO 2025 佐々木李子&渡瀬結月 上映会&Talkshow",
+      "event_date": "2025-02-08",
+      "venue": "台北世界貿易中心南港展覽館"
+    },
+    {
+      "source_id": "416850",
+      "title": "2025第十三屆台北國際動漫節 Bushiroad EXPO 2025 CD手渡會",
+      "event_date": "2025-02-08",
+      "venue": "台北世界貿易中心南港展覽館"
+    },
+    {
+      "source_id": "405618",
+      "title": "AKANE YONEZAWA VALENTINE LIVE MOON",
+      "event_date": "2025-02-16",
+      "venue": "下北沢レッグ"
+    },
+    {
+      "source_id": "405617",
+      "title": "AKANE YONEZAWA VALENTINE LIVE NOON",
+      "event_date": "2025-02-16",
+      "venue": "下北沢レッグ"
+    },
+    {
+      "source_id": "405470",
+      "title": "佐々木李子｜【2月23日】 シングル「Palette Days」リリースイベント@イオンレイクタウンmori",
+      "event_date": "2025-02-23",
+      "venue": "イオンレイクタウンmori 1F木の広場"
+    },
+    {
+      "source_id": "405469",
+      "title": "佐々木李子│【2月25日】 シングル「Palette Days」リリースイベント@AKIHABARAゲーマーズ本店",
+      "event_date": "2025-02-25",
+      "venue": null
+    },
+    {
+      "source_id": "405471",
+      "title": "佐々木李子｜【2月27日】シングル「Palette Days」リリースイベント@HMV＆BOOKS SHIBUYA",
+      "event_date": "2025-02-27",
+      "venue": "HMV&amp;BOOKS SHIBUYA 5Fイベントスペース"
+    },
+    {
+      "source_id": "405472",
+      "title": "佐々木李子｜【3月1日】 シングル「Palette Days」リリースイベント@ヴィレッジヴァンガード渋谷本店",
+      "event_date": "2025-03-01",
+      "venue": "ヴィレッジヴァンガード渋谷本店 B2Fイベントスペース"
+    },
+    {
+      "source_id": "405473",
+      "title": "佐々木李子｜【3月2日】 シングル「Palette Days」リリースイベント@タワーレコード池袋店",
+      "event_date": "2025-03-02",
+      "venue": "タワーレコード池袋店"
+    },
+    {
+      "source_id": "400531",
+      "title": "佐々木李子がYATTEKURU【第2部】",
+      "event_date": "2025-03-16",
+      "venue": "あるあるCity 7Fホール"
+    },
+    {
+      "source_id": "400530",
+      "title": "佐々木李子がYATTEKURU【第1部】",
+      "event_date": "2025-03-16",
+      "venue": "あるあるCity 7Fホール"
+    },
+    {
+      "source_id": "419564",
+      "title": "大阪・関西万博協賛 第9回ウィナーズカップGII リンカイ！声優トークショー 3/20",
+      "event_date": "2025-03-20",
+      "venue": "伊東温泉競輪場"
+    },
+    {
+      "source_id": "417445",
+      "title": "大阪・関西万博協賛 第9回ウィナーズカップGII 開会式歌唱",
+      "event_date": "2025-03-20",
+      "venue": "伊東温泉競輪場"
+    },
+    {
+      "source_id": "422392",
+      "title": "「AnimeJapan 2025」bilibiliブース『佐々木李子 特別ステージ』",
+      "event_date": "2025-03-22",
+      "venue": "東京ビッグサイト(東京国際展示場)"
+    },
+    {
+      "source_id": "420616",
+      "title": "演劇ユニット【メイホリック】［メイホリックシアター18］朗読劇「美術室に置き去りにされた天使－再演－」4月5日(土) 本番⑦",
+      "event_date": "2025-04-05",
+      "venue": "新宿シアターサンモール"
+    },
+    {
+      "source_id": "420615",
+      "title": "演劇ユニット【メイホリック】［メイホリックシアター18］朗読劇「美術室に置き去りにされた天使－再演－」4月5日(土) 本番⑥",
+      "event_date": "2025-04-05",
+      "venue": "新宿シアターサンモール"
+    },
+    {
+      "source_id": "387533",
+      "title": "MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」DAY1：Petrichor",
+      "event_date": "2025-04-26",
+      "venue": "Kアリーナ横浜"
+    },
+    {
+      "source_id": "387534",
+      "title": "MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」DAY2：Geosmin",
+      "event_date": "2025-04-27",
+      "venue": "Kアリーナ横浜"
+    },
+    {
+      "source_id": "419496",
+      "title": "佐々木李子ワンマンライブ『I'm RICO.』",
+      "event_date": "2025-05-03",
+      "venue": "代官山UNIT"
+    },
+    {
+      "source_id": "413777",
+      "title": "JAPAN JAM 2025 DAY4",
+      "event_date": "2025-05-05",
+      "venue": "千葉市蘇我スポーツ公園"
+    },
+    {
+      "source_id": "425631",
+      "title": "平塚競輪開設75周年記念 湘南ダービーGⅢ リンカイ！Project声優 葵あずさ、佐々木李子 トークショー＆ライブ",
+      "event_date": "2025-05-11",
+      "venue": "平塚競輪場(ABEMA湘南バンク)"
+    },
+    {
+      "source_id": "425632",
+      "title": "平塚競輪開設75周年記念 湘南ダービーGⅢ リンカイ！Project声優 葵あずさ、佐々木李子 予想ステージ",
+      "event_date": "2025-05-11",
+      "venue": "平塚競輪場(ABEMA湘南バンク)"
+    },
+    {
+      "source_id": "429131",
+      "title": "CHARONオンリー同人イベント【CHARON春のヤンデレホラー祭２】特別ライブ",
+      "event_date": "2025-05-24",
+      "venue": "秋葉原エンタス"
+    },
+    {
+      "source_id": "429493",
+      "title": "找不到次元演唱会 Day2",
+      "event_date": "2025-05-31",
+      "venue": "大麦66Livehouse杭州"
+    },
+    {
+      "source_id": "422372",
+      "title": "ANISAMA WORLD 2025 in MANILA",
+      "event_date": "2025-06-07",
+      "venue": "Smart Araneta Coliseum"
+    },
+    {
+      "source_id": "422914",
+      "title": "Ave Mujica 1st Album「Completeness」リリース記念お渡し会@ジョーシン日本橋店",
+      "event_date": "2025-06-15",
+      "venue": "ジョーシン日本橋店 7Fイベントホール"
+    },
+    {
+      "source_id": "426038",
+      "title": "朗読劇「ネコたん！弐 ぷらす ～猫町怪異奇譚～」仮面遊戯殺猫事件 6月17日",
+      "event_date": "2025-06-17",
+      "venue": "あうるすぽっと【豊島区立舞台芸術交流センター】"
+    },
+    {
+      "source_id": "427239",
+      "title": "リスアニ！× 802 Palette『リスパレ！LIVE vol.3』7.6",
+      "event_date": "2025-07-06",
+      "venue": "なんばHatch"
+    },
+    {
+      "source_id": "433237",
+      "title": "「BilibiliWorld 2025」DAY1",
+      "event_date": "2025-07-11",
+      "venue": "国家会展中心（上海）（NECC Shanghai）"
+    },
+    {
+      "source_id": "433238",
+      "title": "「BILIBILI MACRO LINK 2025 (BML2025)」DAY2",
+      "event_date": "2025-07-12",
+      "venue": "国家会展中心（上海）虹馆EH（NECC Shanghai 虹館EH）"
+    },
+    {
+      "source_id": "433239",
+      "title": "「BILIBILI MACRO LINK 2025 (BML2025)」DAY3",
+      "event_date": "2025-07-13",
+      "venue": "国家会展中心（上海）虹馆EH（NECC Shanghai 虹館EH）"
+    },
+    {
+      "source_id": "429407",
+      "title": "佐々木李子｜【7月20日】 シングル「Majestic Catastrophe」リリースイベント@吉祥寺パルコ",
+      "event_date": "2025-07-20",
+      "venue": "吉祥寺PARCO 屋上特設会場"
+    },
+    {
+      "source_id": "417364",
+      "title": "Ave Mujica 5th LIVE「Nova Historia」DAY1",
+      "event_date": "2025-07-26",
+      "venue": "LaLa arena TOKYO-BAY(ららアリーナ 東京ベイ)"
+    },
+    {
+      "source_id": "417365",
+      "title": "Ave Mujica 5th LIVE「Nova Historia」DAY2",
+      "event_date": "2025-07-27",
+      "venue": "LaLa arena TOKYO-BAY(ららアリーナ 東京ベイ)"
+    },
+    {
+      "source_id": "429406",
+      "title": "佐々木李子｜【8月2日】 シングル「Majestic Catastrophe」リリースイベント@AKIHABARAゲーマーズ本店",
+      "event_date": "2025-08-02",
+      "venue": "AKIHABARAゲーマーズ本店"
+    },
+    {
+      "source_id": "422919",
+      "title": "Ave Mujica 1st Album「Completeness」リリース記念お渡し会@アニメイト大阪日本橋",
+      "event_date": "2025-08-09",
+      "venue": "アニメイト大阪日本橋 5Fイベントホール"
+    },
+    {
+      "source_id": "434750",
+      "title": "佐々木李子｜【8月26日】 シングル「Majestic Catastrophe」リリースイベント@タワーレコード渋谷店",
+      "event_date": "2025-08-26",
+      "venue": "タワーレコード渋谷店5Fイベントスペース"
+    },
+    {
+      "source_id": "434749",
+      "title": "佐々木李子｜【8月27日】 シングル「Majestic Catastrophe」リリースイベント@AKIHABARAゲーマーズ本店",
+      "event_date": "2025-08-27",
+      "venue": "AKIHABARAゲーマーズ本店"
+    },
+    {
+      "source_id": "405240",
+      "title": "【出演者変更】Animelo Summer Live 2025 -ThanXX!- Day2",
+      "event_date": "2025-08-30",
+      "venue": "GMOアリーナさいたま(さいたまスーパーアリーナ)"
+    },
+    {
+      "source_id": "434167",
+      "title": "佐々木李子ワンマンライブ『I'm RICO.』 2025 上海演唱会／“我是李子” 佐佐木李子 2025 上海演唱会",
+      "event_date": "2025-09-07",
+      "venue": "星在(シンザイ)文化センター 夢想劇場 (旧：バンダイナムコ上海文化センター 夢想劇場／浅水湾文化芸術中心 Q.Hall)"
+    },
+    {
+      "source_id": "424998",
+      "title": "NAGANO ANIERA FESTA 2025 Day1",
+      "event_date": "2025-09-13",
+      "venue": "佐久市駒場公園"
+    },
+    {
+      "source_id": "429384",
+      "title": "rockin'on presents ROCK IN JAPAN FESTIVAL 2025 9/20",
+      "event_date": "2025-09-20",
+      "venue": "千葉市蘇我スポーツ公園"
+    },
+    {
+      "source_id": "434751",
+      "title": "佐々木李子｜【9月21日】 シングル「Majestic Catastrophe」リリースイベント@HMV＆BOOKS SHIBUYA",
+      "event_date": "2025-09-21",
+      "venue": "HMV&amp;BOOKS SHIBUYA 5Fイベントスペース"
+    },
+    {
+      "source_id": "439587",
+      "title": "佐々木李子｜【9月23日】シングル「Majestic Catastrophe」リリースイベント＠川崎ラ チッタデッラ",
+      "event_date": "2025-09-23",
+      "venue": "川崎ラ チッタデッラ(LA CITTADELLA) アレーナチッタ(Arena CITTA&#39;) 2F KAWASAKI BRAVE THUNDERS COURT"
+    },
+    {
+      "source_id": "434752",
+      "title": "佐々木李子｜【9月27日】 シングル「Majestic Catastrophe」リリースイベント@タワーレコード新宿店",
+      "event_date": "2025-09-27",
+      "venue": "タワーレコード新宿店"
+    },
+    {
+      "source_id": "445243",
+      "title": "Love with the orchestra - Weibo Japan Special Night Autumn 2025 -",
+      "event_date": "2025-10-04",
+      "venue": "東京国際フォーラム ホールA"
+    },
+    {
+      "source_id": "436800",
+      "title": "BanG Dream! 上海公演2025 MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」上海追加公演 DAY1：Petrichor",
+      "event_date": "2025-10-11",
+      "venue": "梅赛德斯-奔驰文化中心（メルセデス・ベンツアリーナ）"
+    },
+    {
+      "source_id": "436801",
+      "title": "BanG Dream! 上海公演2025 MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」上海追加公演 DAY2 : Geosmin",
+      "event_date": "2025-10-12",
+      "venue": "梅赛德斯-奔驰文化中心（メルセデス・ベンツアリーナ）"
+    },
+    {
+      "source_id": "444935",
+      "title": "MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」LIVE FILM 舞台挨拶付き上映 10月19日(日) 9:00の回(上映後舞台挨拶)",
+      "event_date": "2025-10-19",
+      "venue": "イオンシネマ板橋"
+    },
+    {
+      "source_id": "447677",
+      "title": "MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」LIVE FILM 舞台挨拶付き上映 10月19日(日) 13:15の回(上映前舞台挨拶)",
+      "event_date": "2025-10-19",
+      "venue": "イオンシネマ板橋"
+    },
+    {
+      "source_id": "448119",
+      "title": "駿河台大学 第39回駿輝祭 駿河台大学 presents HITS! THE TOWN SPECIAL 出張公開生放送",
+      "event_date": "2025-10-25",
+      "venue": "駿河台大学"
+    },
+    {
+      "source_id": "435524",
+      "title": "舞台「かげきしょうじょ!!」第３章 The Final 11/1 17:00",
+      "event_date": "2025-11-01",
+      "venue": "三越劇場"
+    },
+    {
+      "source_id": "435522",
+      "title": "舞台「かげきしょうじょ!!」第３章 The Final 11/1 12:00",
+      "event_date": "2025-11-01",
+      "venue": "三越劇場"
+    },
+    {
+      "source_id": "435527",
+      "title": "舞台「かげきしょうじょ!!」第３章 The Final 11/2 17:00",
+      "event_date": "2025-11-02",
+      "venue": "三越劇場"
+    },
+    {
+      "source_id": "435521",
+      "title": "舞台「かげきしょうじょ!!」第３章 The Final 11/2 12:00",
+      "event_date": "2025-11-02",
+      "venue": "三越劇場"
+    },
+    {
+      "source_id": "435520",
+      "title": "舞台「かげきしょうじょ!!」第３章 The Final 11/3",
+      "event_date": "2025-11-03",
+      "venue": "三越劇場"
+    },
+    {
+      "source_id": "435517",
+      "title": "舞台「かげきしょうじょ!!」第３章 The Final 11/4 18:30",
+      "event_date": "2025-11-04",
+      "venue": "三越劇場"
+    },
+    {
+      "source_id": "435516",
+      "title": "舞台「かげきしょうじょ!!」第３章 The Final 11/4 13:00",
+      "event_date": "2025-11-04",
+      "venue": "三越劇場"
+    },
+    {
+      "source_id": "435518",
+      "title": "舞台「かげきしょうじょ!!」第３章 The Final 11/5",
+      "event_date": "2025-11-05",
+      "venue": "三越劇場"
+    },
+    {
+      "source_id": "448118",
+      "title": "佐々木李子｜【11月9日】 シングル「Majestic Catastrophe」追加リリースイベント@仙台駅前 E BeanS",
+      "event_date": "2025-11-09",
+      "venue": "仙台駅前EBeanS(イービーンズ)10F 屋上イベントスペース/特設ステージ"
+    },
+    {
+      "source_id": "437688",
+      "title": "ワールドダイスター 劇団シリウス主催 合同音楽公演 in ニッショーホール ～Sparkle Wonder Land～［マチネ］",
+      "event_date": "2025-11-15",
+      "venue": "ニッショーホール"
+    },
+    {
+      "source_id": "437689",
+      "title": "ワールドダイスター 劇団シリウス主催 合同音楽公演 in ニッショーホール ～Sparkle Wonder Land～［ソワレ］",
+      "event_date": "2025-11-15",
+      "venue": "ニッショーホール"
+    },
+    {
+      "source_id": "438565",
+      "title": "「ROAD59 -新時代任侠特区- 摩天楼モノクロ抗争」発売記念トーク＆お渡し会(アネゴver.) 第2部",
+      "event_date": "2025-11-16",
+      "venue": "AKIHABARAゲーマーズ本店"
+    },
+    {
+      "source_id": "438564",
+      "title": "「ROAD59 -新時代任侠特区- 摩天楼モノクロ抗争」発売記念トーク＆お渡し会(アネゴver.) 第1部",
+      "event_date": "2025-11-16",
+      "venue": "AKIHABARAゲーマーズ本店"
+    },
+    {
+      "source_id": "437003",
+      "title": "プリティーシリーズ Crossing Live 2025 昼の部",
+      "event_date": "2025-11-29",
+      "venue": "パシフィコ横浜  国立大ホール"
+    },
+    {
+      "source_id": "437004",
+      "title": "プリティーシリーズ Crossing Live 2025 夜の部",
+      "event_date": "2025-11-29",
+      "venue": "パシフィコ横浜  国立大ホール"
+    },
+    {
+      "source_id": "438723",
+      "title": "Ave Mujica 6th LIVE「Ulterius Procedere」東京公演",
+      "event_date": "2025-12-14",
+      "venue": "東京国際フォーラム ホールA"
+    },
+    {
+      "source_id": "455683",
+      "title": "山形クリスマスマーケット2025",
+      "event_date": "2025-12-21",
+      "venue": "やまぎん県民ホール(山形県総合文化芸術館)"
+    },
+    {
+      "source_id": "454541",
+      "title": "MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」 LIVE FILM 声出し＆スタンディングOK！クリスマス轟音上映会 12月25日",
+      "event_date": "2025-12-25",
+      "venue": "スタァライト劇場"
+    },
+    {
+      "source_id": "428097",
+      "title": "佐々木李子ワンマンライブ「RE;VERSI」",
+      "event_date": "2025-12-27",
+      "venue": "KT Zepp Yokohama"
+    },
+    {
+      "source_id": "438379",
+      "title": "Ave Mujicaトークイベント「UNMASQUERADE」東京公演 1部",
+      "event_date": "2026-01-10",
+      "venue": "Kanadevia Hall(TOKYO DOME CITY HALL)"
+    },
+    {
+      "source_id": "438380",
+      "title": "Ave Mujicaトークイベント「UNMASQUERADE」東京公演 2部",
+      "event_date": "2026-01-10",
+      "venue": "Kanadevia Hall(TOKYO DOME CITY HALL)"
+    },
+    {
+      "source_id": "434030",
+      "title": "【出演者変更】カードファイト!! ヴァンガード 15th Anniversary ブシロード新春大発表会2026",
+      "event_date": "2026-01-12",
+      "venue": "Kanadevia Hall(TOKYO DOME CITY HALL)"
+    },
+    {
+      "source_id": "438724",
+      "title": "Ave Mujica 6th LIVE「Ulterius Procedere」大阪公演",
+      "event_date": "2026-01-15",
+      "venue": "グランキューブ大阪(大阪府立国際会議場)"
+    },
+    {
+      "source_id": "444329",
+      "title": "ひみつのアイプリ×キラッとプリ☆チャン プリ♡プリライブ 夜の部",
+      "event_date": "2026-01-24",
+      "venue": "文京シビックホール 大ホール"
+    },
+    {
+      "source_id": "444328",
+      "title": "ひみつのアイプリ×キラッとプリ☆チャン プリ♡プリライブ 昼の部",
+      "event_date": "2026-01-24",
+      "venue": "文京シビックホール 大ホール"
+    },
+    {
+      "source_id": "457543",
+      "title": "第1回「おりこうさんの集い」～お名前入れ＆2ショット会 vol.1～ 1部",
+      "event_date": "2026-02-07",
+      "venue": "!_東京都内某所"
+    },
+    {
+      "source_id": "457547",
+      "title": "第1回「おりこうさんの集い」～お名前入れ＆2ショット会 vol.1～ 2部",
+      "event_date": "2026-02-07",
+      "venue": "!_東京都内某所"
+    },
+    {
+      "source_id": "455182",
+      "title": "「BOATRACE TODA ANISON FES Vol.２」",
+      "event_date": "2026-02-11",
+      "venue": "ボートレース戸田"
+    },
+    {
+      "source_id": "438382",
+      "title": "Ave Mujicaトークイベント「UNMASQUERADE」大阪公演 2部",
+      "event_date": "2026-02-21",
+      "venue": "松下IMPホール"
+    },
+    {
+      "source_id": "438381",
+      "title": "Ave Mujicaトークイベント「UNMASQUERADE」大阪公演 1部",
+      "event_date": "2026-02-21",
+      "venue": "松下IMPホール"
+    },
+    {
+      "source_id": "420629",
+      "title": "BanG Dream! 10th Anniversary LIVE「In the name of BanG Dream!」",
+      "event_date": "2026-02-28",
+      "venue": "Kアリーナ横浜"
+    },
+    {
+      "source_id": "441100",
+      "title": "MyGO!!!!!×Ave Mujica ツーマンライブ「“moment / memory”」",
+      "event_date": "2026-03-01",
+      "venue": "Kアリーナ横浜"
+    },
+    {
+      "source_id": "438901",
+      "title": "ANIMAX MUSIX 2026 OSAKA supported by Lemino",
+      "event_date": "2026-03-07",
+      "venue": "Asueアリーナ大阪(大阪市中央体育館)"
+    },
+    {
+      "source_id": "443747",
+      "title": "MEGA VEGAS 2026 DAY1",
+      "event_date": "2026-03-20",
+      "venue": "ワールド記念ホール(神戸ポートアイランドホール)"
+    },
+    {
+      "source_id": "465929",
+      "title": "「AnimeJapan 2026」日本テレビ×VAPブース「BanG Dream! It's MyGO!!!!!/Ave Mujica」トークステージ DAY1",
+      "event_date": "2026-03-28",
+      "venue": "東京ビッグサイト(東京国際展示場)"
+    },
+    {
+      "source_id": "465930",
+      "title": "「AnimeJapan 2026」日本テレビ×VAPブース「BanG Dream! It's MyGO!!!!!/Ave Mujica」トークステージ DAY2",
+      "event_date": "2026-03-29",
+      "venue": "東京ビッグサイト(東京国際展示場)"
+    },
+    {
+      "source_id": "462447",
+      "title": "CENTRAL MUSIC & ENTERTAINMENT FESTIVAL 2026「CENTRAL LAB.」DAY1",
+      "event_date": "2026-04-04",
+      "venue": "KT Zepp Yokohama"
+    },
+    {
+      "source_id": "462357",
+      "title": "BanG Dream! Special LIVE in TAIPEI DAY1 MyGO!!!!!×Ave Mujica「&quot;moment / memory&quot;」",
+      "event_date": "2026-04-11",
+      "venue": "大佳河濱公園"
+    },
+    {
+      "source_id": "438717",
+      "title": "Ave Mujica LIVE TOUR 2026「Exitus」福岡公演",
+      "event_date": "2026-04-17",
+      "venue": "Zepp Fukuoka"
+    },
+    {
+      "source_id": "463466",
+      "title": "佐々木李子｜【4月19日】フルアルバム「RI PATHOS」リリースイベント＠タワーレコード渋谷店",
+      "event_date": "2026-04-19",
+      "venue": "タワーレコード渋谷店5Fイベントスペース"
+    },
+    {
+      "source_id": "438718",
+      "title": "Ave Mujica LIVE TOUR 2026「Exitus」大阪公演",
+      "event_date": "2026-04-26",
+      "venue": "Zepp Namba (OSAKA)"
+    },
+    {
+      "source_id": "438719",
+      "title": "Ave Mujica LIVE TOUR 2026「Exitus」愛知公演",
+      "event_date": "2026-05-01",
+      "venue": "Zepp Nagoya"
+    },
+    {
+      "source_id": "463468",
+      "title": "佐々木李子｜【5月3日】フルアルバム「RI PATHOS」リリースイベント@吉祥寺パルコ屋上",
+      "event_date": "2026-05-03",
+      "venue": "吉祥寺PARCO 屋上特設会場"
+    },
+    {
+      "source_id": "438720",
+      "title": "Ave Mujica LIVE TOUR 2026「Exitus」東京公演",
+      "event_date": "2026-05-04",
+      "venue": "Zepp Haneda (TOKYO)"
+    },
+    {
+      "source_id": "463208",
+      "title": "ANISAMA in TAIPEI 2026 -DOSHA！-",
+      "event_date": "2026-05-10",
+      "venue": "台北世界貿易中心南港展覽館"
+    },
+    {
+      "source_id": "474330",
+      "title": "佐々木李子｜【6月2日】フルアルバム「RI PATHOS」リリースイベント@タワーレコード新宿店",
+      "event_date": "2026-06-02",
+      "venue": "タワーレコード新宿店"
+    },
+    {
+      "source_id": "474334",
+      "title": "佐々木李子｜【6月3日】 フルアルバム「RI PATHOS」リリースイベント@HMV＆BOOKS SHIBUYA",
+      "event_date": "2026-06-03",
+      "venue": "HMV&amp;BOOKS SHIBUYA 6Fイベントスペース"
+    },
+    {
+      "source_id": "474333",
+      "title": "佐々木李子｜【6月5日】 フルアルバム「RI PATHOS」リリースイベント@タワーレコード渋谷B1F CUT UP STUDIO",
+      "event_date": "2026-06-05",
+      "venue": "タワーレコード渋谷店B1F CUTUP STUDIO"
+    },
+    {
+      "source_id": "474329",
+      "title": "佐々木李子｜【6月6日】 フルアルバム「RI PATHOS」リリースイベント@ステラタウン大宮",
+      "event_date": "2026-06-06",
+      "venue": "ステラタウン大宮 1F屋外メローペ広場"
+    },
+    {
+      "source_id": "474335",
+      "title": "佐々木李子｜【6月7日】 フルアルバム「RI PATHOS」リリースイベント@タワーレコード梅田NU茶屋町店",
+      "event_date": "2026-06-07",
+      "venue": "タワーレコード梅田NU茶屋町店"
+    },
+    {
+      "source_id": "474331",
+      "title": "佐々木李子｜【6月12日】 フルアルバム「RI PATHOS」リリースイベント@アニメイト池袋本店",
+      "event_date": "2026-06-12",
+      "venue": "アニメイト池袋本店 9F animate hall BLACK"
+    },
+    {
+      "source_id": "479357",
+      "title": "佐々木李子｜【6月14日】フルアルバム「RI PATHOS」リリースイベント@イオンモール幕張新都心",
+      "event_date": "2026-06-14",
+      "venue": "イオンモール幕張新都心 グランドモール1F グランドコート"
+    },
+    {
+      "source_id": "455759",
+      "title": "Ave Mujica LIVE TOUR 2026「Exitus」-FINAL- DAY1",
+      "event_date": "2026-06-19",
+      "venue": "SGC HALL ARIAKE(SGCホール有明)"
+    },
+    {
+      "source_id": "455760",
+      "title": "Ave Mujica LIVE TOUR 2026「Exitus」-FINAL- DAY2",
+      "event_date": "2026-06-20",
+      "venue": "SGC HALL ARIAKE(SGCホール有明)"
+    },
+    {
+      "source_id": "474328",
+      "title": "佐々木李子｜【6月28日】フルアルバム「RI PATHOS」リリースイベント@川崎ラ チッタデッラ 中央噴水広場",
+      "event_date": "2026-06-28",
+      "venue": "川崎ラ チッタデッラ(LA CITTADELLA) 中央噴水広場"
+    },
+    {
+      "source_id": "474332",
+      "title": "佐々木李子｜【7月4日】 フルアルバム「RI PATHOS」リリースイベント@仙台駅前 E BeanS",
+      "event_date": "2026-07-04",
+      "venue": "仙台駅前EBeanS(イービーンズ)10F 屋上イベントスペース/特設ステージ"
+    },
+    {
+      "source_id": "456367",
+      "title": "Animelo Summer Live 2026 -Messenger- DAY2",
+      "event_date": "2026-07-11",
+      "venue": "幕張メッセ 国際展示場ホール"
+    },
+    {
+      "source_id": "479431",
+      "title": "BEAT AX -SUMMER EDITION 2026- Girls Day",
+      "event_date": "2026-07-12",
+      "venue": "Kアリーナ横浜"
+    },
+    {
+      "source_id": "471458",
+      "title": "Shibuya LOVEZ OPENING SERIES「Lantis DAYZ」DAY.2",
+      "event_date": "2026-07-19",
+      "venue": "Shibuya LOVEZ(シブヤ ラブズ)"
+    },
+    {
+      "source_id": "463462",
+      "title": "佐々木李子ワンマンライブ「RI PATHOS LIVE in OSAKA/TOKYO」大阪公演",
+      "event_date": "2026-07-20",
+      "venue": "梅田バナナホール(BananaHall)"
+    },
+    {
+      "source_id": "462731",
+      "title": "プリキュアシンガーズ Premium LIVE HOUSE Circuit！2026 大阪公演",
+      "event_date": "2026-07-25",
+      "venue": "心斎橋BIGCAT"
+    },
+    {
+      "source_id": "481971",
+      "title": "Carro presents NACK KEYAKI ON-DO ～ON the music, DO the dance～ 8.1",
+      "event_date": "2026-08-01",
+      "venue": "さいたま新都心 けやきひろば"
+    },
+    {
+      "source_id": "474549",
+      "title": "Ave Mujica LIVE TOUR 2026「Exitus」台北公演 Day.1",
+      "event_date": "2026-08-08",
+      "venue": "國立體育大學體育館(林口體育館)"
+    },
+    {
+      "source_id": "474552",
+      "title": "Ave Mujica LIVE TOUR 2026「Exitus」台北公演 Day.2",
+      "event_date": "2026-08-09",
+      "venue": "國立體育大學體育館(林口體育館)"
+    },
+    {
+      "source_id": "467170",
+      "title": "SUMMER SONIC 2026 OSAKA 8/14",
+      "event_date": "2026-08-14",
+      "venue": "万博記念公園 特設会場"
+    },
+    {
+      "source_id": "466980",
+      "title": "SUMMER SONIC 2026 TOKYO 8/16",
+      "event_date": "2026-08-16",
+      "venue": "ZOZOマリンスタジアム(千葉マリンスタジアム)"
+    },
+    {
+      "source_id": "463463",
+      "title": "佐々木李子ワンマンライブ「RI PATHOS LIVE in OSAKA/TOKYO」東京公演",
+      "event_date": "2026-08-20",
+      "venue": "Zepp Shinjuku (TOKYO)"
+    },
+    {
+      "source_id": "481531",
+      "title": "TVアニメ「かげきしょうじょ!!」５周年記念朗読劇 -星の旅人- 昼公演",
+      "event_date": "2026-08-23",
+      "venue": "光が丘IMAホール"
+    },
+    {
+      "source_id": "481532",
+      "title": "TVアニメ「かげきしょうじょ!!」５周年記念朗読劇 -星の旅人- 夜公演",
+      "event_date": "2026-08-23",
+      "venue": "光が丘IMAホール"
+    },
+    {
+      "source_id": "488083",
+      "title": "駿府城夏まつり2026 9月12日 ヨエフェス この日だけのSPライブ",
+      "event_date": "2026-09-12",
+      "venue": "駿府城公園"
+    },
+    {
+      "source_id": "453805",
+      "title": "NAGANO ANIERA FESTA 2026 DAY2",
+      "event_date": "2026-09-20",
+      "venue": "佐久市駒場公園"
+    },
+    {
+      "source_id": "492136",
+      "title": "佐々木李子｜【10月3日】シングル「Still Water」リリースイベント@吉祥寺パルコ屋上",
+      "event_date": "2026-10-03",
+      "venue": "吉祥寺PARCO 屋上特設会場"
+    },
+    {
+      "source_id": "490698",
+      "title": "ブシロードクリエイティブ -High!! 10sion School-",
+      "event_date": "2026-10-10",
+      "venue": "ベルサール秋葉原"
+    },
+    {
+      "source_id": "492720",
+      "title": "【出演者変更】映画「BanG Dream! Ave Mujica prima aurora」舞台挨拶 東京 第一部",
+      "event_date": "2026-10-17",
+      "venue": "新宿バルト9"
+    },
+    {
+      "source_id": "492721",
+      "title": "【出演者変更】映画「BanG Dream! Ave Mujica prima aurora」舞台挨拶 東京 第二部",
+      "event_date": "2026-10-17",
+      "venue": "新宿バルト9"
+    },
+    {
+      "source_id": "482554",
+      "title": "Ave Mujica 7th LIVE「Virtus」DAY1",
+      "event_date": "2026-10-24",
+      "venue": "京王アリーナTOKYO(武蔵野の森総合スポーツプラザ)メインアリーナ"
+    },
+    {
+      "source_id": "482556",
+      "title": "Ave Mujica 7th LIVE「Virtus」DAY2",
+      "event_date": "2026-10-25",
+      "venue": "京王アリーナTOKYO(武蔵野の森総合スポーツプラザ)メインアリーナ"
+    },
+    {
+      "source_id": "495967",
+      "title": "映画「BanG Dream! Ave Mujica prima aurora」舞台挨拶 大阪 1回目",
+      "event_date": "2026-11-03",
+      "venue": "T・ジョイ梅田(旧 梅田ブルク7)"
+    },
+    {
+      "source_id": "495968",
+      "title": "映画「BanG Dream! Ave Mujica prima aurora」舞台挨拶 大阪 2回目",
+      "event_date": "2026-11-03",
+      "venue": "T・ジョイ梅田(旧 梅田ブルク7)"
+    },
+    {
+      "source_id": "494479",
+      "title": "早稲田大学 早稲田祭2026 学生注目！のんりこオープンキャンパス in 早稲田祭2026",
+      "event_date": "2026-11-07",
+      "venue": "早稲田大学 早稲田キャンパス15号館"
+    },
+    {
+      "source_id": "494967",
+      "title": "「アニメ＆まんが 聖地EXPOスペシャルステージ in AGF2026」スペシャルアニソンライブ Presented by BS11 ANIME+ 11月8日 2回目",
+      "event_date": "2026-11-08",
+      "venue": "中池袋公園"
+    },
+    {
+      "source_id": "495056",
+      "title": "佐々木李子｜【11月10日】シングル「Still Water」リリースイベント@タワーレコード渋谷店9F屋上",
+      "event_date": "2026-11-10",
+      "venue": "タワーレコード渋谷店9F屋上 SKY GARDEN"
+    },
+    {
+      "source_id": "495057",
+      "title": "佐々木李子｜【11月11日】シングル「Still Water」リリースイベント@namco TOKYO",
+      "event_date": "2026-11-11",
+      "venue": "namco TOKYO"
+    },
+    {
+      "source_id": "495058",
+      "title": "佐々木李子｜【11月13日】シングル「Still Water」リリースイベント@HMV＆BOOKS SHIBUYA",
+      "event_date": "2026-11-13",
+      "venue": "HMV&amp;BOOKS SHIBUYA 5Fイベントスペース"
+    },
+    {
+      "source_id": "495059",
+      "title": "佐々木李子｜【11月14日】シングル「Still Water」リリースイベント@アニメイト池袋本店",
+      "event_date": "2026-11-14",
+      "venue": "アニメイト池袋本店 9F animate hall BLACK"
+    },
+    {
+      "source_id": "495060",
+      "title": "佐々木李子｜【11月15日】シングル「Still Water」リリースイベント@タワーレコードアリオ亀有",
+      "event_date": "2026-11-15",
+      "venue": "タワーレコードアリオ亀有店"
+    },
+    {
+      "source_id": "489617",
+      "title": "Sasaki Rico Hong Kong Fanmeeting 2026～香港•李好～ 2部",
+      "event_date": "2026-11-21",
+      "venue": "TIDES"
+    },
+    {
+      "source_id": "489616",
+      "title": "Sasaki Rico Hong Kong Fanmeeting 2026～香港•李好～ 1部",
+      "event_date": "2026-11-21",
+      "venue": "TIDES"
+    },
+    {
+      "source_id": "492143",
+      "title": "07th Expansion公式ファンミーティング  Birthday of the golden Witch【第二部】",
+      "event_date": "2026-11-29",
+      "venue": "東京キネマ倶楽部"
+    },
+    {
+      "source_id": "485637",
+      "title": "EVANESCENCE 2026 JAPAN 東京公演 12/1",
+      "event_date": "2026-12-01",
+      "venue": "SGC HALL ARIAKE(SGCホール有明)"
+    },
+    {
+      "source_id": "485638",
+      "title": "EVANESCENCE 2026 JAPAN 東京公演 12/2",
+      "event_date": "2026-12-02",
+      "venue": "SGC HALL ARIAKE(SGCホール有明)"
+    },
+    {
+      "source_id": "485639",
+      "title": "EVANESCENCE 2026 JAPAN 大阪公演",
+      "event_date": "2026-12-04",
+      "venue": "Zepp Osaka Bayside"
+    },
+    {
+      "source_id": "496712",
+      "title": "佐々木李子｜【12月6日】シングル「Still Water」リリースイベント@川崎ラ チッタデッラ 中央噴水広場",
+      "event_date": "2026-12-06",
+      "venue": "川崎ラ チッタデッラ(LA CITTADELLA) 中央噴水広場"
+    },
+    {
+      "source_id": "501811",
+      "title": "長野クリスマスマーケット2026 ツリー点灯式",
+      "event_date": "2026-12-12",
+      "venue": "長野駅東口公園"
+    },
+    {
+      "source_id": "501812",
+      "title": "山形クリスマスマーケット2026 ツリー点灯式",
+      "event_date": "2026-12-13",
+      "venue": "やまぎん県民ホール(山形県総合文化芸術館)"
+    },
+    {
+      "source_id": "496774",
+      "title": "佐々木李子｜シングル「Still Water」発売記念オンライン抽選会 ☆B賞 私物サイン会",
+      "event_date": "2026-12-20",
+      "venue": "!_東京都内某所"
+    },
+    {
+      "source_id": "496773",
+      "title": "佐々木李子｜シングル「Still Water」発売記念オンライン抽選会 ☆A賞 りこちと行く！水族館いべんと！",
+      "event_date": "2026-12-20",
+      "venue": "!_東京都内某所"
+    },
+    {
+      "source_id": "497854",
+      "title": "Christmas Afterglow ― 星降る夜のオーケストラ ― Nagisa Aoyama & Rico Sasaki［夜公演］",
+      "event_date": "2026-12-26",
+      "venue": "滝野川会館 大ホール"
+    },
+    {
+      "source_id": "497853",
+      "title": "Christmas Afterglow ― 星降る夜のオーケストラ ― Nagisa Aoyama & Rico Sasaki［昼公演］",
+      "event_date": "2026-12-26",
+      "venue": "滝野川会館 大ホール"
+    },
+    {
+      "source_id": "486245",
+      "title": "ブシロード新春大発表会2027",
+      "event_date": "2027-01-08",
+      "venue": "Kanadevia Hall(TOKYO DOME CITY HALL)"
+    },
+    {
+      "source_id": "497708",
+      "title": "KIMCHIKURA × ANISAMA SEOUL 2027 DAY1",
+      "event_date": "2027-01-23",
+      "venue": "BLUE SQUARE Woori WON Banking Hall"
+    },
+    {
+      "source_id": "500691",
+      "title": "2027第15屆台北國際動漫節【ATC Special Stage】声優 佐々木李子 ファンミーティン",
+      "event_date": "2027-01-28",
+      "venue": "TWTC Hall 1 台北世界貿易中心展覽一館(世貿一館)/台北世界貿易センター展示ホール1号館"
+    },
+    {
+      "source_id": "500230",
+      "title": "Ave Mujica 4th single リリース記念ライブ「Anima Incorrupta」",
+      "event_date": "2027-02-27",
+      "venue": "duo MUSIC EXCHANGE"
+    },
+    {
+      "source_id": "485114",
+      "title": "ANISAMA FUKUOKA 2027 Day2",
+      "event_date": "2027-03-14",
+      "venue": "みずほPayPayドーム福岡(福岡ドーム)"
+    },
+    {
+      "source_id": "485932",
+      "title": "【会場変更】OFF White 1st One-Man Live",
+      "event_date": "2027-03-20",
+      "venue": "1000CLUB(新店舗)"
+    },
+    {
+      "source_id": "497876",
+      "title": "Ave Mujica 8th LIVE「Discrimen Fati」DAY1",
+      "event_date": "2027-05-29",
+      "venue": "Kアリーナ横浜"
+    },
+    {
+      "source_id": "497877",
+      "title": "Ave Mujica 8th LIVE「Discrimen Fati」DAY2",
+      "event_date": "2027-05-30",
+      "venue": "Kアリーナ横浜"
+    },
+    {
+      "source_id": "486242",
+      "title": "ブシロード20周年記念ライブ DAY1",
+      "event_date": "2027-06-12",
+      "venue": "横浜アリーナ"
+    },
+    {
+      "source_id": "486243",
+      "title": "ブシロード20周年記念ライブ DAY2",
+      "event_date": "2027-06-13",
+      "venue": "横浜アリーナ"
+    }
+  ]
+}
