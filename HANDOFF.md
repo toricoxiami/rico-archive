@@ -1,6 +1,15 @@
-# RICO ARCHIVE · V1.2 内测交接 · 2026-12-30
+# V1.2 发布候选 · 2026-12-30 · beta
 
-当前在 beta，应用提交 ce857e5，构建 5a988404，沿用 1.1.0-beta.1 包版本。正式站 main 保持 7f03206，线上 meta 仍为 10587eb5。以下提交均已核对 GitHub Vercel 成功。预览未登录返回 302，未做登录后线上或真机测试。使用 [月历](https://rico-archive-git-beta-xiami4.vercel.app/appearances?view=month) 和 [年度统计](https://rico-archive-git-beta-xiami4.vercel.app/appearances?view=year) 复查。只做文档更新不会改变构建号。
+应用提交 8b2abb6，构建 12031d5b。候选应用部署 AbQus2DaAGizVz4UdFHccdwwb1hr 已成功。本节之后只更新文档不改变构建号。发布判断另行进行，未改 main。上一轮场馆筛选 c7c0d75 构建 a96d9ab5，Vercel 成功。
+
+- 已登录的固定 beta 预览核对 meta（235 首、592 场）、三越劇場 8 场、从详情跳转后切换月历及刷新、2026 有歌单 61 场、12 月 8 场。四组窗口和语言主题配对（320 日酒红、360 韩黑金、390 英蓝、430 中黑白）无横向溢出，恢复原设置。匿名预览受保护，登录态 robots 禁止所有爬虫，维护入口仅预览可见。
+- 本地 Chrome 16 组含模拟触控、键盘、个人记录隔离、月末、空结果和跨年。npm test、四语、beta、calendar、build、HTTP、query-http、shared-limit 通过。Redis 仅内存模拟，未实测线上共享存储及外部账号，不保证真机或读屏行为。未提交个人数据。
+- Vercel 控制台核对当前生产 AaksoJ7yZzZojPryCnc61TLP9sXj，main 7f03206，构建 10587eb5。发布新版本后如需恢复，应优先核对并恢复这份 V1.1。其上一份生产 FwgWAgPbu7wQAP5uLGm11ZQZX1KZ（137cae0）为 V1.0，显示 Ready，但 API 与索引范围不同。未执行回退或验证回退权限。现网静态详情、meta、robots、站点地图及分享图命中缓存，个人统计和缺参 API 禁止缓存，维护页 404。
+- 另一台电脑在干净 beta 使用 git fetch origin、git pull --ff-only origin beta、git log -1 --oneline、npm.cmd ci --include=dev。验收步骤见下文。个人到场只用网站备份迁移。场馆选项按确切名称，不推断别名或合并分厅。保留全部原始记录。
+
+## 第一阶段 · V1.2 内测交接 · 2026-12-30
+
+第一阶段 beta 应用提交 ce857e5，构建 5a988404，沿用 1.1.0-beta.1 包版本。正式站 main 保持 7f03206，线上 meta 仍为 10587eb5。以下提交均已核对 GitHub Vercel 成功。预览未登录返回 302，第一阶段未做登录后线上或真机测试。使用 [月历](https://rico-archive-git-beta-xiami4.vercel.app/appearances?view=month) 和 [年度统计](https://rico-archive-git-beta-xiami4.vercel.app/appearances?view=year) 复查。只做文档更新不会改变构建号。
 
 | 应用提交 | 构建号 | 变更 |
 | --- | --- | --- |
