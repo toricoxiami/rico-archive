@@ -411,3 +411,11 @@ body{isolation:isolate}
  .calTotals{grid-template-columns:repeat(2,minmax(0,1fr));font-size:13px}
  .controls.liveFilters select{flex-basis:100%}
 }
+
+.calMonths button:hover,.calGrid button:hover,.calScope button:hover{filter:none}
+.calMonth button:focus-visible,.calMonths button:focus-visible,.calScope button:focus-visible,.calTabs button:focus-visible{outline:2px solid var(--wine);outline-offset:1px}
+.calNav h2{scroll-margin-top:96px}
+.calLegend i[data-density="0"]{opacity:.5}
+
+.calKeys{font-size:13px;display:none}
+.calMonth:has(.calGrid button:focus-visible) .calKeys{display:block}

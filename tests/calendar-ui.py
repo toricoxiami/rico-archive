@@ -24,6 +24,12 @@ localStorage.setItem('rico.theme','{theme}')""")
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,lang,theme)
                 day=page.locator('.calGrid button[aria-label^="2024-04-28"]')
                 day.click()
+                day.press('Home')
+                assert '2024-04-07' in page.locator('.calMonth h3').inner_text()
+                page.keyboard.press('ArrowRight')
+                assert '2024-04-20' in page.locator('.calMonth h3').inner_text()
+                page.keyboard.press('End')
+                assert day.get_attribute('tabindex')=='0'
                 assert '★' in day.inner_text()
                 assert page.locator('.calDetail').count()==3
                 assert page.locator('.calDetail a[href="/appearances/374626"]').count()==1
@@ -50,6 +56,7 @@ localStorage.setItem('rico.theme','{theme}')""")
                 fits()
                 page.locator('.calYear').filter(has_text='2026').first.locator('button').last.click()
                 assert 'month=2026-12' in page.url
+                assert page.locator('.calNav h2:focus').count()==1
                 page.locator('.calNav button').last.click()
                 assert 'month=2027-01' in page.url
                 page.locator('input[type=search]').first.fill('PROVE')

@@ -1,5 +1,5 @@
 'use client'
-import {useState,useEffect,useMemo} from 'react'
+import {useState,useEffect,useMemo,useRef} from 'react'
 import {useLang} from './lang'
 import {readRecords} from '../lib/backup.mjs'
 import {calendarIndex,monthDays,shiftMonth,validMonth} from '../lib/calendar.mjs'
@@ -9,6 +9,15 @@ import {status} from '../lib/coverage.mjs'
 
 export default function Calendar({events,year,criteria,view,month,change,Row}){
  const {lang,t}=useLang()
+ const heading=useRef(null)
+ const fromYear=useRef(false)
+ useEffect(()=>{
+  if(view==='month'&&fromYear.current){
+   heading.current?.focus({preventScroll:true})
+   heading.current?.scrollIntoView({block:'start'})
+   fromYear.current=false
+  }
+ },[view])
  const [cut,setCut]=useState('')
  const [visits,setVisits]=useState(new Set())
  const [chosen,select]=useState('')
@@ -37,6 +46,7 @@ export default function Calendar({events,year,criteria,view,month,change,Row}){
  const sets=t('有歌单','セットリストあり','With setlists'),planned=t('未来日程','今後の予定','Upcoming')
  const mine=t('我去过','参加済み','Attended')
  const go=m=>{
+  fromYear.current=view==='year'
   select('')
   if(personal)setPrivateMonth(m)
   change('month',personal?month:m)
@@ -79,11 +89,25 @@ export default function Calendar({events,year,criteria,view,month,change,Row}){
   </button>
  })}</div></section>)}</>
  const {dates,offset}=monthDays(key)
- const day=chosen.startsWith(key)&&days.has(chosen)?chosen:dates.find(d=>days.has(d))
+ const available=dates.filter(d=>days.has(d))
+ const day=available.includes(chosen)?chosen:available[0]
+ function moveDate(e){
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
+  const buttons=Array.from(e.currentTarget.querySelectorAll('button'))
+  const i=buttons.indexOf(e.target)
+  if(i<0)return
+  const next=({Home:0,End:buttons.length-1,ArrowLeft:i-1,ArrowRight:i+1})[e.key]
+  if(typeof next!=='number')return
+  e.preventDefault()
+  if(buttons[next]){
+   buttons[next].focus()
+   select(available[next])
+  }
+ }
  return <>{tabs}<section className="calMonth">
  <div className="calNav">
  <button disabled={!allowed(shiftMonth(key,-1))} aria-label={t('上月','前月','Previous month')} onClick={()=>go(shiftMonth(key,-1))}>‹</button>
- <h2 aria-live="polite">{monthName(key)}</h2>
+ <h2 ref={heading} tabIndex={-1} aria-live="polite">{monthName(key)}</h2>
  <button disabled={!allowed(shiftMonth(key,1))} aria-label={t('下月','翌月','Next month')} onClick={()=>go(shiftMonth(key,1))}>›</button>
  </div>
  <div className="calJump"><select aria-label={t('跳转到月份','月を選択','Jump to month')} value={key} onChange={e=>go(e.target.value)}>
@@ -91,13 +115,14 @@ export default function Calendar({events,year,criteria,view,month,change,Row}){
  {choices.map(m=><option value={m} key={m}>{monthName(m)} · {months.get(m).shows}</option>)}
  </select><button disabled={!allowed(current)} onClick={()=>go(current)}>{t('本月','今月','This month')}</button></div>
  {totals(months.get(key))}
- <div className="calGrid">
+ <p className="calKeys" id="calendar-keys">{t('用左右方向键切换有出演的日期，Home 和 End 跳至首末日。','左右キーで開催日を移動、Home・End で最初・最後の開催日へ。','Use left and right arrows for event dates, Home and End for the first and last.')}</p>
+ <div className="calGrid" aria-describedby="calendar-keys" role="group" aria-label={monthName(key)} onKeyDown={moveDate}>
  {dates.slice(0,7).map((_,i)=><b key={i}>{dateLabel('2024-01-'+String(7+i).padStart(2,'0'),{weekday:'short'})}</b>)}
  {dates.map((date,i)=>{
   const rows=days.get(date)||[],attended=rows.some(r=>r.attended)
   const style=i?undefined:{gridColumnStart:offset+1}
-  return rows.length?<button key={date} style={style} aria-current={date===cut?'date':undefined} aria-pressed={day===date}
-   aria-label={date+' · '+shows+' '+rows.length+(attended?' · '+mine:'')} onClick={()=>select(date)}>
+  return rows.length?<button key={date} style={style} tabIndex={date===day?0:-1} aria-current={date===cut?'date':undefined} aria-pressed={day===date}
+   aria-label={date+' · '+shows+' '+rows.length+' · '+sets+' '+rows.filter(r=>r.event.tracks?.length).length+(attended?' · '+mine:'')} onClick={()=>select(date)}>
    <span>{i+1}</span><strong>{attended?'★ ':''}×{rows.length}</strong>
   </button>:<span key={date} style={style}>{i+1}</span>
  })}

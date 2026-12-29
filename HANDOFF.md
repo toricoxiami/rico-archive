@@ -71,3 +71,9 @@ node tests/query-http.mjs
 年份筛选独立于歌单和专场，可与搜索叠加。旧年份链接仍可用。重置清除本机筛选，月历以 × 标识场次数。已核实 2026 年有歌单 61 场，限定年份不跨年。a5c967f 已确认 Vercel 成功。
 通过 npm test、node tests/calendar.mjs、node tests/lang.mjs、node tests/beta.mjs、npm run build、node tests/http.mjs、python tests/calendar-ui.py。未验真机和登录态预览。回退基线 a5c967f，需要回退时用 git revert，不重置共享分支。
 下一台电脑在干净 beta 执行 git fetch origin、git pull --ff-only origin beta、git log -1 --oneline、npm.cmd ci --include=dev，再运行上述测试。当前提交以本节所在提交为准，部署见 GitHub 该提交的 Vercel 状态。main 保持 7f03206。
+
+## 2026-12-30 · beta · 月历键盘浏览 · 5a988404
+
+左右方向键跳至相邻出演日，Home / End 跳至当月首末出演日。年度卡片切换后聚焦月标题，悬停保留热力色差。16 组浏览器验证通过，未在真实读屏软件中验证。5712812 已确认 Vercel 成功。
+通过 npm test、node tests/calendar.mjs、node tests/lang.mjs、node tests/beta.mjs、npm run build、node tests/http.mjs、python tests/calendar-ui.py。未验真机和登录态预览。回退基线 5712812，需要回退时用 git revert，不重置共享分支。
+下一台电脑在干净 beta 执行 git fetch origin、git pull --ff-only origin beta、git log -1 --oneline、npm.cmd ci --include=dev，再运行上述测试。当前提交以本节所在提交为准，部署见 GitHub 该提交的 Vercel 状态。main 保持 7f03206。
