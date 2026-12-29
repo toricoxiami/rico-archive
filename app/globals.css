@@ -384,3 +384,20 @@ body{isolation:isolate}
  .calGrid strong,.calGrid>b{font-size:11px}
  .calJump button,.calTabs button{padding:8px 4px;font-size:14px}
 }
+
+.calScope,.calLegend,.calLegend span{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.calScope{margin:10px 0 16px}
+.calScope button{font-size:14px;padding:8px 12px;min-height:44px}
+.calScope button[aria-pressed=true]{color:var(--paper);background:var(--wine)}
+.calLegend{font-size:14px}
+.calLegend span{gap:4px}
+.calLegend i{display:inline-block;width:13px;height:13px}
+.calHeat{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(6,1fr);gap:2px;margin:6px auto 0;width:92%;max-width:118px;aspect-ratio:7/6}
+.calHeat i,.calLegend i{border-radius:2px;background:var(--line);font:normal 8px/1 sans-serif;display:grid;place-items:center;min-width:0}
+.calHeat i[data-density="0"]{opacity:.5}
+.calMonths button{background:var(--panel,var(--paper))}
+[data-density="1"]:is(i){background:color-mix(in srgb,var(--wine) 34%,var(--paper));color:var(--ink,#241820)}
+[data-density="2"]:is(i){background:color-mix(in srgb,var(--wine) 68%,var(--paper));color:white}
+[data-density="3"]:is(i){background:var(--wine);color:white}
+.calMonths button:hover,.calGrid button:hover{border-color:var(--wine)}
+@media(max-width:380px){.calHeat{gap:1px}.calHeat i{font-size:6px}}

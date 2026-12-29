@@ -32,7 +32,20 @@ localStorage.setItem('rico.theme','{theme}')""")
                 assert page.locator('html').get_attribute('lang').startswith(lang)
                 fits()
                 tabs=page.locator('.calTabs button')
+                scope=page.locator('.calScope button')
+                before=page.url
+                scope.click()
+                assert page.locator('.calDetail').count()==1
+                assert page.url==before
                 tabs.nth(2).click()
+                assert page.locator('.calYear').count()==1
+                assert page.locator('.calHeat i').count()==366
+                assert page.locator('.calHeat i[data-density="1"]').count()==1
+                page.locator('.calMonths button').nth(3).click()
+                assert '374626' not in page.url and page.locator('.calDetail').count()==1
+                scope.click()
+                tabs.nth(2).click()
+                assert page.locator('.calHeat i[data-density="3"]').count()>0
                 assert page.locator('.calYear').count()>5
                 fits()
                 page.locator('.calYear').filter(has_text='2026').first.locator('button').last.click()

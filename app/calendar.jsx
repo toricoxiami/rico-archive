@@ -12,6 +12,8 @@ export default function Calendar({events,view,month,change,Row}){
  const [cut,setCut]=useState('')
  const [visits,setVisits]=useState(new Set())
  const [chosen,select]=useState('')
+ const [personal,setPersonal]=useState(false)
+ const [privateMonth,setPrivateMonth]=useState('')
  useEffect(()=>{
   function refresh(){
    setCut(today())
@@ -22,36 +24,56 @@ export default function Calendar({events,view,month,change,Row}){
   names.forEach(n=>window.addEventListener(n,refresh))
   return ()=>names.forEach(n=>window.removeEventListener(n,refresh))
  },[])
- const {days,months,years}=useMemo(()=>calendarIndex(events,cut,visits),[events,cut,visits])
+ const visible=useMemo(()=>personal?events.filter(e=>e.event_date<=cut&&visits.has(String(e.source_id))):events,[personal,events,cut,visits])
+ const {days,months,years}=useMemo(()=>calendarIndex(visible,cut,visits),[visible,cut,visits])
  const choices=[...months.keys()].sort().reverse()
  const current=cut.slice(0,7)
- const key=month||choices.find(m=>m<=current)||choices.at(-1)||current
+ const key=(personal?privateMonth:month)||choices.find(m=>m<=current)||choices.at(-1)||current
  const dateLabel=(date,options)=>new Intl.DateTimeFormat(lang,{...options,timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'))
  const monthName=m=>dateLabel(m+'-01',{year:'numeric',month:'long'})
  const labels=setLabels(t)
  const shows=t('场次','公演数','Events'),dayCount=t('活动日','開催日数','Days')
  const sets=t('有歌单','セットリストあり','With setlists'),planned=t('未来日程','今後の予定','Upcoming')
  const mine=t('我去过','参加済み','Attended')
- const go=m=>{select('');change('month',m)}
+ const go=m=>{
+  select('')
+  if(personal)setPrivateMonth(m)
+  change('month',personal?month:m)
+ }
  const totals=row=><div className="calTotals">
   {[[shows,row?.shows],[dayCount,row?.days],[sets,row?.covered],[labels.partial,row?.partial],[planned,row?.future],[mine,row?.visits]].map(([name,n])=>
    <span key={name}>{name} <b>{n||0}</b></span>)}
  </div>
- const tabs=<div className="switches calTabs">
+ const tabs=<><div className="switches calTabs">
  {[[ 'list',t('列表','一覧','List')],['month',t('月历','月間','Month')],['year',t('年度统计','年別集計','Years')]].map(([id,title])=>
  <button key={id} aria-pressed={view===id} onClick={()=>change(id,month)}>{title}</button>)}
  </div>
+ {cut&&<div className="calScope">
+ <button aria-pressed={personal} onClick={()=>{setPersonal(!personal);setPrivateMonth('');select('')}}>
+ ★ {t('只看我去过的','参加した公演のみ','Only attended')}</button>
+ {personal&&<span role="status">{mine} · {visible.length}</span>}
+ </div>}</>
  if(!events.length)return tabs
- if(view==='list')return <>{tabs}{events.map(item=><Row item={item} key={item.source_id}/>)}</>
+ if(!visible.length)return <>{tabs}<p>{t('当前筛选下，本机没有到场记录。','この条件に一致する参加記録はこの端末にありません。','No attendance records on this device match the filters.')}</p></>
+ if(view==='list')return <>{tabs}{visible.map(item=><Row item={item} key={item.source_id}/>)}</>
  if(!cut)return tabs
  const note=<p className="calNote">{t('按档案日期统计，含已公布日程。部分歌单计入有歌单场次。★ 仅标记本机到场记录。','掲載日程には今後の予定も含みます。セトリありは一部収録を含みます。★ はこの端末の参加記録です。','Includes announced dates. Partial setlists count as documented. ★ marks attendance on this device.')}</p>
  if(view==='year')return <>{tabs}{note}
+ <div className="calLegend">{t('每天场次','一日の公演数','Events per day')}
+ {[0,1,2,3].map(i=><span key={i}><i data-density={i}/>{i===3?'3+':i}</span>)}</div>
  {[...years.keys()].sort().reverse().map(y=><section className="calYear" key={y}>
  <h2>{y}</h2>{totals(years.get(y))}
  <div className="calMonths">{Array.from({length:12},(_,i)=>{
   const m=y+'-'+String(i+1).padStart(2,'0'),row=months.get(m)
-  return <button key={m} onClick={()=>go(m)} aria-label={monthName(m)+' · '+shows+' '+(row?.shows||0)}>
+  const {offset,dates}=monthDays(m)
+  return <button key={m} onClick={()=>go(m)} aria-label={monthName(m)+' · '+shows+' '+(row?.shows||0)+' · '+mine+' '+(row?.visits||0)}>
    {dateLabel(m+'-01',{month:'short'})} <b>{row?.shows||0}</b>{row?.visits?' ★':''}
+   <span className="calHeat" aria-hidden="true">{dates.map((d,n)=>{
+    const sessions=days.get(d)
+    const total=sessions?.length||0
+    return <i key={d} data-density={Math.min(3,total)} title={d+' · '+total}
+      style={n===0?{gridColumnStart:offset+1}:undefined}>{sessions?.some(r=>r.attended)?'★':''}</i>
+   })}</span>
   </button>
  })}</div></section>)}</>
  const {dates,offset}=monthDays(key)
