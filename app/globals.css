@@ -401,3 +401,13 @@ body{isolation:isolate}
 [data-density="3"]:is(i){background:var(--wine);color:white}
 .calMonths button:hover,.calGrid button:hover{border-color:var(--wine)}
 @media(max-width:380px){.calHeat{gap:1px}.calHeat i{font-size:6px}}
+
+.controls.liveFilters select{flex:1 1 160px}
+.calNav button:disabled,.calJump button:disabled{opacity:.45;cursor:default}
+.calJump button{min-height:44px;min-width:44px}
+.calTotals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.calTotals span{display:flex;align-items:center;justify-content:space-between;gap:4px;border-bottom:1px solid var(--line);padding:4px 0;overflow-wrap:anywhere}
+@media(max-width:640px){
+ .calTotals{grid-template-columns:repeat(2,minmax(0,1fr));font-size:13px}
+ .controls.liveFilters select{flex-basis:100%}
+}

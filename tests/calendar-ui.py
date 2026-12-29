@@ -60,6 +60,22 @@ localStorage.setItem('rico.theme','{theme}')""")
                 page.locator('input[type=search]').first.fill('no_such_event_123')
                 assert page.locator('.calMonth').count()==0
                 assert page.evaluate('localStorage.getItem("rico.attendance")')=='["374626"]'
+                page.locator('.liveFilters button').click()
+                filters=page.locator('.liveFilters select')
+                filters.first.select_option('sets')
+                filters.last.select_option('2026')
+                assert 'year=2026' in page.url and 'filter=sets' in page.url
+                tabs.last.click()
+                assert page.locator('.calYear').count()==1
+                assert page.locator('.calYear .calTotals b').first.inner_text()=='61'
+                page.locator('.calMonths button').last.click()
+                assert page.locator('.calNav button').last.is_disabled()
+                scope.click()
+                assert page.locator('.calMonth').count()==0
+                page.locator('.liveFilters button').click()
+                assert scope.get_attribute('aria-pressed')=='false'
+                assert 'year=' not in page.url
+                fits()
                 assert not errors,errors
                 print(lang,theme,width,'OK',flush=True)
                 page.close()

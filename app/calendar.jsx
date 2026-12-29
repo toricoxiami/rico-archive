@@ -7,13 +7,14 @@ import {today} from '../lib/sets.mjs'
 import {setLabels} from './gaps'
 import {status} from '../lib/coverage.mjs'
 
-export default function Calendar({events,view,month,change,Row}){
+export default function Calendar({events,year,criteria,view,month,change,Row}){
  const {lang,t}=useLang()
  const [cut,setCut]=useState('')
  const [visits,setVisits]=useState(new Set())
  const [chosen,select]=useState('')
  const [personal,setPersonal]=useState(false)
  const [privateMonth,setPrivateMonth]=useState('')
+ useEffect(()=>{setPrivateMonth('');select('')},[criteria])
  useEffect(()=>{
   function refresh(){
    setCut(today())
@@ -40,6 +41,7 @@ export default function Calendar({events,view,month,change,Row}){
   if(personal)setPrivateMonth(m)
   change('month',personal?month:m)
  }
+ const allowed=m=>validMonth(m)&&m.startsWith(year)
  const totals=row=><div className="calTotals">
   {[[shows,row?.shows],[dayCount,row?.days],[sets,row?.covered],[labels.partial,row?.partial],[planned,row?.future],[mine,row?.visits]].map(([name,n])=>
    <span key={name}>{name} <b>{n||0}</b></span>)}
@@ -80,14 +82,14 @@ export default function Calendar({events,view,month,change,Row}){
  const day=chosen.startsWith(key)&&days.has(chosen)?chosen:dates.find(d=>days.has(d))
  return <>{tabs}<section className="calMonth">
  <div className="calNav">
- <button disabled={!validMonth(shiftMonth(key,-1))} aria-label={t('上月','前月','Previous month')} onClick={()=>go(shiftMonth(key,-1))}>‹</button>
+ <button disabled={!allowed(shiftMonth(key,-1))} aria-label={t('上月','前月','Previous month')} onClick={()=>go(shiftMonth(key,-1))}>‹</button>
  <h2 aria-live="polite">{monthName(key)}</h2>
- <button disabled={!validMonth(shiftMonth(key,1))} aria-label={t('下月','翌月','Next month')} onClick={()=>go(shiftMonth(key,1))}>›</button>
+ <button disabled={!allowed(shiftMonth(key,1))} aria-label={t('下月','翌月','Next month')} onClick={()=>go(shiftMonth(key,1))}>›</button>
  </div>
  <div className="calJump"><select aria-label={t('跳转到月份','月を選択','Jump to month')} value={key} onChange={e=>go(e.target.value)}>
  {!months.has(key)&&<option value={key}>{monthName(key)}</option>}
  {choices.map(m=><option value={m} key={m}>{monthName(m)} · {months.get(m).shows}</option>)}
- </select><button onClick={()=>go(current)}>{t('本月','今月','This month')}</button></div>
+ </select><button disabled={!allowed(current)} onClick={()=>go(current)}>{t('本月','今月','This month')}</button></div>
  {totals(months.get(key))}
  <div className="calGrid">
  {dates.slice(0,7).map((_,i)=><b key={i}>{dateLabel('2024-01-'+String(7+i).padStart(2,'0'),{weekday:'short'})}</b>)}
@@ -96,7 +98,7 @@ export default function Calendar({events,view,month,change,Row}){
   const style=i?undefined:{gridColumnStart:offset+1}
   return rows.length?<button key={date} style={style} aria-current={date===cut?'date':undefined} aria-pressed={day===date}
    aria-label={date+' · '+shows+' '+rows.length+(attended?' · '+mine:'')} onClick={()=>select(date)}>
-   <span>{i+1}</span><strong>{attended?'★ ':''}{rows.length}</strong>
+   <span>{i+1}</span><strong>{attended?'★ ':''}×{rows.length}</strong>
   </button>:<span key={date} style={style}>{i+1}</span>
  })}
  </div>{note}

@@ -65,3 +65,9 @@ node tests/query-http.mjs
 年度卡片按天显示场次数，点月份进入月历。只看我去过的模式在当前页面内存筛选，个人月份及记录不写入查询参数。Chrome 模拟闰年单场记录，核对 366 天与三场日，16 组均通过。3fe1739 已确认 Vercel 成功。
 通过 npm test、node tests/calendar.mjs、node tests/lang.mjs、node tests/beta.mjs、npm run build、node tests/http.mjs、python tests/calendar-ui.py。未验真机和登录态预览。回退基线 3fe1739，需要回退时用 git revert，不重置共享分支。
 下一台电脑在干净 beta 执行 git fetch origin、git pull --ff-only origin beta、git log -1 --oneline、npm.cmd ci --include=dev，再运行上述测试。当前提交以本节所在提交为准，部署见 GitHub 该提交的 Vercel 状态。main 保持 7f03206。
+
+## 2026-12-30 · beta · 年份和类型组合筛选 · 6c7d7ee7
+
+年份筛选独立于歌单和专场，可与搜索叠加。旧年份链接仍可用。重置清除本机筛选，月历以 × 标识场次数。已核实 2026 年有歌单 61 场，限定年份不跨年。a5c967f 已确认 Vercel 成功。
+通过 npm test、node tests/calendar.mjs、node tests/lang.mjs、node tests/beta.mjs、npm run build、node tests/http.mjs、python tests/calendar-ui.py。未验真机和登录态预览。回退基线 a5c967f，需要回退时用 git revert，不重置共享分支。
+下一台电脑在干净 beta 执行 git fetch origin、git pull --ff-only origin beta、git log -1 --oneline、npm.cmd ci --include=dev，再运行上述测试。当前提交以本节所在提交为准，部署见 GitHub 该提交的 Vercel 状态。main 保持 7f03206。
