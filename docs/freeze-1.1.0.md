@@ -30,10 +30,20 @@ git diff --name-only freeze-1.1.0-ed5daca HEAD
 - [x] 四语入口的 Open Graph 和 X 大图标签完整，说明共用日文。[黑胶封面](../public/rico-share.png) 为 1200×630，正式域名图片与冻结文件哈希相同。
 - [x] 意见箱公开页可访问。四语公告主帖及首条回复已在原设备拟好并预检长度，未上传草稿、未发送或定时发布。
 
-## 回家后继续
+## 第二轮复核
 
-- [ ] 登录受保护 beta，核对 [版本接口](https://rico-archive-git-beta-xiami4.vercel.app/api/v1/meta) 与上表，再用 Android 真机复测侧栏、1 月 10 日月历、曲库排序刷新及个人记录入口。
-- [ ] 用原管理账户核对 Google 表单是否接收回复、绑定的回复表和协作者权限。保留原链接，不重复提交或新建替代表单。
+2026-12-30 · Windows · beta eabd2a4。原工作区干净，左右独有提交数 0 / 6，快进同步。标签完整 SHA 与上表相符，应用和数据无差异。换机仍按上方流程，安装依赖后复跑下列检查。
+
+- [x] npm test、node tests/lang.mjs、node tests/calendar.mjs、node tests/beta.mjs、npm run build、node tests/http.mjs、node tests/query-http.mjs 均通过。python tests/calendar-ui.py 的 Chrome 四语 × 四主题 16 组通过，使用模拟记录。
+- [x] node tests/shared-limit.mjs 初次缺 fakeredis（退出 13）。在仓库外安装 fakeredis[lua] 2.42.1 后通过，30 个并发请求中读取 1 次、延后 29 次。换机可用 RICO_TEST_PYTHON 指向安装了该依赖的 Python。未访问真实 Redis。
+- [x] 登录固定 beta，meta 返回 1.1.0 / 3b55136a、235 首、594 场。公开索引 setlists 为 0，出演页有歌单 164 场，与本地日历一致。[2027 年 1 月](https://rico-archive-git-beta-xiami4.vercel.app/appearances?view=month&month=2027-01)选 10 日得到 502404，1 场、无歌单。
+- [x] 从原意见箱进入管理页核对接收开关、关联回复表与共享范围。未提交、修改或新建表单。后台细节不入库。
+- [x] Vercel 当前生产 7f03206 和前一生产 137cae0 均 Ready，回退入口可用，未执行。以后切换前优先核对当前生产作为恢复目标，重新查看用量及权限。
+- [x] 对照[来源清单](sources-policy.md)复读 [Eventernote 条款](https://www.eventernote.com/pages/termsofservice)、[bandori.live API](https://bandori.live/api) 和 [MusicBrainz 许可](https://musicbrainz.org/doc/About/Data_License)。MusicBrainz 核心数据为 CC0，补充数据另有条件。前两站未查到覆盖整库再分发的明确许可。
+
+## 仍待核实
+
+- [ ] Android 真机登录受保护 beta，核对 [版本接口](https://rico-archive-git-beta-xiami4.vercel.app/api/v1/meta)，复测侧栏、1 月 10 日月历、曲库排序刷新及个人记录入口。记录机型、浏览器版本及结果，勿附个人记录。
 - [ ] 检查 X、LINE 实际预览裁切及缓存。只用正式站首页链接，避免分享含用户名的查询网址。无需发送帖子。
 - [ ] 核实小鸟公开使用许可及第三方资料再分发范围。发布前复核生产分支、回退目标和额度，另行确认发布授权。独立离线版尚未更新。
 
