@@ -51,14 +51,44 @@ export function Footer({offline=false}){
 
  return <footer>RICO ARCHIVE 1.1.0 · Beta　·　<a href="/sources">{t("非官方 · 资料协力与来源","非公式 · 資料協力・出典","Unofficial · Credits & sources")}</a>　<Feedback/><br/>Eventernote　·　MusicBrainz　·　Wikidata　{!offline&&<a href="/api">{t("开放 API ↗","公開 API ↗","Public API ↗")}</a>}</footer>
 }
-function Row({item:x,disc}){
+function SongYears({songs,ascending,sort}){
+ const {t}=useLang()
+ const [limit,more]=useState(15)
+ const buckets=new Map()
+ for(const song of songs){
+  const editions=song.releases.map(r=>r.year).filter(Number.isInteger)
+  const year=song.release_date?.slice(0,4)||(editions.length?String(Math.min(...editions)):'')
+  if(!buckets.has(year))buckets.set(year,[])
+  buckets.get(year).push(song)
+ }
+ const direction=ascending?1:-1
+ const years=[...buckets.keys()].sort((a,b)=>!a?1:!b?-1:direction*(Number(a)-Number(b)))
+ if(!years.length)return null
+ return <section className="songYears">
+  <div className="switches">
+   <strong>{t('年份索引','年代別索引','Year index')}</strong>
+   <button aria-pressed={!ascending} onClick={()=>sort(false)}>{t('新到旧','新しい順','Newest first')}</button>
+   <button aria-pressed={ascending} onClick={()=>sort(true)}>{t('旧到新','古い順','Oldest first')}</button>
+  </div>
+  {years.map((year,i)=>{
+   const rows=buckets.get(year).sort((a,b)=>a.release_date&&b.release_date?
+    direction*a.release_date.localeCompare(b.release_date):Number(!!b.release_date)-Number(!!a.release_date))
+   return <details key={year} open={i===0||songs.length<=15}>
+    <summary>{year||t('年份待核实','年未確認','Year unknown')} <small>· {rows.length}</small></summary>
+    {rows.slice(0,limit).map(x=><Row key={x.id} item={x} stamp={x.release_date||(year&&t('按收录年份','収録盤の年','By release year')+' · '+year)}/>)}
+    {rows.length>limit&&<button onClick={()=>more(n=>n+15)}>{t('查看更多','もっと見る','Show more')} · {limit}/{rows.length}</button>}
+   </details>
+  })}
+ </section>
+}
+function Row({item:x,disc,stamp}){
  const {t}=useLang()
  const live=!!x.source_id
  if(live)return <a className="row" href={'/appearances/'+x.source_id}>
  <small>{validDate(x.event_date)?x.event_date.replaceAll('-','.'):t('日期待核实','日付未確認','Date unconfirmed')}</small><strong>{displayText(x.title)}</strong>
  <span>{x.tracks&&<small>SETLIST · {x.tracks.length}<br/></small>}{displayText(x.venue)||t("场馆待补","会場未確認","Venue unknown")}</span><b>↗</b></a>
  return <a className="row workRow" href={'/works/'+x.id}>
- <strong>{x.title}</strong>
+ <strong>{stamp&&<small className="songStamp">{stamp}</small>}{x.title}</strong>
  <span className="performer">{x.byline}</span>
  <span className="workKind">{memberships(x).map(g=>label(g.name,t)).join(" / ")}</span>
  <b aria-hidden="true">↗</b>
@@ -99,7 +129,8 @@ export function Home({songs,events,highlights,offline=false}){
  </section></>
 }
 const clean=x=>x.normalize('NFKC').replace(/[úÚ]/g,'u').toLowerCase().replace(/\s/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))
-export function Catalog({items,initial='',query='',live=false,initialView='list',initialMonth='',initialYear='',initialVenue=''}){
+export function Catalog({items,initial='',query='',live=false,initialView='list',initialMonth='',initialYear='',initialVenue='',initialOrder=''}){
+ const [ascending,setAscending]=useState(initialOrder==='asc')
  const [view,setView]=useState(['month','year'].includes(initialView)?initialView:'list')
  const years=live?[...new Set(items.filter(x=>validDate(x.event_date)).map(x=>x.event_date.slice(0,4)))]:[]
  const [venue,setVenue]=useState(live&&typeof initialVenue==='string'&&initialVenue?initialVenue:'')
@@ -135,12 +166,14 @@ export function Catalog({items,initial='',query='',live=false,initialView='list'
  const venues=venueOptions(venueBase)
  const results=inYear.filter(x=>inGroup(x,filter))
  if(disc)results.sort((a,b)=>disc.ids.indexOf(a.id)-disc.ids.indexOf(b.id))
- function change(f,v,mode=view,period='',y=year,place=venue){
+ function change(f,v,mode=view,period='',y=year,place=venue,asc=ascending){
+ setAscending(asc)
  setVenue(place)
  setYear(y)
  setView(mode);setMonth(period)
  setFilter(f);setQ(v)
  const params=new URLSearchParams()
+ if(!live&&asc)params.set('order','asc')
  if(live&&mode!=='list')params.set('view',mode)
  if(live&&place)params.set('venue',place)
  if(live&&y)params.set('year',y)
@@ -171,9 +204,9 @@ export function Catalog({items,initial='',query='',live=false,initialView='list'
  <option value={active[0]}>{t('全部子分类','すべてのサブカテゴリー','All subcategories')} · {count(active[0])}</option>
  {active[2].map(([key,name])=><option key={key} value={key}>{label(name,t)} · {count(key)}</option>)}
  </select>}
- <button onClick={()=>{reset(k=>k+1);change('','',view,'','','')}}>{t("重置","リセット","Reset")}</button></div><p aria-live="polite">{results.length} {t('条记录','件','results')}</p>
+ <button onClick={()=>{reset(k=>k+1);change('','',view,'','','',false)}}>{t("重置","リセット","Reset")}</button></div><p aria-live="polite">{results.length} {t('条记录','件','results')}</p>
  {disc&&<h2>{disc.artist} · {disc.title}{disc.title==='紡ロジック Music Selection'?' (Type C)':''}</h2>}
- {live?<Calendar key={resetKey} criteria={JSON.stringify([filter,year,q,venue])} year={year} events={results} view={view} month={month} change={(mode,m)=>change(filter,q,mode,m)} Row={Row}/>:results.map(x=><Row disc={disc} item={x} key={x.id}/>)}{!results.length&&<h2>{t("没有匹配的记录，试试更短的关键词。","一致する記録がありません。","No matches. Try a shorter search.")}</h2>}</>
+ {live?<Calendar key={resetKey} criteria={JSON.stringify([filter,year,q,venue])} year={year} events={results} view={view} month={month} change={(mode,m)=>change(filter,q,mode,m)} Row={Row}/>:!browsing?<SongYears key={JSON.stringify([filter,q,ascending])} songs={results} ascending={ascending} sort={asc=>change(filter,q,view,month,year,venue,asc)}/>:results.map(x=><Row disc={disc} item={x} key={x.id}/>)}{!results.length&&<h2>{t("没有匹配的记录，试试更短的关键词。","一致する記録がありません。","No matches. Try a shorter search.")}</h2>}</>
 }
 export function Detail({item:x,prev,next}){
  const {t}=useLang()

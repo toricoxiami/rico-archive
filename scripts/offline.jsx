@@ -23,7 +23,7 @@ function render(){
  const i=list.findIndex(x=>String(x.source_id??x.id)===(!live&&key==='110'?'116':key))
  view=i>=0?<Detail item={list[i]} prev={list[i-1]} next={list[i+1]}/>:<Catalog key={url.href} items={list} live={live}
   initialView={url.searchParams.get('view')||'list'} initialMonth={url.searchParams.get('month')||''}
-  initialYear={url.searchParams.get('year')||''} initialVenue={url.searchParams.get('venue')||''}
+  initialOrder={url.searchParams.get("order")} initialYear={url.searchParams.get('year')||''} initialVenue={url.searchParams.get('venue')||''}
   initial={url.searchParams.get('filter')||''} query={url.searchParams.get('q')||''}/>
  }
  root.render(<><Languages><Header offline icon={icon} active={'/'+page}/><main>{view}</main><Footer offline/></Languages></>)

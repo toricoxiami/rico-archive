@@ -449,3 +449,12 @@ nav.siteIndex{display:grid;gap:0;width:100%;justify-content:stretch;margin-top:1
  .calAgenda .row :is(small,strong,span,b){width:auto;grid-column:1;grid-row:auto}
  .calAgenda .row strong{font-size:17px}
 }
+
+.songYears .switches{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.songYears .switches strong{margin-right:auto}
+.songYears details{border-top:1px solid var(--line)}
+.songYears summary{padding:14px 8px;cursor:pointer;font-size:20px;color:var(--wine);font-weight:600;font-variant-numeric:tabular-nums}
+.songYears summary small{font-size:14px;font-weight:400}
+.songYears summary:hover,.songYears details[open] summary{background:color-mix(in srgb,var(--wine) 6%,var(--paper))}
+.workRow .songStamp{display:block;width:auto;font-size:12px;color:var(--wine);margin-bottom:3px}
+.songYears details>button{margin:12px 0 22px}
