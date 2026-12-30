@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {events} from '../lib/archive.mjs'
 import {calendarIndex,monthDays,shiftMonth,validMonth} from '../lib/calendar.mjs'
 const {days,years,months}=calendarIndex(events,'2026-12-30')
-assert.equal(days.size,443)
+assert.equal(days.size,445)
 assert.equal([...days.values()].filter(a=>a.length>1).length,136)
 assert.equal(Math.max(...[...days.values()].map(a=>a.length)),3)
 assert.equal([...months.values()].reduce((a,m)=>a+m.shows,0),events.length)

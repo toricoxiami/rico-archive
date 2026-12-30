@@ -19,6 +19,6 @@
 
 ## 公开仓库的字段范围
 
-- data/events.json 保留 584 条与本艺人相关的 Eventernote 场次编号、日期、标题及地点，页面按编号生成出处。另有 8 条补录。data/bandori.json 保留 36 场相关曲序及逐场链接。两站公开说明中未确认整库再分发许可。减少字段不代表授权，继续批量转载、打包或合作转交前应另行确认。
+- data/events.json 保留 586 条与本艺人相关的 Eventernote 场次编号、日期、标题及地点，页面按编号生成出处。另有 8 条补录。data/bandori.json 保留 36 场相关曲序及逐场链接。两站公开说明中未确认整库再分发许可。减少字段不代表授权，继续批量转载、打包或合作转交前应另行确认。
 - data/artist.json 和 data/recordings.json 仅包含 MusicBrainz 标识、姓名别名、标题和首次发行日期。核心数据按 CC0 处理，附加数据另有许可。未附带完整响应、发行组快照或 Wikidata 实体原件。
 - 共享合作样本时优先提供自行整理且已确认可分享的事实及官方出处。涉及争议的条目通过[意见箱](https://riconotorico.live/sources#feedback-ko)联系维护者。

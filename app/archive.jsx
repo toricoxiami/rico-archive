@@ -50,7 +50,7 @@ export function Header({active,offline=false,icon="/icon.svg"}){
 export function Footer({offline=false}){
  const {t}=useLang()
 
- return <footer>RICO ARCHIVE 1.1.0 · Beta　·　<a href="/sources">{t("非官方 · 资料协力与来源","非公式 · 資料協力・出典","Unofficial · Credits & sources")}</a>　<Feedback/><br/>Eventernote　·　MusicBrainz　·　Wikidata　{!offline&&<a href="/api">{t("开放 API ↗","公開 API ↗","Public API ↗")}</a>}</footer>
+ return <footer>RICO ARCHIVE 1.1.0　·　<a href="/sources">{t("非官方 · 资料协力与来源","非公式 · 資料協力・出典","Unofficial · Credits & sources")}</a>　<Feedback/><br/>Eventernote　·　MusicBrainz　·　Wikidata　{!offline&&<a href="/api">{t("开放 API ↗","公開 API ↗","Public API ↗")}</a>}</footer>
 }
 function dateStamp(entry,t){
  if(!entry)return ''
@@ -141,7 +141,7 @@ export function Home({songs,events,highlights,offline=false}){
  <p aria-live="polite">{day&&!rows.length?t('暂无记录','該当する公演はありません','No events listed'):null}</p>
  {day&&rows.slice(0,limit).map(e=><Row key={e.source_id} item={e}/>)}
  {day&&limit<rows.length&&<button onClick={()=>more(limit+10)}>{t('查看更多','もっと見る','Show more')}</button>}
- <p><small>{t('日本时间 · 活动索引截至 2026.12.01，请以主办方公告为准。','日本時間 · 2026.12.01 時点。最新情報は主催者の発表をご確認ください。','Japan time · Index as of 1 Dec 2026. Check with organizers for changes.')}</small></p>
+ <p><small>{t('日本时间 · 近期日程核对于 2026.12.30，请以主办方公告为准。','日本時間 · 直近の日程は 2026.12.30 に確認。最新情報は主催者の発表をご確認ください。','Japan time · Upcoming events checked 30 Dec 2026. Check with organizers for changes.')}</small></p>
  </section></>
 }
 const clean=x=>x.normalize('NFKC').replace(/[úÚ]/g,'u').toLowerCase().replace(/\s/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))

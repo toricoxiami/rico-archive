@@ -13,6 +13,9 @@ try{
  }
  assert.match(await (await fetch(base+'/robots.txt')).text(),/^Disallow: \/$/m)
  const spec=await (await fetch(base+'/api/openapi.json')).json()
+ assert.equal(spec.info.version,'1.1.0')
+ const current=await (await fetch(base+'/api/v1/meta')).json()
+ assert.deepEqual([current.version,current.snapshot,current.appearances,current.works],['1.1.0','2026-12-30',594,235])
  assert.equal(Object.keys(spec.paths).length,8)
  assert(!JSON.stringify(spec).includes('userId'))
  for(const path of Object.keys(spec.paths)){

@@ -9,7 +9,7 @@ const copy={
 export default function Page(){
  const {lang}=useLang()
  const [title,intro,scope,...labels]=copy[lang]
- return <article><small>RICO ARCHIVE　/　V1.1 BETA</small><h1>{title}</h1>
+ return <article><small>RICO ARCHIVE　/　1.1.0</small><h1>{title}</h1>
  <p>{intro}</p><p>{scope}</p>
  {['meta','artist','works','works/97','works/97/performances','appearances','appearances/72175','setlists'].map((path,i)=>
  <p key={path}>{labels[i]}　<a href={'/api/v1/'+path}><code>GET /api/v1/{path}</code></a></p>)}

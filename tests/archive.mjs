@@ -37,7 +37,10 @@ for(const [id,track] of [[79,2],[203,13]]){
 }
 assert.match(songs.find(s=>s.id===124).versionTitle,/Piano/)
 assert.equal(songs.find(s=>s.id===932).category,'cover')
-assert.equal(events.length,592)
+assert.equal(events.length,594)
+assert.equal(findRecord(events,'502404').event_date,'2027-01-10')
+assert.equal(findRecord(events,'505517').event_date,'2027-02-06')
+assert.equal(new Set(events.map(e=>e.id)).size,594)
 assert.equal(works.find(x=>x.id===110).title.normalize(),works.find(x=>x.id===116).title)
 assert.equal(findRecord(songs,'110').id,116)
 for(const list of [songs,events]){
