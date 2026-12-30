@@ -1,7 +1,21 @@
+import {indexDate} from '../lib/song-years.mjs'
 import assert from 'node:assert/strict'
 import {songs,events,findRecord} from '../lib/archive.mjs'
 import {works,assembleStats} from '../lib/data.js'
 assert.equal(songs.length,235)
+assert.deepEqual(songs.filter(s=>!indexDate(s)).map(s=>s.id),[94,112,195])
+const indexed=id=>indexDate(songs.find(s=>s.id===id))
+assert.equal(indexed(163).date,'2025-10-31')
+assert.equal(indexed(932).date,'2024-08-12')
+assert.equal(indexed(127).date,'2024-07-10')
+assert.equal(songs.filter(s=>indexDate(s)?.basis==='show').length,37)
+for(const song of songs){
+ const entry=indexDate(song)
+ if(entry?.basis!=='show')continue
+ const matching=events.filter(e=>e.tracks?.some(t=>t.id===song.id&&!t.excluded))
+ assert.equal(entry.date,matching.map(e=>e.event_date).sort()[0])
+ assert.ok(matching.some(e=>entry.source==='/appearances/'+e.source_id&&e.event_date===entry.date))
+}
 assert.equal(events.find(e=>String(e.source_id)==='333643').title,'Ave Mujica 0th LIVE「Primo die in scaena」')
 for(const id of [905,906]){
  const song=songs.find(s=>s.id===id)

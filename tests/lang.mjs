@@ -19,7 +19,7 @@ for(const lang of ['zh','ja','en','ko']){
  const track=sample.tracks.find(x=>!x.excluded&&typeof x.id==='number')
  const one={...sample,event_date:'2025-01-01',tracks:[track]}
  const past=[one,{...one,event_date:'2025-01-02',source_id:'2',tracks:[track,track]},{...one,event_date:'2024-01-01',source_id:'3'}]
- for(const [filter,ids] of [['precure',[79,203,104,105]],['collab',[68,12]],['ave-covers',[905,906]]]){
+ for(const [filter,ids] of [['precure',[104,105,79,203]],['collab',[68,12]],['ave-covers',[905,906]]]){
  const page=renderToStaticMarkup(<Languages><Catalog items={songs} initial={filter}/></Languages>)
  const links=Array.from(page.matchAll(/href="[/]works[/]([0-9]+)"/g),m=>Number(m[1]))
  if(String(links)!==String(ids))throw Error(filter+' '+links)
@@ -27,7 +27,7 @@ for(const lang of ['zh','ja','en','ko']){
  for(const order of ['desc','asc']){
  const index=renderToStaticMarkup(<Languages><Catalog items={songs} initialOrder={order}/></Languages>)
  const years=Array.from(index.matchAll(/<summary>([0-9]{4}) /g),m=>m[1])
- if(years.length!==13||years[0]!== (order==='asc'?'2014':'2026')||!index.includes('· 87</small>'))throw Error('Song year index '+years)
+ if(years.length!==15||years[0]!== (order==='asc'?'2009':'2026')||!index.includes('· 3</small>'))throw Error('Song year index '+years)
  }
  const catalog=renderToStaticMarkup(<Languages><Catalog live items={past} initial="2025" query="2024"/></Languages>)
  if(!catalog.includes('2025 · 0</option>')||!catalog.includes('2024 · 1</option>')||!catalog.includes('aria-live="polite">0 '))throw Error('Filtered year counts')

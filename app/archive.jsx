@@ -1,5 +1,6 @@
 'use client'
 import {displayText,venueName,venueOptions} from '../lib/venues.mjs'
+import {indexDate} from '../lib/song-years.mjs'
 import Calendar from './calendar'
 import {validMonth,validDate} from '../lib/calendar.mjs'
 import InkCat,{HomeCat} from './ink-cat'
@@ -51,13 +52,26 @@ export function Footer({offline=false}){
 
  return <footer>RICO ARCHIVE 1.1.0 · Beta　·　<a href="/sources">{t("非官方 · 资料协力与来源","非公式 · 資料協力・出典","Unofficial · Credits & sources")}</a>　<Feedback/><br/>Eventernote　·　MusicBrainz　·　Wikidata　{!offline&&<a href="/api">{t("开放 API ↗","公開 API ↗","Public API ↗")}</a>}</footer>
 }
+function dateStamp(entry,t){
+ if(!entry)return ''
+ const {date,basis}=entry
+ if(basis==='recording')return date
+ const name={
+  single:t('单曲配信','シングル配信','Digital single'),
+  album:t('按收录年份','収録盤の年','By release year'),
+  video:t('视频公开','動画公開','Video published'),
+  notice:t('公开资料','公開資料','Public notice'),
+  stage:t('演出记录','公演記録','Performance'),
+  show:t('站内最早演唱记录','当サイト最古の歌唱記録','Earliest show on file')
+ }[basis]
+ return name+' · '+date
+}
 function SongYears({songs,ascending,sort}){
  const {t}=useLang()
  const [limit,more]=useState(15)
  const buckets=new Map()
  for(const song of songs){
-  const editions=song.releases.map(r=>r.year).filter(Number.isInteger)
-  const year=song.release_date?.slice(0,4)||(editions.length?String(Math.min(...editions)):'')
+  const year=indexDate(song)?.date.slice(0,4)||''
   if(!buckets.has(year))buckets.set(year,[])
   buckets.get(year).push(song)
  }
@@ -71,11 +85,13 @@ function SongYears({songs,ascending,sort}){
    <button aria-pressed={ascending} onClick={()=>sort(true)}>{t('旧到新','古い順','Oldest first')}</button>
   </div>
   {years.map((year,i)=>{
-   const rows=buckets.get(year).sort((a,b)=>a.release_date&&b.release_date?
-    direction*a.release_date.localeCompare(b.release_date):Number(!!b.release_date)-Number(!!a.release_date))
+   const rows=buckets.get(year).sort((a,b)=>{
+    const x=indexDate(a)?.date||'',y=indexDate(b)?.date||''
+    return y.length-x.length||direction*x.localeCompare(y)
+   })
    return <details key={year} open={i===0||songs.length<=15}>
     <summary>{year||t('年份待核实','年未確認','Year unknown')} <small>· {rows.length}</small></summary>
-    {rows.slice(0,limit).map(x=><Row key={x.id} item={x} stamp={x.release_date||(year&&t('按收录年份','収録盤の年','By release year')+' · '+year)}/>)}
+    {rows.slice(0,limit).map(x=><Row key={x.id} item={x} stamp={dateStamp(indexDate(x),t)}/>)}
     {rows.length>limit&&<button onClick={()=>more(n=>n+15)}>{t('查看更多','もっと見る','Show more')} · {limit}/{rows.length}</button>}
    </details>
   })}
@@ -211,6 +227,7 @@ export function Catalog({items,initial='',query='',live=false,initialView='list'
 export function Detail({item:x,prev,next}){
  const {t}=useLang()
 
+ const indexed=!x.source_id&&indexDate(x)
  const live=!!x.source_id,base=live?'/appearances':'/works'
  return <article><a href={base}>← {live?t("全部出演","出演一覧","All events"):t("全部歌曲","楽曲一覧","All songs")}</a><p className="tag">{live?x.event_date:songLabel(x,t)}{live&&'　 /　#'+x.source_id}</p><h1>{live?displayText(x.title):x.title}</h1>{!live&&String(x.id)==="85"&&<InkCat/>}
  {x.byline&&<p>{x.byline}</p>}
@@ -219,7 +236,9 @@ export function Detail({item:x,prev,next}){
  {x.versionTitle&&<p>{t('其他版本','別バージョン','Other versions')}　<a href={x.versionSource}>{x.versionTitle} ↗</a></p>}
  {x.credit&&<p>{x.credit!==x.byline?x.credit:""}　<a href={x.reference}>{t("核查来源 ↗","出典 ↗","Source ↗")}</a></p>}
  {x.reason!=null&&<p>{[t('尚缺本人参与该版本的明确署名。','本人の参加を示すクレジットを確認中。','Her participation in this version is unconfirmed.'),t('尚未找到可靠的同名演唱记录。','本人の歌唱記録を確認中。','No reliable matching performance credit yet.'),t('仅有歌迷整理的演出记录。','ファンによる記録のみ。','Only a fan account is available.'),t('仍需确认正式曲名。','正式な曲名を確認中。','The official title is unconfirmed.')][x.reason]}</p>}
- <h2>{live?t("活动场馆","会場","Venue"):t("录音首发日期","録音の初出日","First release of recording")}</h2><p>{live?displayText(x.venue)||t("暂无场馆资料","会場情報なし","Venue unavailable"):x.release_date||t("待核实","確認中","Unconfirmed")}</p>
+ {!live&&indexed&&!x.release_date?<><h2>{t('年份索引','年代別索引','Year index')}</h2>
+ <p>{dateStamp(indexed,t)} {indexed.source&&indexed.source!==x.reference&&<a href={indexed.source}>{t("核查来源 ↗","出典 ↗","Source ↗")}</a>}</p></>:<>
+ <h2>{live?t("活动场馆","会場","Venue"):t("录音首发日期","録音の初出日","First release of recording")}</h2><p>{live?displayText(x.venue)||t("暂无场馆资料","会場情報なし","Venue unavailable"):x.release_date||t("待核实","確認中","Unconfirmed")}</p></>}
  {live&&venueName(x)&&<p><a className="venueLink" href={'/appearances?venue='+encodeURIComponent(venueName(x))}>{t('查看这个场馆的全部出演','この会場の全公演','All events at this venue')} →</a></p>}
  {live&&!x.source_url?<small>{t('纸本活动记录 · 站内编号','紙面記録・サイト内ID','Print record · local ID')} {x.source_id}</small>:live?<a href={x.source_url}>{x.manual?t("官方公告","公式情報","Official listing"):t("查看 Eventernote 活动页 ↗","Eventernote で見る ↗","View on Eventernote ↗")}</a>:x.mbid?<a href={'https://musicbrainz.org/recording/'+x.mbid}>{t("MusicBrainz 同名录音参考 ↗","MusicBrainz 同名録音 ↗","Same-title recording on MusicBrainz ↗")}</a>:<p>{t("来源：整理曲目清单","出典：楽曲リスト","Source · Curated catalog")}</p>}
  <h2>{live?t("现场歌单","セットリスト","Setlist"):t("现场演唱记录","歌唱履歴","Live history")}</h2>{live&&<><p>{setLabels(t)[status(x)]}</p><Mark key={x.source_id} item={x}/></>}
