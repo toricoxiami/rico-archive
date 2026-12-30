@@ -3,7 +3,7 @@ import {displayText,venueName,venueOptions} from '../lib/venues.mjs'
 import Calendar from './calendar'
 import {validMonth,validDate} from '../lib/calendar.mjs'
 import InkCat,{HomeCat} from './ink-cat'
-import {useState,useEffect} from 'react'
+import {useState,useEffect,useRef} from 'react'
 import Bird from './bird'
 import {History,Contribute,OpenSets} from './live-tools'
 import {setLabels} from './gaps'
@@ -28,7 +28,23 @@ function songLabel(song,t){
 export function Header({active,offline=false,icon="/icon.svg"}){
  const {t}=useLang()
 
- return <header><a className="logo" href="/"><img alt="" width="32" height="32" src={icon}/> RICO <em>ARCHIVE</em></a><nav>{[['/',t("首页","ホーム","Home")],['/works',t("曲库","楽曲","Music")],['/appearances',t("出演","出演","Events")],['/ranking',t("演唱榜","歌唱ランキング","Live chart")],['/wiki',t("人物","プロフィール","Profile")]].map(([url,name])=><a key={url} aria-current={active===url?'page':undefined} href={offline?'#'+url:url}>{name}</a>)}<Feedback/></nav><Switch/>{<a className="me" href="/stats">{t("我的记录 ↗","マイ記録 ↗","My shows ↗")}</a>}</header>
+ const links=[['/',t("首页","ホーム","Home")],['/works',t("曲库","楽曲","Music")],['/appearances',t("出演","出演","Events")],['/ranking',t("演唱榜","歌唱ランキング","Live chart")],['/wiki',t("人物","プロフィール","Profile")]]
+ const drawer=useRef(null)
+ const title=t('站内目录','サイト内目次','Contents')
+ const entries=[...links.slice(0,3),
+  ['/appearances?view=month',t('月历','月間','Month')],
+  ['/appearances?view=year',t('年度统计','年別集計','Years')],
+  ...links.slice(3),['/stats',t("我的记录 ↗","マイ記録 ↗","My shows ↗")],
+  ['/sources',t('资料来源','資料と出典','Sources')]]
+ const index=<nav className="siteIndex" aria-label={title}>
+  {entries.map(([url,label])=><a key={url} href={offline?'#'+url:url}
+   onClick={()=>drawer.current?.close()}>{label}</a>)}
+ </nav>
+ return <><details className="indexRail" open><summary>{title}</summary>{index}</details>
+ <dialog className="indexDrawer" ref={drawer} aria-label={title} onClick={e=>{if(e.target===drawer.current)drawer.current.close()}}>
+  <div><button onClick={()=>drawer.current.close()} aria-label={t('关闭','閉じる','Close')}>×</button><strong>{title}</strong>{index}</div>
+ </dialog>
+ <header><button className="indexToggle" aria-haspopup="dialog" aria-label={title} onClick={()=>drawer.current.showModal()}>☰</button><a className="logo" href="/"><img alt="" width="32" height="32" src={icon}/> RICO <em>ARCHIVE</em></a><nav>{links.map(([url,name])=><a key={url} aria-current={active===url?'page':undefined} href={offline?'#'+url:url}>{name}</a>)}<Feedback/></nav><Switch/>{<a className="me" href="/stats">{t("我的记录 ↗","マイ記録 ↗","My shows ↗")}</a>}</header></>
 }
 export function Footer({offline=false}){
  const {t}=useLang()

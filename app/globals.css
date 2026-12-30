@@ -419,3 +419,33 @@ body{isolation:isolate}
 
 .calKeys{font-size:13px;display:none}
 .calMonth:has(.calGrid button:focus-visible) .calKeys{display:block}
+
+/* Archive directory and split month view */
+.indexRail{display:none}
+.indexToggle{padding:5px 10px;font-size:19px}
+.indexDrawer{margin:0;padding:0;border:0;background:var(--paper);color:var(--ink);width:min(82vw,310px);height:100dvh;max-height:none}
+.indexDrawer::backdrop{background:#28192166}
+.indexDrawer>div{padding:24px}
+.indexDrawer button{float:right;font-size:20px;padding:2px 12px}
+.indexDrawer strong,.indexRail summary{color:var(--wine);line-height:40px;letter-spacing:.08em}
+.indexRail summary{cursor:pointer}
+nav.siteIndex{display:grid;gap:0;width:100%;justify-content:stretch;margin-top:12px}
+.siteIndex a{padding:10px 4px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.siteIndex a[href*="?view="]{padding-left:18px;font-size:.9em;border-top:0;border-left:2px solid var(--line);color:var(--wine)}
+.siteIndex a:hover{color:var(--wine);text-decoration:underline}
+@media(min-width:1400px){
+ .indexToggle{display:none}
+ .indexRail{display:block;position:fixed;top:36px;left:calc(50% - 688px);width:164px;max-height:90vh;overflow:auto;padding-right:16px;border-right:1px solid var(--line)}
+ body:has(.indexRail[open])> :is(header,main,footer){margin-left:calc(50% - 470px)}
+ .indexRail:not([open]){width:102px;font-size:13px;padding:0;border:0}
+}
+.calAgenda{border-top:1px solid var(--line);margin-top:18px}
+.calAgenda h3{color:var(--wine);font-variant-numeric:tabular-nums}
+@media(min-width:960px){
+ .calMonth{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px}
+ .calAgenda{border:0;border-left:1px solid var(--line);padding-left:22px;margin:0}
+ .calAgenda h3{margin:6px 0 22px}
+ .calAgenda .row{display:grid;gap:5px;padding:12px 0}
+ .calAgenda .row :is(small,strong,span,b){width:auto;grid-column:1;grid-row:auto}
+ .calAgenda .row strong{font-size:17px}
+}

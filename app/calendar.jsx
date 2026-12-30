@@ -105,6 +105,7 @@ export default function Calendar({events,year,criteria,view,month,change,Row}){
   }
  }
  return <>{tabs}<section className="calMonth">
+ <div className="calSheet">
  <div className="calNav">
  <button disabled={!allowed(shiftMonth(key,-1))} aria-label={t('上月','前月','Previous month')} onClick={()=>go(shiftMonth(key,-1))}>‹</button>
  <h2 ref={heading} tabIndex={-1} aria-live="polite">{monthName(key)}</h2>
@@ -126,11 +127,12 @@ export default function Calendar({events,year,criteria,view,month,change,Row}){
    <span>{i+1}</span><strong>{attended?'★ ':''}×{rows.length}</strong>
   </button>:<span key={date} style={style}>{i+1}</span>
  })}
- </div>{note}
+ </div>{note}</div>
+ <div className="calAgenda">
  {!day?<p role="status">{t('本月没有匹配的出演。','この月に該当する公演はありません。','No matching events this month.')}</p>:
  <div><h3 aria-live="polite">{day} · {days.get(day).length}</h3>
  {days.get(day).map(({event,attended})=><div key={event.source_id} className="calDetail">
  <b>{attended?'★ '+mine+' · ':''}{day>cut?planned:labels[status(event)]}</b>
  <Row item={event}/></div>)}</div>}
- </section></>
+ </div></section></>
 }
