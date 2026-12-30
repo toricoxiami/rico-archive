@@ -5,6 +5,7 @@ import {queryUser,parsePage} from '../lib/eventernote.js'
 for(const input of ['_system','notice','timeline','https://example.com','a b',''])assert(!validUser(input))
 assert(validUser('demo_1'))
 assert.equal(parseImport('https://www.eventernote.com/users/demo_1/events?page=2').user,'demo_1')
+assert.deepEqual(parseImport('["fc-20270214-1","fc-20270214-2"]').ids,['fc-20270214-1','fc-20270214-2'])
 assert.deepEqual(parseImport('[290506,"290506","valencia-1"]').ids,['290506','valencia-1'])
 assert.deepEqual(parseImport('<a href="/events/387533">one</a>').ids,['387533'])
 const page=ids=>'<title>Fan &amp; Co/demoの参加イベント一覧 (4) Eventernote</title><h1>参加イベント一覧 (4)</h1>'+ids.map(id=>'<li class="clearfix"><h4><a href="/events/'+id+'">Test</a></h4></li>').join('')

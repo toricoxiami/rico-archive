@@ -2,8 +2,12 @@ import assert from 'node:assert/strict'
 import {events} from '../lib/archive.mjs'
 import {calendarIndex,monthDays,shiftMonth,validMonth} from '../lib/calendar.mjs'
 const {days,years,months}=calendarIndex(events,'2026-12-30')
-assert.equal(days.size,445)
-assert.equal([...days.values()].filter(a=>a.length>1).length,136)
+assert.equal(days.size,446)
+assert.equal([...days.values()].filter(a=>a.length>1).length,137)
+const fc=days.get('2027-02-14').map(row=>row.event)
+assert.deepEqual(fc.map(e=>e.source_id),['fc-20270214-1','fc-20270214-2'])
+assert.deepEqual(fc.map(e=>e.title.slice(-4)),['午前の部','午後の部'])
+assert.ok(fc.every(e=>!e.venue&&!e.tracks?.length&&e.source_url.endsWith('/2136401568983318584')))
 assert.equal(Math.max(...[...days.values()].map(a=>a.length)),3)
 assert.equal([...months.values()].reduce((a,m)=>a+m.shows,0),events.length)
 assert.equal([...months.values()].reduce((a,m)=>a+m.covered,0),164)
@@ -21,7 +25,7 @@ assert.equal(sample.years.get('2025').future,1)
 console.log('Calendar dates, coverage, sessions and attendance OK')
 
 // Recover only explicit venue names; leave ambiguous street performances untouched.
-assert.equal(events.filter(e=>!e.venue).length,10)
+assert.equal(events.filter(e=>!e.venue).length,12)
 assert.ok(events.filter(e=>e.title.includes('AKIHABARAゲーマーズ本店')).every(e=>e.venue))
 assert.ok(!events.find(e=>e.source_id==='250735').venue)
 assert.equal(new Set(events.map(e=>e.source_id)).size,events.length)

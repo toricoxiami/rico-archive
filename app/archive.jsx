@@ -81,8 +81,8 @@ function SongYears({songs,ascending,sort}){
  return <section className="songYears">
   <div className="switches">
    <strong>{t('年份索引','年代別索引','Year index')}</strong>
-   <button aria-pressed={!ascending} onClick={()=>sort(false)}>{t('新到旧','新しい順','Newest first')}</button>
-   <button aria-pressed={ascending} onClick={()=>sort(true)}>{t('旧到新','古い順','Oldest first')}</button>
+   <button aria-pressed={!ascending} onClick={()=>sort(false)}>{t('倒序','新しい順','Newest first')}</button>
+   <button aria-pressed={ascending} onClick={()=>sort(true)}>{t('正序','古い順','Oldest first')}</button>
   </div>
   {years.map((year,i)=>{
    const rows=buckets.get(year).sort((a,b)=>{

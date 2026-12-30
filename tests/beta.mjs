@@ -97,7 +97,7 @@ assert.equal(robots().rules[0].disallow,'/')
 process.env.SITE_URL='https://riconotorico.live/'
 const urls=m.exports.sitemap().map(x=>new URL(x.url).href)
 assert.equal(new Set(urls).size,urls.length)
-assert(urls.every(u=>/^https:\/\/riconotorico\.live\/(?:ranking|wiki|sources|api|(?:works|appearances)(?:\/(?:\d+|valencia-[12]|paper-\d{8}))?)?$/.test(u)))
+assert(urls.every(u=>/^https:\/\/riconotorico\.live\/(?:ranking|wiki|sources|api|(?:works|appearances)(?:\/(?:\d+|valencia-[12]|fc-20270214-[12]|paper-\d{8}))?)?$/.test(u)))
 assert.equal(robots().sitemap,'https://riconotorico.live/sitemap.xml')
 const req={nextUrl:new URL('https://localhost/api/v1/stats?userId=TEST_ONLY'),method:'GET',headers:new Headers()}
 for(const key of ['RICO_HOSTED','VERCEL_ENV','VERCEL_URL','VERCEL','RICO_LOCAL_COUNTS'])delete process.env[key]

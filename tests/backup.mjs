@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import {backup,decode,plan,attendanceKey,storeRecords,readRecords,undoAvailable,undoMerge} from '../lib/backup.mjs'
+const fc=['fc-20270214-1','fc-20270214-2']
+assert.deepEqual(decode(JSON.stringify(backup(fc))).ids,fc)
 const data=backup(['44','44','55','valencia-1'])
 assert.equal(data.count,3)
 const old=decode('\ufeff[44,"88","44"]')
