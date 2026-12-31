@@ -1,6 +1,6 @@
 # RICO ARCHIVE ｜ 佐々木李子
 
-[サイトを見る · 访问网站](https://riconotorico.live/)　·　[資料と出典 / 资料来源](https://riconotorico.live/sources)　·　[备份与迁移](docs/transfer.md)
+[サイトを見る · 访问网站](https://riconotorico.live/)　·　[資料と出典 / 资料来源](https://riconotorico.live/sources)　·　[备份与迁移](docs/transfer.md)　·　[開発計画 / 开发路线图](docs/roadmap.md)
 
 佐々木李子さんの楽曲や出演イベント、セットリストをたどれる非公式のファンアーカイブです。参加した公演を記録すると、これまでに聴いた曲や一年の思い出を振り返れます。ご本人・所属事務所・各主催者とは関係ありません。
 
