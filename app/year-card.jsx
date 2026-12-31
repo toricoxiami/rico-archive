@@ -218,7 +218,7 @@ export function paint(canvas,r,year,shape,theme,t,story=false,nickname=''){
 function ShareIntent({message,t}){
  const [approved,approve]=useState(false)
  const site='https://riconotorico.live/'
- const params=new URLSearchParams({text:message,url:site})
+ const params=new URLSearchParams({text:message})
  return <div className="shareIntent">
  <label><input type="checkbox" checked={approved} onChange={e=>approve(e.target.checked)}/>
  {t('已核对上方统计文案和站点链接','上の投稿文とサイトのリンクを確認しました','I reviewed the caption and site link')} · {site}</label>
@@ -261,14 +261,14 @@ export default function YearCard({cardName,chartScope,cardOpen,years,setYear,yea
  <div className="chartTabs"><button aria-pressed={mode==='top'} onClick={()=>change('top')}>TOP 10</button>
  <button aria-pressed={mode==='share'} onClick={()=>change('share')}>{t('最有缘分 · 听到占比','聴けた割合','Share heard')}</button>
  <button aria-pressed={story} onClick={()=>change('journey')}>{t('现场足迹','ライブの軌跡','Live journey')}</button></div>
- {story&&<p>{t('轨迹按已收录的曲次统计，0 也可能是歌单未收录。初听最多列三首，少见指全站仅收录 1–3 场。','収録済みの曲数で集計。未収録で0になる場合があります。初めて聴いた曲は最大3曲、レア曲は全記録で1〜3公演の曲です。','Zero may mean missing setlists. Up to three first listens are shown. Rare songs appear at 1–3 documented shows.')}</p>}
+ {story&&<p>{t('轨迹按已收录的曲次统计，0 也可能是歌单未收录。初听最多列三首，少见演唱仅计全站收录 1–3 场的歌曲，不含翻唱。','収録済みの曲数で集計。未収録で0になる場合があります。初めて聴いた曲は最大3曲、レア曲は全記録で1〜3公演の曲です（カバーを除く）。','Zero may mean missing setlists. Up to three first listens are shown. Rare songs appear at 1–3 documented shows and exclude covers.')}</p>}
  <div className="switches">{Object.keys(sizes).map((k,i)=><button key={k} aria-pressed={shape===k} onClick={()=>setShape(k)}>{[t('竖版','縦長','Portrait'),t('方形','正方形','Square'),t('横版','横長','Landscape')][i]} · {sizes[k].join('×')}</button>)}</div>
  <canvas hidden ref={canvas}/><img className="cardImage" ref={image} alt={t('分享卡预览','カードプレビュー','Card preview')}/>
  <button onClick={save}>{t('保存分享卡 PNG','PNG画像を保存','Save PNG')}</button>
  <small>{t('无法下载时，可长按上方原图保存。','ダウンロードできない場合は上の画像を長押しして保存してください。','If download fails, press and hold the image above to save it.')}</small>
  <p>{t('曲次按已收录歌单推算。再会间隔可跨年，计入再次听到的年份。','曲数は収録済みの公演から推定。年をまたぐ間隔は再び聴いた年に集計します。','Plays use documented setlists. Gaps count in the year you heard the song again.')}</p>
  <details><summary>{t('X 分享文案','X 用の投稿文','Caption for X')}</summary>
- <textarea style={{width:'100%'}} rows={5} readOnly aria-label={t('文案','投稿文','Caption')} onFocus={e=>e.target.select()} value={message}/>
+ <textarea style={{width:'100%'}} rows={8} readOnly aria-label={t('文案','投稿文','Caption')} onFocus={e=>e.target.select()} value={message}/>
  <button onClick={async e=>{const a=e.currentTarget.previousElementSibling;try{await navigator.clipboard.writeText(message);copy(message);setManual('')}catch{copy('');setManual(message);a.focus();a.select();a.setSelectionRange(0,message.length)}}}>{copied===message?t('已复制','コピーしました','Copied'):t('复制文案','コピーする','Copy text')}</button>
  <span role="status">{manual===message&&t('已选中文案，请长按复制。','投稿文を選択しました。長押ししてコピーしてください。','Text selected. Press and hold to copy.')}</span>
  <ShareIntent key={message} message={message} t={t}/></details>

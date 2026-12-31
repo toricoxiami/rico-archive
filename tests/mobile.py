@@ -22,15 +22,17 @@ with sync_playwright() as p:
         card.locator('summary').click()
         area=card.locator('textarea')
         assert '佐々木李子' in area.input_value()
+        assert area.input_value().count('https://')==1
+        assert '\nhttps://riconotorico.live/\n#佐々木李子' in area.input_value()
         share=card.locator('.shareIntent')
         assert not share.locator('a').count()
         share.locator('input').check()
         link=share.locator('a')
         u=urlsplit(link.get_attribute('href'))
         assert (u.scheme,u.netloc,u.path)==('https','x.com','/intent/tweet')
-        assert parse_qs(u.query)=={'text':[area.input_value()],'url':['https://riconotorico.live/']}
+        assert parse_qs(u.query)=={'text':[area.input_value()]}
         assert link.get_attribute('rel')=='noopener noreferrer'
-        assert all(x not in area.input_value() for x in ['463462','463463','280076','https','?', '2021-06'])
+        assert all(x not in area.input_value() for x in ['463462','463463','280076','?', '2021-06'])
         card.locator('.chartTabs button').nth(1).click()
         page.wait_for_function("captions.includes('聴けた割合 TOP 10')")
         copy=card.locator('details button')

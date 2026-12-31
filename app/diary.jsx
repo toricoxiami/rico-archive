@@ -17,7 +17,7 @@ export default function Diary({chartScope,chartView,year="",past,mine,selected,s
  const dialog=useRef(null), all=diary(past), ever=diary(mine), d=diary(selected)
  const [never,N]=useState(false)
  const period=year?diary(past.filter(e=>e.event_date.startsWith(year))):all
- const stats=milestones(selected,ever,all)
+ const stats=milestones(selected,ever,all,songs)
  const dates=intervals(ever.history.get(song?.id))
  const names={rico:t('李子个人＋其他企划','佐々木李子＋その他の企画','Rico & other projects'),bandori:t('BanG Dream! · 三角初華','BanG Dream! · 三角初華','BanG Dream! · Uika Misumi')}
  const keys=['rico','bandori']
@@ -127,7 +127,7 @@ export function Ranking({chartScope,songs,d,stats,open,totals,chartView,archive=
   plays:t('按所选期间的演唱次数排名，同次并列。同场重复演唱也计次。','選択期間の歌唱回数順。同数は同順位。同一公演での複数回も集計。','Ranked by plays in this period. Ties share a rank. Repeats count.'),
   newSongs:t('按首次听到的日期排列，对照全部参加记录。','参加記録全体で初めて聴いた日が早い順です。','First heard in this period, checked against all your records.'),
   once:t('全部参加记录中仅听过一次，且在所选期间。','全記録中で一度だけ聴いた曲。','Heard just once across all your records, in this period.'),
-  rare:t('全站歌单只记录过 1–3 场的歌曲。','全収録公演のうち1〜3公演のみ。','Documented at only 1–3 shows in the archive.'),
+  rare:t('全站歌单中仅有 1–3 场演唱记录的歌曲，不含翻唱。','全公演の記録で歌唱が1〜3公演のみの曲（カバーを除く）。','Performed at only 1–3 documented shows, excluding covers.'),
   last:t('按所选期间最后听到的日期，从早到晚排列。','選択期間内で最後に聴いた日が古い順。','Oldest last listen first, within this period.')
  }
  return <section className="playChart">

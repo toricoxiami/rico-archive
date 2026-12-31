@@ -72,7 +72,7 @@ assert.equal(sample.returnSong.days,2)
 assert.deepEqual(sample.trend.slice(0,2),[['01',2],['02',0]])
 assert.deepEqual(recapData(past,past,past,songs).trend,[['2025',1],['2026',2]])
 assert.match(shareText(sample,'2026','ja'),/2026年.*ライブ[\s\S]*初めて聴いた曲は1曲/)
-for(const lang of ['ja','zh','en','ko'])assert(!/https|2026-|undefined/.test(shareText(card,'2026',lang)))
+for(const lang of ['ja','zh','en','ko'])assert(!/2026-|undefined|userId/.test(shareText(card,'2026',lang)))
 for(const theme of ['wine','blue','gold','reversi'])for(const shape of ['wide','square','portrait'])
 for(let lang=0;lang<4;lang++)for(const mode of ['top','share','journey']){
  const story=mode==='journey'
@@ -141,6 +141,22 @@ console.log('Beta guard, history, timeline, feedback, top ten and privacy OK',bu
 for(const lang of ['zh','ja','en','ko'])for(const scope of ['','rico','bandori']){
  const caption=shareText({...card,scope},'2026',lang)
  if(lang==='ko')assert.match(caption,/처음 들은 곡/)
+ assert.equal(caption.match(/https?:\/\//g)?.length,1)
+ assert.ok(caption.includes('\nhttps://riconotorico.live/\n#佐々木李子'))
+ assert.ok(caption.includes('\n※'))
  assert.equal(caption.split('#りこのトリコ').length,2)
  assert(!caption.includes('\\n'))
+}
+
+const mix=[{source_id:'mock',event_date:'2026-01-01',tracks:[{id:905},{id:127},{id:24}]}]
+const coverMixRecap=recapData(mix,mix,mix,songs)
+assert.deepEqual([coverMixRecap.rareCount,coverMixRecap.rare,coverMixRecap.unique,coverMixRecap.fresh,coverMixRecap.plays],[1,songs.find(s=>s.id===24).title,3,3,3])
+const onlyCover=recapData(mix,mix,mix,songs,'','bandori')
+assert.deepEqual([onlyCover.rareCount,onlyCover.rare,onlyCover.plays],[0,undefined,2])
+for(const lang of ['zh','ja','en','ko']){
+ const note=shareText({...card,total:11,covered:8},'2026',lang).split('※')[1].split('\n')[0]
+ assert(note.includes('11')&&note.includes('8')&&/部分|一部|partial|일부/.test(note))
+ assert(!shareText(unknown,'',lang).includes('undefined'))
+ const longest=shareText(recapData(events,events,events,songs),'',lang)
+ assert([...longest].reduce((n,c)=>n+(c.codePointAt(0)>4351?2:1),0)<=280)
 }
