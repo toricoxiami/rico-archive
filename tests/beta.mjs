@@ -71,7 +71,20 @@ assert.equal(sample.rareCount,2)
 assert.equal(sample.returnSong.days,2)
 assert.deepEqual(sample.trend.slice(0,2),[['01',2],['02',0]])
 assert.deepEqual(recapData(past,past,past,songs).trend,[['2025',1],['2026',2]])
-assert.match(shareText(sample,'2026','ja'),/2026年.*ライブ[\s\S]*初めて聴いた曲は1曲/)
+assert.match(shareText(sample,'2026','ja'),/2026年.*歌声に会いに行った[\s\S]*1曲は、.*初めて生で/)
+const example={shows:12,unique:47,plays:79,fresh:21,total:7,covered:7}
+const now=Date.now
+try{
+ Date.now=()=>Date.parse('2026-12-31T14:59:59Z')
+ const text=shareText(example,'2026','ja')
+ assert.ok(text.startsWith('2026年、佐々木李子さんの歌声に会いに行った12回の思い出。\n会場で聴けたのは47曲、延べ79曲！\nそのうち21曲は、今年初めて生で聴けた曲でした。\n来年はどんな曲に出会えるかな？🐦'))
+ for(const r of [example,{shows:596,unique:235,plays:1259,fresh:235,total:172,covered:164}]){
+  assert([...shareText(r,'2026','ja')].reduce((n,c)=>n+(c.codePointAt(0)>4351?2:1),0)<=280)
+ }
+ Date.now=()=>Date.parse('2026-12-31T15:00:00Z')
+ assert.match(shareText(example,'2026','ja'),/その年.*\n次は/)
+ assert(!shareText({...example,fresh:0},'2026','ja').includes('初めて'))
+}finally{Date.now=now}
 for(const lang of ['ja','zh','en','ko'])assert(!/2026-|undefined|userId/.test(shareText(card,'2026',lang)))
 for(const theme of ['wine','blue','gold','reversi'])for(const shape of ['wide','square','portrait'])
 for(let lang=0;lang<4;lang++)for(const mode of ['top','share','journey']){
