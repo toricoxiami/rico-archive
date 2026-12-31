@@ -1,5 +1,12 @@
 import fs from 'node:fs'
+import {analyticsRoute,publicPageview} from '../lib/analytics.mjs'
 import assert from 'node:assert/strict'
+const view=url=>publicPageview({type:'pageview',url})?.url
+for(const path of ['/stats?userId=example','/api/v1/stats','/maintenance','/unknown','https://example.com/'])assert.equal(view(path),undefined)
+assert.equal(view('/?userId=example#private'),'https://riconotorico.live/')
+assert.equal(view('https://riconotorico.live/works/39?q=example'),'https://riconotorico.live/works/39')
+assert.equal(analyticsRoute('/appearances/fc-20270214-1'),'/appearances/[id]')
+assert.equal(publicPageview({type:'event',url:'/'}),null)
 import {songs,events} from '../lib/archive.mjs'
 const raw=JSON.parse(fs.readFileSync('data/sets.json','utf8'))
 const web=JSON.stringify({events,songs})

@@ -1,4 +1,5 @@
 import {publicBuild} from '../lib/visibility.mjs'
+import PublicAnalytics from './analytics'
 import {Languages} from './lang'
 import './globals.css'
 import {Header,Footer} from './archive'
@@ -26,4 +27,4 @@ function BackgroundBird(){
   </g>
  </svg>
 }
-export default function Layout({children}){return <html lang="zh-CN"><body><BackgroundBird/><Languages><Header/><main>{children}</main><Footer/></Languages></body></html>}
+export default function Layout({children}){return <html lang="zh-CN"><body><BackgroundBird/><Languages><Header/><main>{children}</main><Footer/></Languages>{publicBuild()&&<PublicAnalytics/>}</body></html>}
